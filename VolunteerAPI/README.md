@@ -26,7 +26,8 @@ cd VolunteerAPI
 npm install
 npx prisma generate          # build the Prisma client from prisma/schema.prisma
 npx prisma migrate dev       # apply migrations to your local database
-node seed.js                 # optional: load scraped opportunities and badges
+npm run seed                 # interest categories and badges (needed by the app)
+npm run seed:demo            # optional, dev/staging only: fictional example.org organizations and listings
 npm run dev                  # nodemon, restarts on file changes
 ```
 
@@ -58,7 +59,9 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm run dev` | Start with nodemon |
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
-| `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first.** |
+| `npm run seed` (= `node seed.js`) | Insert the reference data: 12 interest categories and 8 badges. Idempotent, never deletes, safe in production ([D-API-011](#d-api-011-seed-reference-data-separately-from-synthetic-demo-data)) |
+| `npm run seed:demo` | Reference data plus 3 fictional `example.org` organizations (2 verified, 1 pending) and 3 listings. Development and staging only |
+| `npm run test:db` | Run `prisma/tests/constraints.sql` against `$DIRECT_URL` with `psql`: the CHECK constraints, append-only trigger and RLS. Needs a migrated, empty database; rolls back everything. `$DIRECT_URL` must be a plain `postgresql://` URL (psql rejects Prisma-only query parameters such as `?schema=`) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
 | `npx prisma migrate dev --name <name>` | Create and apply a migration after editing `schema.prisma` |
 | `npx prisma generate` | Regenerate the Prisma client |
@@ -77,12 +80,13 @@ VolunteerAPI/
 ├── middleware/featureGate.js # requireFeature(flag): 503 while that flag is off
 ├── lib/gamification.js # points-per-application and the level curve (the only place they're computed)
 ├── lib/badges.js       # badge rules and awardBadges (the only place badges are given)
+├── lib/referenceData.js # interest categories and badge definitions (the seed and later code share them)
 ├── db/db.js            # the single shared PrismaClient
 ├── firebase/           # firebase-admin initialisation (+ serviceAccountKey.json, not committed)
-├── prisma/             # schema.prisma (source of truth) and migrations/
+├── prisma/             # schema.prisma (source of truth), migrations/, tests/constraints.sql (database rule tests)
 ├── chatModel/          # Chat persistence helpers
-├── opp_scraper/        # Scrapy project that produces opportunity_updated.json for seeding
-├── seed.js             # seeds organizations, opportunities and badges
+├── opp_scraper/        # Scrapy project for the prototype's scraped listings; no longer seeded (D-API-011)
+├── seed.js             # seeds reference data; --demo adds fictional organizations and listings
 ├── level.js            # manual level backfill, uses lib/gamification.js
 └── tests/              # Jest + Supertest tests
 ```
@@ -91,13 +95,41 @@ Request flow: `server.js` → `app.js` (CORS, logging, JSON parsing) → `routes
 
 ## Data model
 
-`prisma/schema.prisma` is the source of truth. Models: `Organization`, `Opportunity`, `User`, `Chat`, `Badge`, `FriendRequest`.
+`prisma/schema.prisma` is the source of truth. Since [D-API-010](#d-api-010-move-to-the-srs-v30-data-model-a8-replacing-the-prototype-schema) it is the SRS v3.0 data model from A8: **19 tables and 11 enums**, with snake_case table and column names (`user_account`, `hour_request`, ...) and camelCase Prisma names in code (`prisma.hourRequest`, `hourRequestId`).
 
-- `Organization` 1—N `Opportunity`.
-- `User` M—N `Opportunity` **twice**: `opportunities` (applied/joined) and `savedOpportunities` (bookmarked). Make sure you're querying or updating the right one.
-- `User` M—N `User` through `friends`/`friendOf` (self-relation), plus `FriendRequest` for pending requests with a `status`.
-- `User` M—N `Badge`.
-- `Chat` stores prompt/response pairs by `conversationId`.
+> **In progress (Sprint 0, TE-01).** The controllers, `lib/`, the UI and the search service still read the prototype models (`User`, `Opportunity.name`, ...). They move to the new model in the PRs stacked on this one. Until the whole stack merges, the API only runs against the old schema.
+
+- **Accounts, table per subclass.** `UserAccount` holds identity (Firebase UID, lowercase email, username). `Volunteer` and `Coordinator` share its key as their own (1:0..1 each, `ON DELETE CASCADE`), so one person can be both. Reviewers have no table: they are UIDs in `ADMIN_UIDS`, recorded as `Organization.reviewedByUid`.
+- **Organizations.** `Organization` (status `PENDING`/`VERIFIED`/`REJECTED`) has `Coordinator`s, `Supervisor`s (no account; email unique per organization) and `Opportunity`s.
+- **Listings.** Every `Opportunity` belongs to one organization and one of its supervisors, has `ScheduledShift`s or `isOngoing`, three requirement flags and `OpportunityInterest` tags.
+- **Interests and saves.** `InterestCategory` (reference data), `VolunteerInterest`, `SavedOpportunity`.
+- **Friends.** `FriendRequest`; an `ACCEPTED` row *is* the friendship (no separate friends table).
+- **Applications.** `Application` is unique per volunteer and opportunity and carries the background-check status (`bgCheckStatus`, who set it, when). Nothing else about a check can be stored (NFR-PRIV-01).
+- **Hour verification.** `HourRequest` → `Shift`s (hours fixed at insert), `SignedLink`s (only the SHA-256 `tokenHash`, never the token) and `AuditEvent`s (append-only).
+- **Rewards.** `Badge` (reference data: Consistency, Variety, six Milestones) and `BadgeAward`. `Volunteer.points` is a cache of points from confirmed hours only.
+
+The prototype's `Chat` table and `User.age`, `User.level`, `User.training` and `Opportunity.points` are gone (A8 revision log).
+
+### Database rules outside schema.prisma
+
+Prisma can't express these, so they are written by hand at the end of `prisma/migrations/20261214000000_a8_data_model/migration.sql`. `prisma migrate diff` ignores them, so they never show up as drift. **When you change a column they mention, update the SQL in a new migration**, and add a case to `prisma/tests/constraints.sql`.
+
+| Rule | Where | A8 / SRS |
+|---|---|---|
+| `volunteer.age_confirmed` must be TRUE; `hour_goal` 0 to 500; `points` ≥ 0; `home_location` is a city name or 5-digit ZIP | CHECK | DR-02, DR-07, FR-1.2, NFR-PRIV-02 |
+| Emails and websites are stored lowercase (makes the plain unique keys case-insensitive); usernames `^[a-z0-9_]{3,30}$` | CHECK | DR-07, DR-08 |
+| A `REJECTED` organization has a reason; any decided one has a reviewer UID and time | CHECK | DR-10 |
+| `volunteers_needed` > 0 when set; a `CLOSED` listing has `closed_at`; latitude/longitude in range | CHECK | FR-4.2, FR-5.4 |
+| End after start for scheduled shifts and logged shifts; `hours` is a positive multiple of 0.25 | CHECK | DR-09, DR-14 |
+| Status timestamps: `decided_at`, `responded_at`, `answered_at`, `used_at`, `revoked_at` are set when the status says so | CHECK | A8 Appendix A |
+| An hour request leaves `DRAFT` only with the unpaid certification and `submitted_at` | CHECK | DR-18, FR-7.3 |
+| A link expires exactly 14 days after sending; an `ACTIVE` link has a token hash | CHECK | DR-11, FR-7.4 (CR-2026-01 may change 14 to 7) |
+| Shift decisions name a shift; decisions and link events record the actor's email | CHECK | FR-7.6 |
+| Milestone badges only at 5, 10, 15, 20, 25, 30 hours | CHECK | FR-9.5 |
+| `audit_event` rejects every UPDATE and DELETE | trigger `audit_event_no_update_delete` | DR-05 |
+| Row level security on all 19 tables, with no policies | `ENABLE ROW LEVEL SECURITY` | DM-07, NFR-SEC-01 |
+
+Not enforced in the database yet: the cross-table rules DR-04 (shift deletes only while DRAFT), DR-12 (accept cap), DR-13 (background-check transitions), DR-17 (supervisor from the same organization) and DR-19 (hours only for accepted applications at verified organizations). The API enforces them in its transactions when those features are built (Sprints 2 and 3).
 
 ## Endpoints
 
@@ -165,7 +197,7 @@ How they work:
 
 - To test a 🔒 route, mock `firebaseAdmin.js` as `{ auth: () => ({ verifyIdToken: mockVerifyIdToken }) }`. Then make `mockVerifyIdToken` resolve to a fake decoded token (`{ uid: "..." }`) or reject. See `tests/auth.test.js`. The mock function's name must start with `mock` so Jest allows it inside `jest.mock()`.
 
-**Current coverage (81 tests):**
+**Current coverage (90 tests):**
 - `tests/opportunities.test.js`: `GET /opportunities` (list, keyword/city filters, 500 on DB error) and `GET /opportunities/:id` (found, 404).
 - `tests/auth.test.js`: `verifyFirebaseToken` via `PUT /users/:id/opportunities/add` (no header, non-Bearer header, unverifiable token → 401; a verified uid reaches the controller).
 - `tests/gamification.test.js`: the level curve, points per opportunity, and the apply endpoint (awards server-side points, ignores client-sent points/level, no double award, 403 for another user, 404 unknown opportunity, 400 missing id), plus `PUT /users/points` being gone and `POST /users/onboarding` ignoring client points/level.
@@ -177,13 +209,16 @@ How they work:
 - `tests/flag-badges.test.js`: with the flag off `/badges` reads and writes answer 503, and onboarding and applying still succeed (points still awarded) with `badgesEarned: []` and no badge lookups; with it on onboarding awards the Newcomer badge.
 - `tests/flag-friends.test.js`: with the flag off all eight `/friends` routes answer 503 before auth or the database, and other routes still answer; with it on they reach auth again.
 - `tests/flag-confirmationEmail.test.js`: with the flag off the email endpoint answers 503 before auth and sends nothing, and other routes still answer; with it on the email is sent.
+- `tests/seed.test.js`: the seed against an in-memory fake: 12 categories and 8 badges, milestone thresholds, idempotent reruns, demo data linked to existing categories, `example.org`-only lowercase addresses, reviewer fields on decided organizations, and a loud failure on an unknown category.
 - `tests/featureFlagsSync.test.js`: the other services' copies of the flag list (`VolunteerSearch/feature_flags.py` and `VolunteerUI/src/config/featureFlags.js`) have exactly the same flags and values as `config/featureFlags.js`. It reads the files as text, so each flag must stay on its own line.
 
 To mock `prisma.$transaction`, make it call its callback with the mock client (see the top of `tests/gamification.test.js`). Tests that need an admin set `process.env.ADMIN_UIDS` and delete it in `beforeEach`.
 
 Everything else is untested so far.
 
-**CI:** the `api` job in `.github/workflows/ci.yml` runs `npm test` on every PR (see [KEY_DECISIONS.md](../KEY_DECISIONS.md#ci-github-actions-one-job-per-service)).
+**Database tests:** `prisma/tests/constraints.sql` inserts valid rows, then checks that 20 invalid ones are rejected with the right error (the 9 A8 ran in PGlite plus 11 for rules added since), that deleting an account cascades to its volunteer row and that RLS is on for every table. Run it with `npm run test:db` on a migrated, empty database.
+
+**CI:** the `api` job in `.github/workflows/ci.yml` runs `npm test` on every PR (see [KEY_DECISIONS.md](../KEY_DECISIONS.md#ci-github-actions-one-job-per-service)). The `migrations` job (**VolunteerAPI migrations**) starts a Postgres 16 container and runs `prisma migrate deploy`, `prisma migrate diff --exit-code` (schema and SQL agree), `npm run test:db` and `npm run seed:demo` twice ([D-API-010](#d-api-010-move-to-the-srs-v30-data-model-a8-replacing-the-prototype-schema)).
 
 ## Known issues
 
@@ -378,3 +413,52 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - Every new feature route needs `requireFeature`; nothing enforces that automatically yet.
   - 503 is used rather than 404 so clients and logs can tell "switched off on purpose" from "doesn't exist".
 - **SRS reference:** _TBD_ (availability / maintainability)
+
+### D-API-010: Move to the SRS v3.0 data model (A8), replacing the prototype schema
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+- **Context:** Sprint 0 task TE-01 (SRS v3.0 Section 12.2): migrate the prototype schema to the A8 model before any organization-side feature is built. The prototype's single `User` table, implicit many-to-many tables and free-text statuses can't hold organizations' verification, applications, background-check status or hour verification, and can't enforce the A8 data rules (DR-01 to DR-19). The development database only held 304 scraped listings from 260 organizations and throwaway test users.
+- **Options considered:**
+  1. *Replace the schema in one migration and drop the prototype's data.* Chosen, after the project owner decided on 2026-12-13 to drop the scraped listings (CR-2026-19, which retires assumption AS-6) and to reset the test users (a data reset, not a requirement change, so no CR).
+  2. *Keep the scraped listings as "legacy" rows* with a source column and nullable supervisor and contact fields (assumption AS-6, "browse-only until claimed"). Rejected by the project owner: every listing would need special cases, and the pilot only needs the partner organizations' own listings.
+  3. *Migrate the test users* (backfill email from Firebase, ask for 18+ on next sign-in). Rejected: the rows were throwaway, and the backfill costs hours for no benefit.
+  4. *Expand and contract over several releases* (new tables next to the old, then move code, then drop). Rejected: with no data worth keeping, it doubles the work and leaves two models side by side for weeks.
+  5. *Let Prisma generate the migration with `prisma migrate dev`.* Not possible in the session that wrote it: Prisma's schema engine binary couldn't be downloaded there. Instead the SQL was generated from `schema.prisma` by a script that follows Prisma's output conventions, tested on Postgres 16, and is checked by CI with `prisma migrate diff --exit-code` (below).
+- **Decision:**
+  - `schema.prisma` now models the 19 A8 tables and 11 enums. Tables and columns use A8's snake_case names through `@@map` and `@map`; Prisma model and field names are PascalCase and camelCase.
+  - One migration, `20261214000000_a8_data_model`, drops the 10 prototype tables and creates the new ones. The prototype migrations stay in the history, so `migrate deploy` still works on a database that has them.
+  - The rules Prisma can't express (CHECK constraints, an append-only trigger on `audit_event`, row level security on every table) are hand-written at the end of that migration and listed in [Database rules outside schema.prisma](#database-rules-outside-schemaprisma).
+  - Deviations from the A8 draft DDL: (a) keys are `SERIAL` (what Prisma generates) instead of `GENERATED ALWAYS AS IDENTITY`; sequences never reuse a value, so DR-01 still holds. (b) Case-insensitive uniqueness of supervisor emails and websites comes from storing them lowercase (a CHECK) plus a plain unique key, instead of `lower()` expression indexes, which Prisma can't model and would report as drift. (c) TIMESTAMPTZ columns are `TIMESTAMPTZ(6)` and TIME columns `TIME(6)`.
+  - A new CI job, **VolunteerAPI migrations**, applies every migration to a throwaway Postgres 16, fails if `schema.prisma` and the SQL disagree, runs the database rule tests and seeds twice.
+- **Rationale:** The A8 model was designed and checked for exactly these requirements, so implementing it as written keeps the SRS and the code traceable (RTM). Enforcing rules in the database as well as the API (DM-10) means a bug in a controller can't store an invalid shift, an edited audit event or a volunteer without the 18+ confirmation. Hand-written SQL is the riskiest part, so CI checks it against Prisma on every PR.
+- **Consequences:**
+  - **All prototype data is deleted** the first time this migration runs against a database, including Supabase and any Render deploy (Render's build command runs `prisma migrate deploy`). That was the intent, but it can't be undone without a backup.
+  - Every controller, `lib/gamification.js`, `lib/badges.js`, `level.js`, the UI and the search service must move to the new model. Until those stacked PRs merge, the code doesn't run against this schema, so the stack must merge together.
+  - Points no longer come from applying (FR-9.1: confirmed hours only), and the prototype's seven badges are replaced by the eight in SRS v3.0, so gamification behavior changes when the code moves over.
+  - The cross-table rules (DR-04, DR-12, DR-13, DR-17, DR-19) are not in the database yet; the API enforces them when those features are built.
+  - Changing a column named in a hand-written rule needs a new migration that updates the rule too.
+  - Assumption AS-6 in SRS v3.0 (scraped listings stay browse-only) no longer applies. CR-2026-19 records that for Dr. Primo's approval in COSC 4322.
+- **SRS reference:** TE-01; DR-01 to DR-19; A8 Appendices A and C; DM-07; NFR-SEC-01, NFR-SEC-02, NFR-PRIV-01, NFR-PRIV-02.
+
+### D-API-011: Seed reference data separately from synthetic demo data
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+- **Context:** The old `seed.js` deleted every organization, opportunity and badge, then loaded the scraped listings and the prototype's seven badges, and copied every Firebase user into the database. Under the new model (D-API-010) the scraped listings are dropped, the badges are different, and accounts are created on first sign-in. The A8 CRUD matrix also assigns the creation of `InterestCategory` and `Badge` rows to a seed, because no user creates them. Staging needs realistic but fake data (TE-02).
+- **Options considered:**
+  1. *Two modes: `npm run seed` for reference data only, `npm run seed:demo` for reference data plus fictional organizations and listings.* Chosen.
+  2. *Put reference data in the migration as INSERTs.* Rejected: changing a badge description would need a new migration, and Prisma's seed is the expected place.
+  3. *Keep one seed that always adds demo data.* Rejected: running it against production would publish fake listings.
+- **Decision:**
+  - `lib/referenceData.js` holds the 12 interest categories (the causes onboarding already offers) and the 8 SRS v3.0 badges (Consistency, Variety, six Milestones). The seed and later code import the same constants.
+  - `seed.js` exports `seedReference(db)` and `seedDemo(db)`. Both are idempotent: they match rows on a unique key (category or badge name, organization website) and never update or delete. Neither creates users.
+  - Demo data is three clearly fictional organizations on `example.org` (a domain reserved for documentation, so a demo email can never reach a real organization): two verified with listings and supervisors, one pending with none.
+  - A seed error now exits with status 1 (the old seed logged it and exited 0).
+- **Rationale:** Reference data must exist everywhere, demo data must never reach production, and reruns must be safe so a deploy or a teammate can run the seed at any time.
+- **Consequences:**
+  - The Scrapy project in `opp_scraper/` is no longer used by anything. It's kept for now; removing it is a separate change.
+  - A badge or category whose name changes in `referenceData.js` is inserted as a new row (the old one stays) because the seed never updates. Renames need a migration or a manual fix.
+  - Badge images are empty until designs exist; the UI must handle a missing `imageUrl`.
+- **SRS reference:** TE-01, TE-02; A8 Section 10 (CRUD matrix, "Seed migration"); FR-1.3, FR-3.2, FR-9.2, FR-9.4, FR-9.5.
+

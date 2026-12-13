@@ -35,6 +35,54 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
 
+  migrations:
+    # New check (D-API-010). Proves on a real Postgres 16 that the migrations apply,
+    # match schema.prisma, enforce the A8 rules and seed cleanly. Uses no secrets:
+    # the database is a throwaway service container.
+    name: VolunteerAPI migrations
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: vgo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/vgo
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/vgo
+      SHADOW_URL: postgresql://postgres:postgres@localhost:5432/vgo_shadow
+    defaults:
+      run:
+        working-directory: VolunteerAPI
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: VolunteerAPI/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      # Every migration, prototype ones included, applies to an empty database.
+      - run: npx prisma migrate deploy
+      # Fails if schema.prisma and the migration SQL disagree (hand-written SQL, D-API-010).
+      - run: psql "$DIRECT_URL" -c "CREATE DATABASE vgo_shadow"
+      - run: >-
+          npx prisma migrate diff --from-migrations prisma/migrations
+          --to-schema-datamodel prisma/schema.prisma
+          --shadow-database-url "$SHADOW_URL" --exit-code
+      # CHECK constraints, append-only trigger and RLS (prisma/tests/constraints.sql).
+      - run: npm run test:db
+      # Seeds twice to prove it's idempotent, then checks the counts.
+      - run: npm run seed:demo && npm run seed:demo
+      - run: |
+          psql "$DIRECT_URL" -At -c "SELECT (SELECT count(*) FROM interest_category), (SELECT count(*) FROM badge), (SELECT count(*) FROM organization), (SELECT count(*) FROM opportunity)" | tee counts.txt
+          test "$(cat counts.txt)" = "12|8|3|3"
+
   ui:
     # Name kept as-is: branch rules require a check called "VolunteerUI lint + build".
     name: VolunteerUI lint + build
