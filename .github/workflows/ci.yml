@@ -44,17 +44,19 @@ jobs:
     services:
       postgres:
         image: postgres:16
+        # Throwaway container that only exists inside the CI runner. It uses trust auth so
+        # no password appears in this file (secret scanners flag even dummy ones).
         env:
-          POSTGRES_PASSWORD: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: vgo
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/vgo
-      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/vgo
-      SHADOW_URL: postgresql://postgres:postgres@localhost:5432/vgo_shadow
+      DATABASE_URL: postgresql://postgres@localhost:5432/vgo
+      DIRECT_URL: postgresql://postgres@localhost:5432/vgo
+      SHADOW_URL: postgresql://postgres@localhost:5432/vgo_shadow
     defaults:
       run:
         working-directory: VolunteerAPI
