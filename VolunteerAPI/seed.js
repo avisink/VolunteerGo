@@ -1,180 +1,180 @@
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
-const fs = require("fs");
-const path = require("path");
-const admin = require("../VolunteerAPI/firebase/firebaseAdmin.js");
+// Seeds the database for the A8 data model (D-API-011).
+//
+//   npm run seed          reference data only: interest categories and badges.
+//                         Safe on any database, production included; run after migrating.
+//   npm run seed:demo     reference data plus synthetic demo organizations and listings,
+//                         for local development and staging only (TE-02).
+//
+// Both are idempotent: rows are matched on a unique key and left alone if present.
+// The seed never creates users: accounts come from Firebase on first sign-in.
+// The scraped prototype listings are no longer seeded (dropped on 2026-12-13, CR-2026-19).
 
-async function seed() {
+const { INTEREST_CATEGORIES, BADGES } = require("./lib/referenceData");
+
+// Fictional organizations on example.org (reserved for documentation, RFC 2606), so demo
+// data can never be mistaken for, or email, a real organization.
+const DEMO_ORGANIZATIONS = [
+  {
+    name: "Example Community Pantry",
+    contactPerson: "Jordan Example",
+    contactEmail: "pantry@example.org",
+    contactPhone: "+15125550101",
+    website: "https://pantry.example.org",
+    status: "VERIFIED",
+    supervisors: [{ name: "Riley Example", email: "riley@pantry.example.org" }],
+    opportunities: [
+      {
+        title: "Sort and pack food donations",
+        description: "Sort donated food, check dates and pack boxes for families.",
+        location: "East Austin, TX 78702",
+        timeCommitment: "3 hours per shift",
+        orientationLength: "30 minutes",
+        volunteersNeeded: 6,
+        interests: ["Poverty & Hunger", "Community Building"],
+        shifts: [
+          { date: "2027-02-06", start: "09:00", end: "12:00" },
+          { date: "2027-02-13", start: "09:00", end: "12:00" },
+        ],
+      },
+      {
+        title: "Weekend grocery delivery helper",
+        description: "Ride along to deliver groceries to older neighbors. Drivers are staff.",
+        location: "Austin, TX 78721",
+        isOngoing: true,
+        timeCommitment: "2 hours per week",
+        orientationLength: "1 hour",
+        requiresBackgroundCheck: true,
+        requiresOrientation: true,
+        interests: ["Elderly Care", "Poverty & Hunger"],
+      },
+    ],
+  },
+  {
+    name: "Example Youth Reading Club",
+    contactPerson: "Morgan Example",
+    contactEmail: "reading@example.org",
+    contactPhone: "+15125550102",
+    website: "https://reading.example.org",
+    status: "VERIFIED",
+    supervisors: [{ name: "Avery Example", email: "avery@reading.example.org" }],
+    opportunities: [
+      {
+        title: "After-school reading buddy",
+        description: "Read with elementary students and help with homework.",
+        location: "Austin, TX 78702",
+        isOngoing: true,
+        timeCommitment: "1.5 hours per week",
+        orientationLength: "45 minutes",
+        requiresBackgroundCheck: true,
+        requiresTraining: true,
+        roles: ["Reading buddy", "Homework helper"],
+        interests: ["Education & Learning", "Youth Development"],
+      },
+    ],
+  },
+  {
+    // Shows the verification queue (FR-2.1): pending, so it has no listings.
+    name: "Example Park Cleanup Crew",
+    contactPerson: "Taylor Example",
+    contactEmail: "parks@example.org",
+    contactPhone: "+15125550103",
+    website: "https://parks.example.org",
+    status: "PENDING",
+    supervisors: [],
+    opportunities: [],
+  },
+];
+
+const DEMO_REVIEWER_UID = "seed-demo-reviewer";
+
+async function seedReference(db) {
+  for (const name of INTEREST_CATEGORIES) {
+    await db.interestCategory.upsert({ where: { name }, update: {}, create: { name } });
+  }
+  for (const badge of BADGES) {
+    await db.badge.upsert({ where: { name: badge.name }, update: {}, create: badge });
+  }
+  return { interestCategories: INTEREST_CATEGORIES.length, badges: BADGES.length };
+}
+
+// "09:00" on a fixed date, as Prisma expects for a TIME column.
+const time = (hhmm) => new Date(`1970-01-01T${hhmm}:00.000Z`);
+
+async function seedDemo(db) {
+  const categories = await db.interestCategory.findMany();
+  const categoryId = new Map(categories.map((c) => [c.name, c.interestCategoryId]));
+  let organizations = 0;
+  let opportunities = 0;
+
+  for (const org of DEMO_ORGANIZATIONS) {
+    const existing = await db.organization.findUnique({ where: { website: org.website } });
+    if (existing) continue;
+
+    const decided = org.status !== "PENDING";
+    const created = await db.organization.create({
+      data: {
+        name: org.name,
+        contactPerson: org.contactPerson,
+        contactEmail: org.contactEmail,
+        contactPhone: org.contactPhone,
+        website: org.website,
+        status: org.status,
+        reviewedByUid: decided ? DEMO_REVIEWER_UID : null,
+        reviewedAt: decided ? new Date() : null,
+        supervisors: { create: org.supervisors },
+      },
+      include: { supervisors: true },
+    });
+    organizations += 1;
+
+    for (const opp of org.opportunities) {
+      const { interests, shifts = [], ...fields } = opp;
+      const missing = interests.filter((name) => !categoryId.has(name));
+      if (missing.length) throw new Error(`Unknown interest categories: ${missing.join(", ")}`);
+      await db.opportunity.create({
+        data: {
+          ...fields,
+          organizationId: created.organizationId,
+          supervisorId: created.supervisors[0].supervisorId,
+          interests: {
+            create: interests.map((name) => ({ interestCategoryId: categoryId.get(name) })),
+          },
+          scheduledShifts: {
+            create: shifts.map((s) => ({
+              shiftDate: new Date(`${s.date}T00:00:00.000Z`),
+              startTime: time(s.start),
+              endTime: time(s.end),
+            })),
+          },
+        },
+      });
+      opportunities += 1;
+    }
+  }
+  return { organizations, opportunities };
+}
+
+async function main(argv = process.argv.slice(2)) {
+  const { PrismaClient } = require("@prisma/client");
+  const db = new PrismaClient();
   try {
-    console.log("🌱 Seeding database...\n");
-
-    await prisma.opportunity.deleteMany();
-    await prisma.organization.deleteMany();
-
-    const opportunityData = JSON.parse(
-      fs.readFileSync(
-        path.join(
-          __dirname,
-          "./opp_scraper/opp_scraper/opportunity_updated.json"
-        ),
-        "utf8"
-      )
-    );
-
-    
-    const uniqueOrgsMap = new Map();
-
-
-    for (const opp of opportunityData) {
-      const orgName = opp.organizationName?.trim();
-      if (!orgName) continue;
-
-      if (!uniqueOrgsMap.has(orgName)) {
-        uniqueOrgsMap.set(orgName, {
-          name: orgName,
-          tags: opp.orgTags?.[0] ?? [],
-          location: opp.orgLocation?.[0] ?? "Unknown Location",
-        });
-      }
+    console.log("Seeding reference data...");
+    console.log(await seedReference(db));
+    if (argv.includes("--demo")) {
+      console.log("Seeding synthetic demo organizations (development and staging only)...");
+      console.log(await seedDemo(db));
     }
-
-    const uniqueOrgs = Array.from(uniqueOrgsMap.values());
-
-    console.log("📋 Seeding organizations...");
-    for (const org of uniqueOrgs) {
-      await prisma.organization.create({
-        data: {
-          name: org.name,
-          tags: org.tags,
-          location: org.location,
-        },
-      });
-    }
-    console.log(`✅ Created ${uniqueOrgs.length} organizations`);
-
-
-    const organizations = await prisma.organization.findMany();
-
-    console.log("\n🎯 Seeding opportunities...");
-    for (const opportunity of opportunityData) {
-      const org = organizations.find(
-        (o) => o.name === opportunity.organizationName
-      );
-
-      if (!org) {
-        console.warn(
-          `⚠️ Organization not found for opportunity "${opportunity.name}"`
-        );
-        continue;
-      }
-      
-      await prisma.opportunity.create({
-        data: {
-          name: opportunity.name,
-          tags: opportunity.tags,
-          requirements: opportunity.requirements,
-          date: opportunity.date,
-          description: opportunity.description,
-          location: opportunity.volunteerLocation,
-          skills: opportunity.skills,
-          imageUrl: opportunity.imageUrl,
-          status: opportunity.status,
-          points: opportunity.points ?? 10,
-          organizationId: org.id,
-        },
-      });
-    }
-    console.log(`✅ Created ${opportunityData.length} opportunities`);
-
-
-    // ✅ Firebase user seeding
-    console.log("\n👤 Seeding users from Firebase Auth...");
-    const { users: firebaseUsers } = await admin.auth().listUsers(1000);
-
-    for (const fbUser of firebaseUsers) {
-      const { uid, email, displayName, photoURL } = fbUser;
-
-      await prisma.user.upsert({
-        where: { firebaseUid: uid },
-        update: {},
-        create: {
-          firebaseUid: uid,
-          username: displayName || email?.split("@")[0] || `user_${uid.slice(0, 6)}`,
-          name: displayName || null,
-          avatarUrl:
-            photoURL ||
-            "https://i.ibb.co/rf6XN61Q/plant.png",
-          points: 0,
-          level: 1,
-        },
-      });
-    }
-
-    console.log(`✅ Seeded ${firebaseUsers.length} Firebase users`);
-
-    console.log("\n🏅 Seeding badges...");
-    await prisma.badge.deleteMany();
-
-    const badges = [
-      {
-        name: "Animal Advocate",
-        description: "Awarded for applying to animal-related opportunities",
-        imageUrl: "https://i.postimg.cc/vDy8pfBr/1-removebg-preview.png"
-      },
-      {
-        name: "Planet Protector",
-        description: "Awarded for applying to environment-related opportunities",
-        imageUrl: "https://i.postimg.cc/KRvGYbt4/2-removebg-preview.png"
-      },
-      {
-        name: "Heart of the Community",
-        description: "Awarded for applying to community-related opportunities",
-        imageUrl: "https://i.postimg.cc/RWWvcTsB/3-removebg-preview.png"
-      },
-      {
-        name: "Volunteer Connector",
-        description: "Awarded for connecting with volunteer opportunities",
-        imageUrl: "https://i.postimg.cc/dhgwnTpT/4-removebg-preview.png"
-      },
-      {
-        name: "Impact Leader",
-        description: "Awarded for leadership in volunteering and impact",
-        imageUrl: "https://i.postimg.cc/QB5szdZY/5-removebg-preview.png"
-      },
-      {
-        name: "First Steps",
-        description: "Awarded for completing your first application",
-        imageUrl: "https://i.postimg.cc/nM1VZrj6/6-removebg-preview.png"
-      },
-      {
-        name: "Newcomer Badge",
-        description: "Awarded for completing onboarding",
-        imageUrl: "https://i.postimg.cc/4mLJ701P/7-removebg-preview.png"
-      }
-    ];
-
-    for (const badge of badges) {
-      await prisma.badge.create({ data: badge });
-    }
-
-    console.log(`✅ Created ${badges.length} badges`);
-
-
-    console.log("\n🎉 Seeding complete!");
-  } catch (err) {
-    console.error("❌ Error seeding:", err);
+    console.log("Seeding complete.");
   } finally {
-    await prisma.$disconnect();
+    await db.$disconnect();
   }
 }
 
-seed();
+if (require.main === module) {
+  main().catch((err) => {
+    console.error("Seeding failed:", err);
+    process.exit(1);
+  });
+}
 
-
-// you need to download python first, at least version 3.11
-// then you need to install scrapy with pip3 install scrapy
-// then you need to navigate to this directory where the spider is located /opp_scraper
-// then you can run the spider with scrapy crawl opportunity 
-// then run python3 opp_scraper/add_date_to_opportunities.py in the same /opp_scraper directory
-// then go back to volunteerapi directory in terminal and run node seed. js
-// then go to http://localhost:5173/map in the browser to see the map populated with the opporunities or th eopportunity grid even, idk
+module.exports = { seedReference, seedDemo, DEMO_ORGANIZATIONS, main };

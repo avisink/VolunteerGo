@@ -55,7 +55,9 @@ cd VolunteerAPI
 npm install
 npm run dev        # nodemon server.js
 npm start          # node server.js
-npm run seed       # = node seed.js; seeds DB (wipes Opportunity/Organization/Badge rows first)
+npm run seed       # = node seed.js; reference data (interest categories, badges); idempotent
+npm run seed:demo  # + fictional example.org organizations and listings (dev/staging only)
+npm run test:db    # database rule tests (psql, needs a migrated empty DB at $DIRECT_URL)
 npx prisma migrate dev --name <name>   # create/apply a migration
 npx prisma generate                    # regenerate the Prisma client after schema changes
 ```
@@ -79,7 +81,7 @@ pytest tests/test_search.py -k stop     # tests matching a name
 ```
 
 ### CI
-`.github/workflows/ci.yml` (GitHub Actions) runs on every PR and on pushes to `main`, with three parallel jobs and no secrets: `api` (`npm test`), `ui` (`npm run lint`, where errors block and warnings don't, then `npm test`, then `npm run build`), and `search` (`pytest`). When adding tests or changing how a service is built, make sure its CI job still covers it.
+`.github/workflows/ci.yml` (GitHub Actions) runs on every PR and on pushes to `main`, with four parallel jobs and no secrets: `api` (`npm test`), `migrations` (applies the Prisma migrations to a throwaway Postgres 16, checks them against `schema.prisma` with `prisma migrate diff --exit-code`, runs `prisma/tests/constraints.sql` and seeds), `ui` (`npm run lint`, where errors block and warnings don't, then `npm test`, then `npm run build`), and `search` (`pytest`). When adding tests or changing how a service is built, make sure its CI job still covers it.
 
 Automated PR review is **GitHub Copilot code review** (turned on by a repo ruleset), guided by `.github/copilot-instructions.md`. The full rubric is the `/pr-review` skill (`.claude/skills/pr-review/SKILL.md`), for local use. If you change one, change both. Don't add Claude-powered review jobs to CI. Rationale is in KEY_DECISIONS.md.
 
@@ -104,12 +106,9 @@ The root `package.json` is a stray dependency list, not a workspace — don't in
 - `VolunteerSearch` is stateless with respect to the DB: on startup (FastAPI `lifespan` in `VolunteerSearch/main.py`) it fetches all opportunities from `VolunteerAPI`'s `/opportunities` endpoint, builds a text blob per opportunity, and (in non-production only) encodes them with `sentence-transformers` (`all-MiniLM-L6-v2`) into cached vectors (`opportunity_vecs.pkl`). In production (`ENV=production`) it skips the embedding model entirely and falls back to pure keyword scoring — the two code paths in `/search` (`IS_PRODUCTION` branch) behave quite differently, so check which one is relevant before changing scoring logic. Opportunity data is only refreshed when the service restarts, not live.
 
 ### VolunteerAPI structure
-Standard Express MVC-ish layout: `routes/` mount path prefixes in `server.js` (`/users`, `/opportunities`, `/organizations`, `/badges`, `/friends`) and delegate to `controllers/`, which use the shared Prisma client from `db/db.js`. `prisma/schema.prisma` is the source of truth for the data model — key relations:
-- `Organization` 1—N `Opportunity`.
-- `User` M—N `Opportunity` twice (`opportunities` = applied/joined, `savedOpportunities` = bookmarked) — distinguish these when querying or updating.
-- `User` M—N `User` (`friends`/`friendOf`, self-relation) plus a separate `FriendRequest` model for pending sender/receiver requests with a `status` field.
-- `User` M—N `Badge`.
-- `Chat` stores chat prompts/responses by `conversationId` (see CONTEXT.md for a naming mismatch to check before touching chat persistence). Note `routes/chatRoutes.js` exists but is **not mounted** in `server.js`, so the chat endpoint is currently unreachable.
+Standard Express MVC-ish layout: `routes/` mount path prefixes in `server.js` (`/users`, `/opportunities`, `/organizations`, `/badges`, `/friends`) and delegate to `controllers/`, which use the shared Prisma client from `db/db.js`. `prisma/schema.prisma` is the source of truth for the data model. Since D-API-010 it is the SRS v3.0 / A8 model: 19 snake_case tables (`@@map`) with camelCase Prisma names. Key relations: `UserAccount` to 0..1 `Volunteer` and 0..1 `Coordinator` (table per subclass, shared key); `Organization` has `Coordinator`s, `Supervisor`s (no account) and `Opportunity`s; `Application` (volunteer × opportunity, unique) carries the background-check status; `HourRequest` → `Shift`, `SignedLink` (token hash only), `AuditEvent` (append-only); `FriendRequest` (an ACCEPTED row is the friendship); `Badge`/`BadgeAward`; `InterestCategory` with `VolunteerInterest`/`OpportunityInterest`. CHECK constraints, the audit trigger and RLS are hand-written in the migration SQL and tested by `prisma/tests/constraints.sql` (API README, "Database rules outside schema.prisma").
+
+**TE-01 in progress:** controllers, `lib/`, the UI and the search service still use the prototype models (`User`, `Opportunity.name`, `Chat`, ...) until the stacked PRs land; see KEY_DECISIONS.md ("Data model"). Don't merge part of that stack.
 
 Note: the README describes search as "OpenAI embeddings", but `VolunteerSearch` actually uses local `sentence-transformers` (no OpenAI dependency); OpenAI is only used by the API's chat controller.
 
@@ -119,7 +118,7 @@ Feature flags: `config/featureFlags.js` holds one boolean per gateable feature a
 
 Gamification logic: points and levels are computed **only on the server**, in `lib/gamification.js` (D-API-005). Applying to an opportunity (`PUT /users/:id/opportunities/add`, 🔒) awards the opportunity's points and recomputes the level in one transaction. Never add an endpoint that lets the client set points or level. `level.js` is a manual backfill that uses the same helper. Badges are awarded only by the server, in `lib/badges.js`, as part of the action that earns them (apply, onboarding, friend accept; D-API-006). There's no award endpoint, and the client never decides badges.
 
-`opp_scraper/` is a separate Scrapy project used to scrape opportunity listings into `opportunity_updated.json`, which `seed.js` reads to populate `Organization`/`Opportunity` rows (deduplicating organizations by name) when seeding the database.
+`opp_scraper/` is the prototype's Scrapy project for scraped listings. Nothing uses it since D-API-011: the scraped listings were dropped (CR-2026-19) and `seed.js` now seeds only reference data, plus fictional `example.org` demo data with `--demo`.
 
 ### VolunteerUI structure
 - `contexts/` holds app-wide React Context providers wrapped around the whole app in `components/App/App.jsx` (`OpportunityProvider`, `ProfileProvider`, `LeaderboardProvider`) plus `hooks/useAuth.jsx`'s `AuthProvider`, which wraps Firebase's `onAuthStateChanged` and exposes `{ user, token, isLoaded, isSignedIn }`.

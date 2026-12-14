@@ -4,39 +4,26 @@ Running notes on this codebase — quirks, gotchas, and things worth knowing tha
 
 ## Current status / session handoff
 
-_Last updated 2026-10-23. Start here in a new session; overwrite this section as things change, don't append._
+_Last updated 2026-12-13. Start here in a new session; overwrite this section as things change, don't append._
 
 **Where things stand**
-- Working branch: `context-setting` (the user prefers committing here and opening PRs from it). PRs go to the **fork's** `main`: `gh pr create -R avisink/VolunteerGo --base main`. Never target `ftl-pod/VolunteerGo`.
-- PRs #1–#4 are merged (#4: server points/badges/auth, lint, Copilot review, Render config).
-- Tests: VolunteerAPI has **44** Jest tests (`opportunities`, `auth`, `gamification`, `access`); VolunteerSearch has 12 pytest tests; VolunteerUI has 2 Vitest tests (a smoke test, D-UI-003; lint must be error-free, then tests, then build).
-- Latest decision IDs: **D-API-008, D-UI-002, D-SEARCH-002**. KEY_DECISIONS.md has entries for auth, CI, PR review (Claude superseded → Copilot) and hosting.
+- COSC 4311 is done (SRS v3.0 baselined). Sprint 0 of COSC 4322 runs Dec 14, 2026 to Jan 15, 2027: TE-01 schema, TE-02 staging, TE-03 middleware, TE-04 scheduled jobs, TE-05 CI gates (SRS v3.0 Section 12.6).
+- **TE-01 is a stack of PRs that must merge together** (KEY_DECISIONS.md, "Data model"). PR 1, branch `sprint0/te01-schema`: the A8 schema, its migration, the database rule tests, the new seed and the CI migrations job. Still to come on top of it: API controllers and `lib/`, then the UI, then VolunteerSearch.
+- PRs go to `main` on `avisink/VolunteerGo`. Latest decision IDs: **D-API-011, D-UI-004, D-SEARCH-003**.
 
-**Decisions made 2026-10-23**
-- D-API-006: badges are awarded only by the server (`lib/badges.js`) inside apply, onboarding and friend accept, and returned as `badgesEarned`. `POST /badges/give` and the UI's `badgeService.js` were removed.
-- D-API-007: every write needs a token. Catalog writes (opportunities/orgs/badges) need `ADMIN_UIDS`; `:id` user writes are self-only; `POST /users` takes the UID from the token; confirmation email only goes to the caller.
-- D-API-008: `directUrl` in `schema.prisma` for Supabase; `npm run seed` = `node seed.js`.
-- D-SEARCH-002: `requirements-prod.txt` (no PyTorch) and CORS from `FRONTEND_URL`.
-- KEY_DECISIONS "Hosting": Render free tier for all three services via `render.yaml`, Supabase for the DB, new Firebase project, all on the user's accounts.
-
-**Setup status (2026-10-23)**
-- ✅ New Firebase project **`volunteer-go`** (service key + UI web config) and Supabase (`aws-1-us-west-2` pooler). Migrations applied; seeded with 260 organizations, 304 opportunities, 7 badges.
-- ✅ Verified end to end with real services via the local API (throwaway users, cleaned up afterwards): sign-in, user creation, onboarding Newcomer badge, apply points/level/badges, no double award, 403/401 access rules, save, friend request + Connector badge, search loading 304 opportunities.
-- ⚠️ API writes are slow from local (1–5 s per apply/accept): several sequential queries per request to a us-west-2 database. Worth measuring again once deployed (Render's region should match Supabase's).
+**Decisions made 2026-12-13 (project owner)**
+- Drop the 304 scraped listings and 260 organizations instead of keeping them as legacy rows: CR-2026-19, which retires SRS assumption AS-6.
+- Reset the throwaway test users instead of migrating them (no requirement change).
+- Keep both sign-in methods, email/password and Google: CR-2026-20 changes FR-1.1. Not documented in KEY_DECISIONS.md yet; give it its own small doc PR.
 
 **Waiting on the user**
-1. Try the UI in a browser (`npm run dev` in all three services) and sign up for real. Then set `ADMIN_UIDS` to their UID if they want admin rights.
-2. The Render deploy (steps below; pick the **Oregon** region to match Supabase's us-west-2).
-3. Copilot code review ruleset (and optionally "require status checks" on `main`).
-4. Optional `.env` cleanup in `VolunteerAPI/.env` (leftover `FIREBASE_SERVICE_ACCOUNT`, `VITE_GOOGLE_*`, `VITE_FIREBASE_*`, `VITE_API_BASE_URL`; nothing reads them locally).
-
-**Suggested next tasks for Claude**
-1. Help with the Render deploy, then re-run the end-to-end check against the deployed URLs.
-2. Fix the 7 `exhaustive-deps` warnings one at a time, with browser testing.
-3. Smaller fixes: VolunteerSearch `/search` 500 with no opportunities; unmounted chat route; friend accept not atomic.
-4. Later: integration tests against real Postgres in CI; UI component tests; free-provider map.
+1. Review the TE-01 stack, then merge it in order in one sitting.
+2. After merging: `npx prisma migrate deploy` then `npm run seed` (and `seed:demo` on non-production databases) on Supabase. The migration deletes the prototype data.
+3. Add **VolunteerAPI migrations** to the required status checks once it has passed on `main`.
+4. Add CR-2026-19 and CR-2026-20 to the SRS change request log for Dr. Primo.
 
 **Environment notes for Claude**
+- In Claude's cloud sessions `binaries.prisma.sh` is blocked, so `prisma generate` and `prisma migrate` can't run there. `prisma validate` and `prisma format` work if `PRISMA_QUERY_ENGINE_LIBRARY` and `PRISMA_SCHEMA_ENGINE_BINARY` point at dummy files. Test SQL on a local Postgres (`apt` Postgres 16 is usually present) and let CI's migrations job run Prisma.
 - The user's npm config blocks package install scripts (`allowScripts`). Don't approve them; tests don't need them. CI uses `npm ci --ignore-scripts`.
 - Local versions are Node 26 and Python 3.14; CI uses Node 24 and Python 3.13. For VolunteerSearch tests, make a venv outside the repo (or `.venv/`, which is gitignored) and run `pip install -r requirements-test.txt`.
 - Never print `.env` or key contents. Check variable names, lengths or formats only. Firebase **project IDs** aren't secret, so they're fine to check.

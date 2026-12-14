@@ -168,6 +168,26 @@ Add new entries above the template at the bottom, using the same format.
 
 ---
 
+## Data model: SRS v3.0 (A8) schema, prototype data dropped
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+- **Context:** Sprint 0 task TE-01 moves the database to the A8 data model (19 tables) before the organization side is built. The schema belongs to VolunteerAPI, but the change reaches every service: the UI and VolunteerSearch read opportunity and user fields whose names change (`name` becomes `title`, users split into `UserAccount` and `Volunteer`, statuses become enums), and CI gains a job. Details and the per-table rules: VolunteerAPI [D-API-010](./VolunteerAPI/README.md#d-api-010-move-to-the-srs-v30-data-model-a8-replacing-the-prototype-schema) and [D-API-011](./VolunteerAPI/README.md#d-api-011-seed-reference-data-separately-from-synthetic-demo-data).
+- **Options considered:** keep the scraped listings as browse-only legacy rows (AS-6), migrate the test users, or expand and contract over several releases. All rejected (D-API-010 explains each); the project owner chose to drop the prototype data on 2026-12-13 (CR-2026-19).
+- **Decision:**
+  - One migration replaces the prototype schema with the A8 model and drops the prototype's data. `npm run seed` adds the reference data; `npm run seed:demo` adds fictional demo organizations for development and staging.
+  - The services move to the new model in a stack of small PRs (schema, then API controllers, then the UI, then the search service). **The stack merges together**, because no service runs on the new schema alone.
+  - CI gets a fourth job, **VolunteerAPI migrations**, which applies the migrations to a throwaway Postgres 16 and checks them against `schema.prisma`, the database rules and the seed.
+- **Why:** A8 was designed and reviewed against the SRS requirements, so building it as written keeps code and documents traceable. There was no data worth migrating.
+- **Consequences:**
+  - The first `prisma migrate deploy` after the merge deletes the prototype data on that database (Supabase, and Render deploys, whose build command runs it). Back up first if anything matters.
+  - The branch rules require checks by job name. Add **VolunteerAPI migrations** to the required checks once it has passed on `main`, or it stays optional.
+  - Gamification changes: points only from confirmed hours (FR-9.1) and the eight SRS v3.0 badges instead of the prototype's seven.
+- **SRS reference:** TE-01, TE-02; A8; DR-01 to DR-19; DM-07.
+- **Constraint for Claude:** Don't merge part of the TE-01 stack into `main`. Don't reintroduce the scraped listings or a legacy-listing path without asking. Every schema change needs a migration that keeps `prisma migrate diff --exit-code` clean, and a hand-written rule (CHECK, trigger, RLS) needs a case in `VolunteerAPI/prisma/tests/constraints.sql`.
+
+---
+
 <!--
 Template for new entries (repo-wide decisions; per-service decisions go in that service's README Decision log, see CLAUDE.md):
 

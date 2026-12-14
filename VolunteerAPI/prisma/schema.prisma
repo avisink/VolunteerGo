@@ -1,90 +1,422 @@
+// VolunteerGo data model, SRS v3.0 / A8 (19 tables, table per subclass). Decision: D-API-010.
+// Table and column names are snake_case to match the A8 data dictionary; Prisma model and field
+// names stay PascalCase/camelCase for the code. Rules Prisma can't express (CHECK constraints,
+// the audit append-only trigger, row level security) live in the migration SQL
+// (prisma/migrations/20261214000000_a8_data_model) and are listed in the API README.
+
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
   // Supabase: DATABASE_URL is the transaction pooler (port 6543, ?pgbouncer=true) used by the app;
   // DIRECT_URL is the session pooler (port 5432) used by `prisma migrate`. See D-API-008.
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
+// ---------- Enumerations (A8 Appendix C) ----------
+
+enum OrgStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+
+  @@map("org_status")
+}
+
+enum OppStatus {
+  OPEN
+  CLOSED
+
+  @@map("opp_status")
+}
+
+enum FriendStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+
+  @@map("friend_status")
+}
+
+enum AppStatus {
+  SUBMITTED
+  ACCEPTED
+  DECLINED
+
+  @@map("app_status")
+}
+
+enum BgStatus {
+  NOT_REQUIRED
+  PENDING
+  CLEARED
+  NOT_CLEARED
+
+  @@map("bg_status")
+}
+
+enum HrStatus {
+  DRAFT
+  SUBMITTED
+  NEEDS_RESEND
+  ANSWERED
+
+  @@map("hr_status")
+}
+
+enum ShiftStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+
+  @@map("shift_status")
+}
+
+enum LinkStatus {
+  ACTIVE
+  USED
+  EXPIRED
+  REVOKED
+
+  @@map("link_status")
+}
+
+enum AuditType {
+  LINK_SENT
+  LINK_RESENT
+  LINK_REVOKED
+  REMINDER_SENT
+  EMAIL_BOUNCED
+  SHIFT_CONFIRMED
+  SHIFT_REJECTED
+
+  @@map("audit_type")
+}
+
+enum AuditChannel {
+  SIGNED_EMAIL_LINK
+  WEB_APP
+  SYSTEM
+
+  @@map("audit_channel")
+}
+
+enum BadgeType {
+  CONSISTENCY
+  VARIETY
+  MILESTONE
+
+  @@map("badge_type")
+}
+
+// ---------- Accounts (table per subclass) ----------
+
+/// One row per person who signs in through Firebase (volunteer and/or coordinator).
+model UserAccount {
+  userId      Int          @id @default(autoincrement()) @map("user_id")
+  firebaseUid String       @unique @map("firebase_uid") @db.VarChar(128)
+  /// Stored lowercase (DR-07).
+  email       String       @unique @db.VarChar(254)
+  username    String       @unique @db.VarChar(30)
+  displayName String       @map("display_name") @db.VarChar(100)
+  avatarUrl   String?      @map("avatar_url") @db.VarChar(500)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  volunteer   Volunteer?
+  coordinator Coordinator?
+
+  @@map("user_account")
+}
+
+/// Volunteer subtype. A row can only exist with age_confirmed = TRUE (FR-1.2, CHECK in SQL).
+model Volunteer {
+  volunteerId            Int                 @id @map("volunteer_id")
+  ageConfirmed           Boolean             @map("age_confirmed")
+  ageConfirmedAt         DateTime            @default(now()) @map("age_confirmed_at") @db.Timestamptz(6)
+  homeLocation           String?             @map("home_location") @db.VarChar(60)
+  skills                 String[]            @default([])
+  hourGoal               Decimal             @default(30.00) @map("hour_goal") @db.Decimal(5, 2)
+  /// Cache of points from confirmed hours only (FR-9.1, DR-15). Server-side only.
+  points                 Int                 @default(0)
+  leaderboardOptOut      Boolean             @default(false) @map("leaderboard_opt_out")
+  account                UserAccount         @relation(fields: [volunteerId], references: [userId], onDelete: Cascade)
+  interests              VolunteerInterest[]
+  savedOpportunities     SavedOpportunity[]
+  sentFriendRequests     FriendRequest[]     @relation("SentFriendRequests")
+  receivedFriendRequests FriendRequest[]     @relation("ReceivedFriendRequests")
+  applications           Application[]
+  badgeAwards            BadgeAward[]
+
+  @@map("volunteer")
+}
+
+/// Coordinator subtype; belongs to exactly one organization.
+model Coordinator {
+  coordinatorId  Int           @id @map("coordinator_id")
+  organizationId Int           @map("organization_id")
+  phone          String?       @db.VarChar(20)
+  account        UserAccount   @relation(fields: [coordinatorId], references: [userId], onDelete: Cascade)
+  organization   Organization  @relation(fields: [organizationId], references: [organizationId], onDelete: Restrict)
+  bgStatusesSet  Application[] @relation("BgStatusSetBy")
+
+  @@map("coordinator")
+}
+
+// ---------- Organizations and opportunities ----------
+
 model Organization {
-  id            Int           @id @default(autoincrement())
-  name          String
-  tags          String[]      @default([])
-  location      String
-  opportunities Opportunity[]
+  organizationId  Int           @id @default(autoincrement()) @map("organization_id")
+  name            String        @db.VarChar(150)
+  contactPerson   String        @map("contact_person") @db.VarChar(100)
+  contactEmail    String        @map("contact_email") @db.VarChar(254)
+  contactPhone    String        @map("contact_phone") @db.VarChar(20)
+  /// Stored lowercase, so the plain unique key is case-insensitive (DR-08).
+  website         String?       @unique @db.VarChar(500)
+  status          OrgStatus     @default(PENDING)
+  rejectionReason String?       @map("rejection_reason") @db.VarChar(500)
+  /// Firebase UID of the reviewer (a UID listed in ADMIN_UIDS); reviewers have no table.
+  reviewedByUid   String?       @map("reviewed_by_uid") @db.VarChar(128)
+  reviewedAt      DateTime?     @map("reviewed_at") @db.Timestamptz(6)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  coordinators    Coordinator[]
+  supervisors     Supervisor[]
+  opportunities   Opportunity[]
+
+  @@map("organization")
+}
+
+/// A person an organization names to attest to shifts. Has no account.
+model Supervisor {
+  supervisorId   Int           @id @default(autoincrement()) @map("supervisor_id")
+  organizationId Int           @map("organization_id")
+  name           String        @db.VarChar(100)
+  /// Stored lowercase; unique per organization (DR-08).
+  email          String        @db.VarChar(254)
+  organization   Organization  @relation(fields: [organizationId], references: [organizationId], onDelete: Restrict)
+  opportunities  Opportunity[]
+  signedLinks    SignedLink[]
+
+  @@unique([organizationId, email])
+  @@map("supervisor")
 }
 
 model Opportunity {
-  id               Int          @id @default(autoincrement())
-  name             String
-  tags             String[]     @default([])
-  description      String?
-  date             DateTime?
-  createdAt        DateTime     @default(now())
-  skills           String[]     @default([])
-  imageUrl         String?
-  volunteersNeeded Int?
-  status           String       @default("active")
-  points           Int          @default(0)
-  organizationId   Int
-  location         String?
-  requirements     String[]     @default([])
-  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  savedByUsers     User[]       @relation("SavedOpportunities")
-  users            User[]       @relation("UserOpportunities")
+  opportunityId           Int                   @id @default(autoincrement()) @map("opportunity_id")
+  organizationId          Int                   @map("organization_id")
+  supervisorId            Int                   @map("supervisor_id")
+  title                   String                @db.VarChar(150)
+  description             String
+  location                String                @db.VarChar(200)
+  latitude                Decimal?              @db.Decimal(9, 6)
+  longitude               Decimal?              @db.Decimal(9, 6)
+  imageUrl                String?               @map("image_url") @db.VarChar(500)
+  isOngoing               Boolean               @default(false) @map("is_ongoing")
+  timeCommitment          String                @map("time_commitment") @db.VarChar(100)
+  orientationLength       String                @map("orientation_length") @db.VarChar(50)
+  roles                   String[]              @default([])
+  volunteersNeeded        Int?                  @map("volunteers_needed")
+  requiresBackgroundCheck Boolean               @default(false) @map("requires_background_check")
+  requiresOrientation     Boolean               @default(false) @map("requires_orientation")
+  requiresTraining        Boolean               @default(false) @map("requires_training")
+  status                  OppStatus             @default(OPEN)
+  createdAt               DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  closedAt                DateTime?             @map("closed_at") @db.Timestamptz(6)
+  organization            Organization          @relation(fields: [organizationId], references: [organizationId], onDelete: Restrict)
+  supervisor              Supervisor            @relation(fields: [supervisorId], references: [supervisorId], onDelete: Restrict)
+  scheduledShifts         ScheduledShift[]
+  interests               OpportunityInterest[]
+  savedBy                 SavedOpportunity[]
+  applications            Application[]
+
+  @@map("opportunity")
 }
 
-model User {
-  id                     Int             @id @default(autoincrement())
-  username               String          @unique
-  skills                 String[]        @default([])
-  training               String[]        @default([])
-  createdAt              DateTime        @default(now())
-  location               String?
-  points                 Int             @default(0)
-  age                    Int?
-  avatarUrl              String?         @default("https://i.ibb.co/rf6XN61Q/plant.png")
-  level                  Int             @default(1)
-  name                   String?
-  interests              String[]        @default([])
-  firebaseUid            String?         @unique
-  friends                User[]   @relation("UserFriends")
-  friendOf               User[]   @relation("UserFriends")
-  receivedFriendRequests FriendRequest[] @relation("ReceivedFriendRequests")
-  sentFriendRequests     FriendRequest[] @relation("SentFriendRequests")
-  savedOpportunities     Opportunity[]   @relation("SavedOpportunities")
-  badges                 Badge[]         @relation("UserBadges")
-  opportunities          Opportunity[]   @relation("UserOpportunities")
+/// A posted date and time slot on a one-time opportunity (America/Chicago).
+model ScheduledShift {
+  scheduledShiftId Int         @id @default(autoincrement()) @map("scheduled_shift_id")
+  opportunityId    Int         @map("opportunity_id")
+  shiftDate        DateTime    @map("shift_date") @db.Date
+  startTime        DateTime    @map("start_time") @db.Time(6)
+  endTime          DateTime    @map("end_time") @db.Time(6)
+  opportunity      Opportunity @relation(fields: [opportunityId], references: [opportunityId], onDelete: Cascade)
+
+  @@unique([opportunityId, shiftDate, startTime])
+  @@map("scheduled_shift")
 }
 
-model Chat {
-  id             Int      @id @default(autoincrement())
-  conversationId String
-  prompt         String
-  response       String
-  createdAt      DateTime @default(now())
+// ---------- Interests, saves, friends ----------
+
+/// Reference data, created by the seed (A8 CRUD matrix).
+model InterestCategory {
+  interestCategoryId Int                   @id @default(autoincrement()) @map("interest_category_id")
+  name               String                @unique @db.VarChar(50)
+  volunteers         VolunteerInterest[]
+  opportunities      OpportunityInterest[]
+
+  @@map("interest_category")
 }
 
-model Badge {
-  id          Int     @id @default(autoincrement())
-  name        String
-  description String?
-  imageUrl    String?
-  users       User[]  @relation("UserBadges")
+model VolunteerInterest {
+  volunteerId        Int              @map("volunteer_id")
+  interestCategoryId Int              @map("interest_category_id")
+  volunteer          Volunteer        @relation(fields: [volunteerId], references: [volunteerId], onDelete: Cascade)
+  interestCategory   InterestCategory @relation(fields: [interestCategoryId], references: [interestCategoryId], onDelete: Restrict)
+
+  @@id([volunteerId, interestCategoryId])
+  @@map("volunteer_interest")
 }
 
+model OpportunityInterest {
+  opportunityId      Int              @map("opportunity_id")
+  interestCategoryId Int              @map("interest_category_id")
+  opportunity        Opportunity      @relation(fields: [opportunityId], references: [opportunityId], onDelete: Cascade)
+  interestCategory   InterestCategory @relation(fields: [interestCategoryId], references: [interestCategoryId], onDelete: Restrict)
+
+  @@id([opportunityId, interestCategoryId])
+  @@map("opportunity_interest")
+}
+
+model SavedOpportunity {
+  volunteerId   Int         @map("volunteer_id")
+  opportunityId Int         @map("opportunity_id")
+  savedAt       DateTime    @default(now()) @map("saved_at") @db.Timestamptz(6)
+  volunteer     Volunteer   @relation(fields: [volunteerId], references: [volunteerId], onDelete: Cascade)
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [opportunityId], onDelete: Cascade)
+
+  @@id([volunteerId, opportunityId])
+  @@map("saved_opportunity")
+}
+
+/// An ACCEPTED row is a friendship; there is no separate friends table (A8 Section 4).
 model FriendRequest {
-  id         Int      @id @default(autoincrement())
-  senderId   Int
-  receiverId Int
-  status     String   @default("pending")
-  createdAt  DateTime @default(now())
-  receiver   User     @relation("ReceivedFriendRequests", fields: [receiverId], references: [id], onDelete: Cascade)
-  sender     User     @relation("SentFriendRequests", fields: [senderId], references: [id], onDelete: Cascade)
+  friendRequestId Int          @id @default(autoincrement()) @map("friend_request_id")
+  senderId        Int          @map("sender_id")
+  receiverId      Int          @map("receiver_id")
+  status          FriendStatus @default(PENDING)
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  respondedAt     DateTime?    @map("responded_at") @db.Timestamptz(6)
+  sender          Volunteer    @relation("SentFriendRequests", fields: [senderId], references: [volunteerId], onDelete: Cascade)
+  receiver        Volunteer    @relation("ReceivedFriendRequests", fields: [receiverId], references: [volunteerId], onDelete: Cascade)
 
   @@unique([senderId, receiverId])
+  @@map("friend_request")
+}
+
+// ---------- Applications and hour verification ----------
+
+model Application {
+  applicationId  Int           @id @default(autoincrement()) @map("application_id")
+  volunteerId    Int           @map("volunteer_id")
+  opportunityId  Int           @map("opportunity_id")
+  status         AppStatus     @default(SUBMITTED)
+  submittedAt    DateTime      @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  decidedAt      DateTime?     @map("decided_at") @db.Timestamptz(6)
+  bgAcknowledged Boolean       @default(false) @map("bg_acknowledged")
+  /// Initial value set by the API from the opportunity (DR-13); no default on purpose.
+  bgCheckStatus  BgStatus      @map("bg_check_status")
+  bgStatusSetBy  Int?          @map("bg_status_set_by")
+  bgStatusSetAt  DateTime?     @map("bg_status_set_at") @db.Timestamptz(6)
+  volunteer      Volunteer     @relation(fields: [volunteerId], references: [volunteerId], onDelete: Restrict)
+  opportunity    Opportunity   @relation(fields: [opportunityId], references: [opportunityId], onDelete: Restrict)
+  bgSetter       Coordinator?  @relation("BgStatusSetBy", fields: [bgStatusSetBy], references: [coordinatorId], onDelete: SetNull)
+  hourRequests   HourRequest[]
+
+  @@unique([volunteerId, opportunityId])
+  @@map("application")
+}
+
+model HourRequest {
+  hourRequestId            Int          @id @default(autoincrement()) @map("hour_request_id")
+  applicationId            Int          @map("application_id")
+  status                   HrStatus     @default(DRAFT)
+  volunteerCertifiedUnpaid Boolean      @default(false) @map("volunteer_certified_unpaid")
+  createdAt                DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  submittedAt              DateTime?    @map("submitted_at") @db.Timestamptz(6)
+  answeredAt               DateTime?    @map("answered_at") @db.Timestamptz(6)
+  application              Application  @relation(fields: [applicationId], references: [applicationId], onDelete: Restrict)
+  shifts                   Shift[]
+  signedLinks              SignedLink[]
+  auditEvents              AuditEvent[]
+
+  @@map("hour_request")
+}
+
+/// One logged period of service. hours is set once at insert and never recalculated (DR-14).
+model Shift {
+  shiftId       Int          @id @default(autoincrement()) @map("shift_id")
+  hourRequestId Int          @map("hour_request_id")
+  shiftDate     DateTime     @map("shift_date") @db.Date
+  timeIn        DateTime     @map("time_in") @db.Time(6)
+  timeOut       DateTime     @map("time_out") @db.Time(6)
+  hours         Decimal      @db.Decimal(4, 2)
+  status        ShiftStatus  @default(PENDING)
+  decidedAt     DateTime?    @map("decided_at") @db.Timestamptz(6)
+  hourRequest   HourRequest  @relation(fields: [hourRequestId], references: [hourRequestId], onDelete: Cascade)
+  auditEvents   AuditEvent[]
+
+  @@unique([hourRequestId, shiftDate, timeIn])
+  @@map("shift")
+}
+
+/// One emailed confirmation link. Only the SHA-256 hash of the token is stored (NFR-SEC-02).
+model SignedLink {
+  signedLinkId  Int         @id @default(autoincrement()) @map("signed_link_id")
+  hourRequestId Int         @map("hour_request_id")
+  supervisorId  Int         @map("supervisor_id")
+  tokenHash     String?     @unique @map("token_hash") @db.Char(64)
+  sentToEmail   String      @map("sent_to_email") @db.VarChar(254)
+  sentAt        DateTime    @default(now()) @map("sent_at") @db.Timestamptz(6)
+  expiresAt     DateTime    @map("expires_at") @db.Timestamptz(6)
+  status        LinkStatus  @default(ACTIVE)
+  usedAt        DateTime?   @map("used_at") @db.Timestamptz(6)
+  revokedAt     DateTime?   @map("revoked_at") @db.Timestamptz(6)
+  hourRequest   HourRequest @relation(fields: [hourRequestId], references: [hourRequestId], onDelete: Restrict)
+  supervisor    Supervisor  @relation(fields: [supervisorId], references: [supervisorId], onDelete: Restrict)
+
+  @@map("signed_link")
+}
+
+/// Append-only (DR-05): a trigger in the migration rejects UPDATE and DELETE.
+model AuditEvent {
+  auditEventId  BigInt       @id @default(autoincrement()) @map("audit_event_id")
+  hourRequestId Int          @map("hour_request_id")
+  shiftId       Int?         @map("shift_id")
+  eventType     AuditType    @map("event_type")
+  actorName     String       @map("actor_name") @db.VarChar(100)
+  actorEmail    String?      @map("actor_email") @db.VarChar(254)
+  channel       AuditChannel
+  occurredAt    DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  hourRequest   HourRequest  @relation(fields: [hourRequestId], references: [hourRequestId], onDelete: Restrict)
+  shift         Shift?       @relation(fields: [shiftId], references: [shiftId], onDelete: Restrict)
+
+  @@map("audit_event")
+}
+
+// ---------- Rewards ----------
+
+/// Reference data, created by the seed: Consistency, Variety and six Milestones (FR-9.2, 9.4, 9.5).
+model Badge {
+  badgeId     Int          @id @default(autoincrement()) @map("badge_id")
+  name        String       @unique @db.VarChar(50)
+  badgeType   BadgeType    @map("badge_type")
+  threshold   Int
+  description String?      @db.VarChar(200)
+  imageUrl    String?      @map("image_url") @db.VarChar(500)
+  awards      BadgeAward[]
+
+  @@unique([badgeType, threshold])
+  @@map("badge")
+}
+
+model BadgeAward {
+  volunteerId Int       @map("volunteer_id")
+  badgeId     Int       @map("badge_id")
+  awardedAt   DateTime  @default(now()) @map("awarded_at") @db.Timestamptz(6)
+  volunteer   Volunteer @relation(fields: [volunteerId], references: [volunteerId], onDelete: Cascade)
+  badge       Badge     @relation(fields: [badgeId], references: [badgeId], onDelete: Restrict)
+
+  @@id([volunteerId, badgeId])
+  @@map("badge_award")
 }
