@@ -2,6 +2,7 @@ import "./SearchHeader.css";
 import { useState, useEffect } from "react";
 import CitySearch from "../CitySearch/CitySearch";
 import { FaMicrophone } from "react-icons/fa";
+import { isEnabled } from "../../config/featureFlags";
 
 function SearchHeader({
   filters,
@@ -109,8 +110,9 @@ function SearchHeader({
       <div className="search-container">
         <h1 className="search-title">Find Your Next Opportunity</h1>
         <p className="search-subtitle">
-          Use our AI powered search to discover opportunities that match your
-          skills and interests.
+          {isEnabled("aiSearch")
+            ? "Use our AI powered search to discover opportunities that match your skills and interests."
+            : "Search by keyword to discover opportunities that match your skills and interests."}
         </p>
 
         {/* Search Input and Button */}
@@ -138,7 +140,7 @@ function SearchHeader({
               className="smart-search-button" 
               onClick={() => handleSmartSearch(searchTerm)}
             >
-              Smart Search
+              {isEnabled("aiSearch") ? "Smart Search" : "Search"}
             </button>
           </div>
         </div>

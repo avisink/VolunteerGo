@@ -7,6 +7,8 @@ import { Link } from 'react-router-dom';
 import { useOpportunity } from "../../contexts/OpportunityContext"; 
 import { BsBookmarkFill } from "react-icons/bs";
 import { BsBookmark } from "react-icons/bs";
+import FeatureGate from "../FeatureGate/FeatureGate";
+import { isEnabled } from "../../config/featureFlags";
 
 function SavedPage() {
   const { profile, setProfile } = useProfile();
@@ -64,7 +66,7 @@ function SavedPage() {
   };
 
   useEffect(() => {
-    if (!profile) return;
+    if (!profile || !isEnabled("aiSearch")) return; // no suggestions without AI search
 
     const fetchRecommendations = async () => {
       try {
@@ -215,6 +217,7 @@ function SavedPage() {
         onConfirm={confirmRemove}
         loading={removing} // ← pass loading state
       /> */}
+      <FeatureGate flag="aiSearch">
       <div className="suggested-section">
         <h2>Suggested For You</h2>
         <div className="suggested-grid">
@@ -285,6 +288,7 @@ function SavedPage() {
           )}
         </div>
       </div>
+      </FeatureGate>
       <div className="saved-cards-section">
         <h2>Your Saved Cards</h2>
         <div className="saved-grid">

@@ -3,6 +3,7 @@ import SearchHeader from "../SearchHeader/SearchHeader";
 import OpportunityGrid from "../OpportunityGrid/OpportunityGrid";
 import { useOpportunity } from "../../contexts/OpportunityContext";
 import { useProfile } from "../../contexts/ProfileContext";
+import { isEnabled } from "../../config/featureFlags";
 import "./SearchPage.css";
 
 function SearchPage() {
@@ -17,7 +18,7 @@ function SearchPage() {
   });
 
   const [smartResults, setSmartResults] = useState([]);
-  const { opportunities } = useOpportunity();
+  const { opportunities, fetchOpportunities } = useOpportunity();
 
   const allTags = opportunities?.flatMap((opp) => opp.tags || []) || [];
   const allSkills = opportunities?.flatMap((opp) => opp.skills || []) || [];
@@ -26,6 +27,13 @@ function SearchPage() {
 
   // Smart Search with user profile logic
   const handleSmartSearch = async (searchTerm) => {
+    // Without AI search, fall back to VolunteerAPI's keyword search (FEATURE_FLAGS.md).
+    if (!isEnabled("aiSearch")) {
+      setSearchFilters((prev) => ({ ...prev, searchTerm }));
+      setSmartResults([]);
+      await fetchOpportunities({ keyword: searchTerm }, true);
+      return;
+    }
     const userProfile = profile
       ? {
           skills: profile.skills || [],

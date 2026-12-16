@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,7 +8,7 @@ import numpy as np
 import os
 from typing import Optional, List
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
-from feature_flags import FeatureUnavailable
+from feature_flags import FeatureUnavailable, is_enabled, require_feature
 
 IS_PRODUCTION = os.getenv("ENV") == "production"
 API_BASE_URL = os.getenv("VITE_API_BASE_URL", "http://localhost:3000")
@@ -27,6 +27,12 @@ if not IS_PRODUCTION:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # The startup load is AI search's only background job: skip it while the flag is off (D-SEARCH-004).
+    if not is_enabled("aiSearch"):
+        print("⏸️ aiSearch is off: skipping the opportunity load")
+        app.state.opps = []
+        yield
+        return
     try:
         response = requests.get(f"{API_BASE_URL}/opportunities")
         response.raise_for_status()
@@ -131,11 +137,11 @@ def keyword_match_score(opp, keywords):
             score += 1.5
     return score
 
-@app.get("/opps")
+@app.get("/opps", dependencies=[Depends(require_feature("aiSearch"))])
 def get_opps(request: Request):
     return request.app.state.opps
 
-@app.post("/search")
+@app.post("/search", dependencies=[Depends(require_feature("aiSearch"))])
 async def search(request: Request, body: SearchRequest):
     opps = request.app.state.opps
     user_profile = body.user_profile or UserProfile(skills=[], training=[], interests=[], saved_opportunities=[])
