@@ -27,7 +27,7 @@ npm install
 npx prisma generate          # build the Prisma client from prisma/schema.prisma
 npx prisma migrate dev       # apply migrations to your local database
 npm run seed                 # interest categories and badges (needed by the app)
-npm run seed:demo            # optional, dev/staging only: fictional example.org organizations and listings
+npm run seed:demo            # optional, dev/staging only: 41 fictional example.org organizations and 200 listings
 npm run dev                  # nodemon, restarts on file changes
 ```
 
@@ -60,7 +60,8 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
 | `npm run seed` (= `node seed.js`) | Insert the reference data: 12 interest categories and 8 badges. Idempotent, never deletes, safe in production ([D-API-011](#d-api-011-seed-reference-data-separately-from-synthetic-demo-data)) |
-| `npm run seed:demo` | Reference data plus 3 fictional `example.org` organizations (2 verified, 1 pending) and 3 listings. Development and staging only |
+| `npm run seed:demo` | Reference data plus 41 fictional `example.org` organizations (40 verified, 1 pending) and 200 listings: 3 hand-written in `seed.js` and 197 from `data/demo_organizations.json` ([D-API-012](#d-api-012-about-200-generated-demo-listings-for-seeddemo)). Development and staging only |
+| `node scripts/generateDemoListings.js [count]` | Regenerate `data/demo_organizations.json` (deterministic; default 197 listings) |
 | `npm run test:db` | Run `prisma/tests/constraints.sql` against `$DIRECT_URL` with `psql`: the CHECK constraints, append-only trigger and RLS. Needs a migrated, empty database; rolls back everything. `$DIRECT_URL` must be a plain `postgresql://` URL (psql rejects Prisma-only query parameters such as `?schema=`) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
 | `npx prisma migrate dev --name <name>` | Create and apply a migration after editing `schema.prisma` |
@@ -86,6 +87,8 @@ VolunteerAPI/
 ├── prisma/             # schema.prisma (source of truth), migrations/, tests/constraints.sql (database rule tests)
 ├── chatModel/          # Chat persistence helpers
 ├── opp_scraper/        # Scrapy project for the prototype's scraped listings; no longer seeded (D-API-011)
+├── data/demo_organizations.json  # generated demo organizations and listings (D-API-012)
+├── scripts/generateDemoListings.js # generates that file
 ├── seed.js             # seeds reference data; --demo adds fictional organizations and listings
 ├── level.js            # manual level backfill, uses lib/gamification.js
 └── tests/              # Jest + Supertest tests
@@ -197,7 +200,7 @@ How they work:
 
 - To test a 🔒 route, mock `firebaseAdmin.js` as `{ auth: () => ({ verifyIdToken: mockVerifyIdToken }) }`. Then make `mockVerifyIdToken` resolve to a fake decoded token (`{ uid: "..." }`) or reject. See `tests/auth.test.js`. The mock function's name must start with `mock` so Jest allows it inside `jest.mock()`.
 
-**Current coverage (90 tests):**
+**Current coverage (95 tests):**
 - `tests/opportunities.test.js`: `GET /opportunities` (list, keyword/city filters, 500 on DB error) and `GET /opportunities/:id` (found, 404).
 - `tests/auth.test.js`: `verifyFirebaseToken` via `PUT /users/:id/opportunities/add` (no header, non-Bearer header, unverifiable token → 401; a verified uid reaches the controller).
 - `tests/gamification.test.js`: the level curve, points per opportunity, and the apply endpoint (awards server-side points, ignores client-sent points/level, no double award, 403 for another user, 404 unknown opportunity, 400 missing id), plus `PUT /users/points` being gone and `POST /users/onboarding` ignoring client points/level.
@@ -209,6 +212,7 @@ How they work:
 - `tests/flag-badges.test.js`: with the flag off `/badges` reads and writes answer 503, and onboarding and applying still succeed (points still awarded) with `badgesEarned: []` and no badge lookups; with it on onboarding awards the Newcomer badge.
 - `tests/flag-friends.test.js`: with the flag off all eight `/friends` routes answer 503 before auth or the database, and other routes still answer; with it on they reach auth again.
 - `tests/flag-confirmationEmail.test.js`: with the flag off the email endpoint answers 503 before auth and sends nothing, and other routes still answer; with it on the email is sent.
+- `tests/demoListings.test.js`: the generated demo data against the schema: 200 listings in all, unique websites, column sizes, 555-01xx phones, city-only locations, known interest categories, shift end after start and no duplicate shift keys.
 - `tests/seed.test.js`: the seed against an in-memory fake: 12 categories and 8 badges, milestone thresholds, idempotent reruns, demo data linked to existing categories, `example.org`-only lowercase addresses, reviewer fields on decided organizations, and a loud failure on an unknown category.
 - `tests/featureFlagsSync.test.js`: the other services' copies of the flag list (`VolunteerSearch/feature_flags.py` and `VolunteerUI/src/config/featureFlags.js`) have exactly the same flags and values as `config/featureFlags.js`. It reads the files as text, so each flag must stay on its own line.
 
@@ -462,3 +466,38 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - Badge images are empty until designs exist; the UI must handle a missing `imageUrl`.
 - **SRS reference:** TE-01, TE-02; A8 Section 10 (CRUD matrix, "Seed migration"); FR-1.3, FR-3.2, FR-9.2, FR-9.4, FR-9.5.
 
+### D-API-012: About 200 generated demo listings for seed:demo
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **SRS reference:** TE-02 (demo data for development and staging)
+- **Context:**
+  - The project owner asked for about 200 synthetic volunteer opportunities so the app has realistic data to browse.
+  - D-API-011 gives `seed:demo` only 3 hand-written listings. That's too few to exercise search, filters, paging or the interest categories.
+  - An earlier version of this data targeted the prototype schema (avisink/VolunteerGo#21). It was dropped in favour of this one because TE-01 removes those tables.
+- **Options considered:**
+  1. *A deterministic generator script that writes the extra organizations to a committed JSON file, which `seed.js` appends to its hand-written demo organizations.* Chosen.
+  2. *Hand-write 200 listings in `seed.js`.* Rejected: thousands of lines to review, and slow to change.
+  3. *Generate at seed time.* Rejected: reviewers couldn't see the data, tests couldn't check it, and every machine could seed different rows.
+  4. *A separate seed mode for the bigger data set.* Rejected: one demo mode is simpler, and nothing needs the 3-listing version.
+- **Decision:**
+  - `scripts/generateDemoListings.js` writes `data/demo_organizations.json`.
+  - That file holds 38 verified organizations with 197 listings, which with the hand-written 3 makes 200. The listings cover all 12 interest categories.
+  - `seed.js` appends the file to `DEMO_ORGANIZATIONS`, so the existing insert code, idempotency (organizations matched on `website`) and tests all apply unchanged.
+  - The data follows D-API-011's demo conventions:
+    - organization names start with "Example";
+    - all addresses are on `example.org`;
+    - phone numbers are in the 555-01xx range, which is reserved for fiction;
+    - locations are a city ("Austin, TX") or "Remote (virtual)", never a street address (NFR-PRIV-02).
+  - About a third of the listings are ongoing. The rest have one to three weekly scheduled shifts between January and June 2027, with end times after start times (DR-09).
+  - Each verified organization has one or two supervisors. Background checks, orientation and training requirements vary by activity.
+- **Rationale:**
+  - It reuses the reviewed `seedDemo` path instead of adding a second insert path.
+  - Reviewers can read the data.
+  - The same seed always produces the same rows.
+- **Consequences:**
+  - `seed:demo` now inserts 41 organizations, 200 opportunities, 260 scheduled shifts, 400 opportunity-interest links and 57 supervisors. These counts were verified against Postgres 16 with all migrations applied: a second run inserted nothing.
+  - The **VolunteerAPI migrations** CI job's row-count check changes from `12|8|3|3` to `12|8|41|200`.
+  - Shift dates go stale after June 2027. To refresh them, change `START` in the generator and rerun it. Organizations already seeded are skipped, so on an existing database delete them first, or start from a fresh one.
+  - The generated organization names are invented, and some may coincide with real organizations. The "Example" prefix and `example.org` addresses keep them from being mistaken for real ones.
+  - Still development and staging only. `npm run seed` (production) is unchanged.

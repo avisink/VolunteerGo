@@ -83,6 +83,8 @@ const DEMO_ORGANIZATIONS = [
     supervisors: [],
     opportunities: [],
   },
+  // About 200 more synthetic listings from scripts/generateDemoListings.js (D-API-012).
+  ...require("./data/demo_organizations.json"),
 ];
 
 const DEMO_REVIEWER_UID = "seed-demo-reviewer";

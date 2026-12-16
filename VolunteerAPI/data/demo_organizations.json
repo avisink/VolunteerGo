@@ -1,0 +1,5867 @@
+[
+  {
+    "name": "Example Paws and Whiskers Rescue",
+    "contactPerson": "Parker Example",
+    "contactEmail": "contact@pawsandwhiskersrescue.example.org",
+    "contactPhone": "+17135550100",
+    "website": "https://pawsandwhiskersrescue.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Parker Example",
+        "email": "parker@pawsandwhiskersrescue.example.org"
+      },
+      {
+        "name": "Blake Example",
+        "email": "blake@pawsandwhiskersrescue.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Wildlife rehab assistant",
+        "description": "Prepare food, clean enclosures and log feeding times for injured birds and small mammals.",
+        "location": "Houston, TX",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Animal care assistant"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-20",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Cat socialization volunteer",
+        "description": "Spend calm time with shy cats so they get comfortable around people before adoption day.",
+        "location": "Houston, TX",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Cat socializer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-22",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Pet food pantry packer",
+        "description": "Sort and bag donated pet food for families who need help feeding their animals.",
+        "location": "Houston, TX",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-13",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-06-20",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Shelter dog walker",
+        "description": "Take shelter dogs on daily walks so they stay healthy, social and ready for adoption.",
+        "location": "Houston, TX",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Dog walker"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Adoption event helper",
+        "description": "Set up pens, greet families and walk visitors through the adoption paperwork.",
+        "location": "Houston, TX",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Greeter",
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-27",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Second Chance Animal Haven",
+    "contactPerson": "Finley Example",
+    "contactEmail": "contact@secondchanceanimalhaven.example.org",
+    "contactPhone": "+19195550101",
+    "website": "https://secondchanceanimalhaven.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Finley Example",
+        "email": "finley@secondchanceanimalhaven.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Cat socialization volunteer",
+        "description": "Spend calm time with shy cats so they get comfortable around people before adoption day.",
+        "location": "Durham, NC",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Cat socializer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Pet food pantry packer",
+        "description": "Sort and bag donated pet food for families who need help feeding their animals.",
+        "location": "Durham, NC",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-16",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-04-23",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-04-30",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Adoption event helper",
+        "description": "Set up pens, greet families and walk visitors through the adoption paperwork.",
+        "location": "Durham, NC",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Greeter",
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Shelter dog walker",
+        "description": "Take shelter dogs on daily walks so they stay healthy, social and ready for adoption.",
+        "location": "Durham, NC",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Dog walker"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Wildlife rehab assistant",
+        "description": "Prepare food, clean enclosures and log feeding times for injured birds and small mammals.",
+        "location": "Durham, NC",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Animal care assistant"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-25",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-03-04",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-03-11",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Wild Wings Wildlife Rehab",
+    "contactPerson": "Dakota Example",
+    "contactEmail": "contact@wildwingswildliferehab.example.org",
+    "contactPhone": "+18045550102",
+    "website": "https://wildwingswildliferehab.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Dakota Example",
+        "email": "dakota@wildwingswildliferehab.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Pet food pantry packer",
+        "description": "Sort and bag donated pet food for families who need help feeding their animals.",
+        "location": "Richmond, VA",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 4,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Shelter dog walker",
+        "description": "Take shelter dogs on daily walks so they stay healthy, social and ready for adoption.",
+        "location": "Richmond, VA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Dog walker"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-20",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-06-27",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Wildlife rehab assistant",
+        "description": "Prepare food, clean enclosures and log feeding times for injured birds and small mammals.",
+        "location": "Richmond, VA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 12,
+        "roles": [
+          "Animal care assistant"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-20",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Cat socialization volunteer",
+        "description": "Spend calm time with shy cats so they get comfortable around people before adoption day.",
+        "location": "Richmond, VA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Cat socializer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-10",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-17",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-24",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Adoption event helper",
+        "description": "Set up pens, greet families and walk visitors through the adoption paperwork.",
+        "location": "Richmond, VA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Greeter",
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Animal Welfare",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Green Corridor Collective",
+    "contactPerson": "Cameron Example",
+    "contactEmail": "contact@greencorridorcollective.example.org",
+    "contactPhone": "+13035550103",
+    "website": "https://greencorridorcollective.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Cameron Example",
+        "email": "cameron@greencorridorcollective.example.org"
+      },
+      {
+        "name": "Blake Example",
+        "email": "blake@greencorridorcollective.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Invasive plant removal crew",
+        "description": "Learn to identify invasive plants and clear them from a restored native habitat.",
+        "location": "Denver, CO",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Field crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Tree survey data volunteer",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Denver, CO",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-07",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Street tree planter",
+        "description": "Plant and mulch young street trees in the neighborhoods with the least shade.",
+        "location": "Denver, CO",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Planter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-24",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-05-31",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Tree survey data volunteer (virtual)",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Recycling ambassador",
+        "description": "Staff a market table and help shoppers sort what can be recycled.",
+        "location": "Denver, CO",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-27",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-02-03",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Community garden helper",
+        "description": "Weed, water and harvest vegetables that go to a neighborhood food pantry.",
+        "location": "Denver, CO",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Gardener"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-25",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-02-01",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "River cleanup crew",
+        "description": "Pull litter from the riverbanks and record what you find for the water-quality report.",
+        "location": "Denver, CO",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 4,
+        "roles": [
+          "Cleanup crew",
+          "Data recorder"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Riverbend Watershed Alliance",
+    "contactPerson": "Skyler Example",
+    "contactEmail": "contact@riverbendwatershedalliance.example.org",
+    "contactPhone": "+12145550104",
+    "website": "https://riverbendwatershedalliance.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Skyler Example",
+        "email": "skyler@riverbendwatershedalliance.example.org"
+      },
+      {
+        "name": "Emerson Example",
+        "email": "emerson@riverbendwatershedalliance.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Invasive plant removal crew",
+        "description": "Learn to identify invasive plants and clear them from a restored native habitat.",
+        "location": "Dallas, TX",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Field crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-06",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "River cleanup crew",
+        "description": "Pull litter from the riverbanks and record what you find for the water-quality report.",
+        "location": "Dallas, TX",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Cleanup crew",
+          "Data recorder"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-08",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-05-15",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Community garden helper",
+        "description": "Weed, water and harvest vegetables that go to a neighborhood food pantry.",
+        "location": "Dallas, TX",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Gardener"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Tree survey data volunteer",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Dallas, TX",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Street tree planter",
+        "description": "Plant and mulch young street trees in the neighborhoods with the least shade.",
+        "location": "Dallas, TX",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Planter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-03",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-10",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-17",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Tree survey data volunteer (virtual)",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-23",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-03-02",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Recycling ambassador",
+        "description": "Staff a market table and help shoppers sort what can be recycled.",
+        "location": "Dallas, TX",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 12,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-27",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-03-06",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-03-13",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Urban Canopy Project",
+    "contactPerson": "Alex Example",
+    "contactEmail": "contact@urbancanopyproject.example.org",
+    "contactPhone": "+14105550105",
+    "website": "https://urbancanopyproject.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Alex Example",
+        "email": "alex@urbancanopyproject.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Street tree planter",
+        "description": "Plant and mulch young street trees in the neighborhoods with the least shade.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Planter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-24",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-01-31",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Tree survey data volunteer",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 4,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-13",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-02-20",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-02-27",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Recycling ambassador",
+        "description": "Staff a market table and help shoppers sort what can be recycled.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Community garden helper",
+        "description": "Weed, water and harvest vegetables that go to a neighborhood food pantry.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Gardener"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Invasive plant removal crew",
+        "description": "Learn to identify invasive plants and clear them from a restored native habitat.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Field crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "River cleanup crew",
+        "description": "Pull litter from the riverbanks and record what you find for the water-quality report.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Cleanup crew",
+          "Data recorder"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-26",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-06-02",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Coastline Keepers",
+    "contactPerson": "Cameron Example",
+    "contactEmail": "contact@coastlinekeepers.example.org",
+    "contactPhone": "+13175550106",
+    "website": "https://coastlinekeepers.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Cameron Example",
+        "email": "cameron@coastlinekeepers.example.org"
+      },
+      {
+        "name": "Drew Example",
+        "email": "drew@coastlinekeepers.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Street tree planter",
+        "description": "Plant and mulch young street trees in the neighborhoods with the least shade.",
+        "location": "Indianapolis, IN",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Planter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-12",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Tree survey data volunteer",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Indianapolis, IN",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-04",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-06-11",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "River cleanup crew",
+        "description": "Pull litter from the riverbanks and record what you find for the water-quality report.",
+        "location": "Indianapolis, IN",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Cleanup crew",
+          "Data recorder"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Invasive plant removal crew",
+        "description": "Learn to identify invasive plants and clear them from a restored native habitat.",
+        "location": "Indianapolis, IN",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 9,
+        "roles": [
+          "Field crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-14",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-06-21",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-06-28",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Tree survey data volunteer (virtual)",
+        "description": "Enter and clean field survey data so local scientists can track tree health.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Data entry"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-03",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-02-10",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Community garden helper",
+        "description": "Weed, water and harvest vegetables that go to a neighborhood food pantry.",
+        "location": "Indianapolis, IN",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Gardener"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-17",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Recycling ambassador",
+        "description": "Staff a market table and help shoppers sort what can be recycled.",
+        "location": "Indianapolis, IN",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Environmental Protection",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-16",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-05-23",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Neighborhood Table Food Bank",
+    "contactPerson": "Finley Example",
+    "contactEmail": "contact@neighborhoodtablefoodbank.example.org",
+    "contactPhone": "+14045550107",
+    "website": "https://neighborhoodtablefoodbank.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Finley Example",
+        "email": "finley@neighborhoodtablefoodbank.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Community meal server",
+        "description": "Help cook, plate and serve a free hot dinner to neighbors.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Server",
+          "Prep cook"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Mobile pantry volunteer",
+        "description": "Unload the truck and hand out fresh produce at a pop-up pantry.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Distribution"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Food drive coordinator",
+        "description": "Plan a two-week neighborhood food drive and track what comes in.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Coordinator"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Benefits enrollment helper (virtual)",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Benefits enrollment helper",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Food bank sorting shift",
+        "description": "Sort donated groceries, check dates and pack boxes for partner pantries.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Sorter",
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Harvest Share Network",
+    "contactPerson": "Cameron Example",
+    "contactEmail": "contact@harvestsharenetwork.example.org",
+    "contactPhone": "+14045550108",
+    "website": "https://harvestsharenetwork.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Cameron Example",
+        "email": "cameron@harvestsharenetwork.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Mobile pantry volunteer",
+        "description": "Unload the truck and hand out fresh produce at a pop-up pantry.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Distribution"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-14",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-04-21",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Food drive coordinator",
+        "description": "Plan a two-week neighborhood food drive and track what comes in.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Coordinator"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-18",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-25",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-04-01",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Benefits enrollment helper (virtual)",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-31",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-06-07",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-06-14",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Food bank sorting shift",
+        "description": "Sort donated groceries, check dates and pack boxes for partner pantries.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Sorter",
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-05",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-06-12",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-06-19",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Community meal server",
+        "description": "Help cook, plate and serve a free hot dinner to neighbors.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Server",
+          "Prep cook"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-23",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-01-30",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Benefits enrollment helper",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Open Pantry Project",
+    "contactPerson": "Kai Example",
+    "contactEmail": "contact@openpantryproject.example.org",
+    "contactPhone": "+19165550109",
+    "website": "https://openpantryproject.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Kai Example",
+        "email": "kai@openpantryproject.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Mobile pantry volunteer",
+        "description": "Unload the truck and hand out fresh produce at a pop-up pantry.",
+        "location": "Sacramento, CA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Distribution"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-11",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Community meal server",
+        "description": "Help cook, plate and serve a free hot dinner to neighbors.",
+        "location": "Sacramento, CA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Server",
+          "Prep cook"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-24",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-01-31",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Food drive coordinator",
+        "description": "Plan a two-week neighborhood food drive and track what comes in.",
+        "location": "Sacramento, CA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Coordinator"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-23",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-06-30",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Benefits enrollment helper (virtual)",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-10",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-01-17",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Benefits enrollment helper",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Sacramento, CA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-22",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Full Plate Kitchen",
+    "contactPerson": "Drew Example",
+    "contactEmail": "contact@fullplatekitchen.example.org",
+    "contactPhone": "+14045550110",
+    "website": "https://fullplatekitchen.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Drew Example",
+        "email": "drew@fullplatekitchen.example.org"
+      },
+      {
+        "name": "Logan Example",
+        "email": "logan@fullplatekitchen.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Food bank sorting shift",
+        "description": "Sort donated groceries, check dates and pack boxes for partner pantries.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Sorter",
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Benefits enrollment helper",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 12,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Community meal server",
+        "description": "Help cook, plate and serve a free hot dinner to neighbors.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Server",
+          "Prep cook"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-21",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-05-28",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-06-04",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Benefits enrollment helper (virtual)",
+        "description": "Help families fill in food assistance applications by phone or video.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Enrollment helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-21",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Food drive coordinator",
+        "description": "Plan a two-week neighborhood food drive and track what comes in.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Coordinator"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-10",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-03-17",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-03-24",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Mobile pantry volunteer",
+        "description": "Unload the truck and hand out fresh produce at a pop-up pantry.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Distribution"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-09",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Bright Pages Literacy Center",
+    "contactPerson": "Sage Example",
+    "contactEmail": "contact@brightpagesliteracycenter.example.org",
+    "contactPhone": "+14105550111",
+    "website": "https://brightpagesliteracycenter.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Sage Example",
+        "email": "sage@brightpagesliteracycenter.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Library story time volunteer",
+        "description": "Lead songs and a picture book for toddlers and their caregivers.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Story time lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-20",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Reading buddy",
+        "description": "Read one-on-one with an early reader each week and help them build confidence.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Reading buddy"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-21",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "ESL conversation partner (virtual)",
+        "description": "Practice everyday English conversation with adult learners.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Conversation partner"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-07",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-14",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-21",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "ESL conversation partner",
+        "description": "Practice everyday English conversation with adult learners.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Conversation partner"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-09",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-05-16",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Algebra tutor",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "Baltimore, MD",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-11",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Algebra tutor (virtual)",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-11",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Northstar Tutoring Network",
+    "contactPerson": "Parker Example",
+    "contactEmail": "contact@northstartutoringnetwork.example.org",
+    "contactPhone": "+13145550112",
+    "website": "https://northstartutoringnetwork.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Parker Example",
+        "email": "parker@northstartutoringnetwork.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "ESL conversation partner (virtual)",
+        "description": "Practice everyday English conversation with adult learners.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Conversation partner"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-23",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Algebra tutor",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "St. Louis, MO",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "ESL conversation partner",
+        "description": "Practice everyday English conversation with adult learners.",
+        "location": "St. Louis, MO",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Conversation partner"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Library story time volunteer",
+        "description": "Lead songs and a picture book for toddlers and their caregivers.",
+        "location": "St. Louis, MO",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Story time lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Reading buddy",
+        "description": "Read one-on-one with an early reader each week and help them build confidence.",
+        "location": "St. Louis, MO",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Reading buddy"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-10",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-03-17",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-03-24",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "After-school homework helper",
+        "description": "Help middle schoolers with math and reading homework in a drop-in study hall.",
+        "location": "St. Louis, MO",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 12,
+        "roles": [
+          "Homework helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-12",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-04-19",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Read Aloud Alliance",
+    "contactPerson": "Drew Example",
+    "contactEmail": "contact@readaloudalliance.example.org",
+    "contactPhone": "+16145550113",
+    "website": "https://readaloudalliance.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Drew Example",
+        "email": "drew@readaloudalliance.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Algebra tutor (virtual)",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-19",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-06-26",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-07-03",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Reading buddy",
+        "description": "Read one-on-one with an early reader each week and help them build confidence.",
+        "location": "Columbus, OH",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Reading buddy"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-22",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-01",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "After-school homework helper",
+        "description": "Help middle schoolers with math and reading homework in a drop-in study hall.",
+        "location": "Columbus, OH",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Homework helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-25",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-01",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-08",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Library story time volunteer",
+        "description": "Lead songs and a picture book for toddlers and their caregivers.",
+        "location": "Columbus, OH",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Story time lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-03",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-05-10",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-05-17",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Algebra tutor",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "Columbus, OH",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "ESL conversation partner",
+        "description": "Practice everyday English conversation with adult learners.",
+        "location": "Columbus, OH",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Conversation partner"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-09",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Open Door Learning Lab",
+    "contactPerson": "Kai Example",
+    "contactEmail": "contact@opendoorlearninglab.example.org",
+    "contactPhone": "+14045550114",
+    "website": "https://opendoorlearninglab.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Kai Example",
+        "email": "kai@opendoorlearninglab.example.org"
+      },
+      {
+        "name": "Finley Example",
+        "email": "finley@opendoorlearninglab.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "After-school homework helper",
+        "description": "Help middle schoolers with math and reading homework in a drop-in study hall.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Homework helper"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Library story time volunteer",
+        "description": "Lead songs and a picture book for toddlers and their caregivers.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Story time lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Reading buddy",
+        "description": "Read one-on-one with an early reader each week and help them build confidence.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Reading buddy"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-07",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-05-14",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-05-21",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "ESL conversation partner (virtual)",
+        "description": "Practice everyday English conversation with adult learners.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Conversation partner"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-01",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Algebra tutor",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "Atlanta, GA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 9,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-09",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Algebra tutor (virtual)",
+        "description": "Tutor a high school student in algebra once a week.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Tutor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Education & Learning",
+          "Youth Development"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Code Forward Youth",
+    "contactPerson": "Harper Example",
+    "contactEmail": "contact@codeforwardyouth.example.org",
+    "contactPhone": "+13055550115",
+    "website": "https://codeforwardyouth.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Harper Example",
+        "email": "harper@codeforwardyouth.example.org"
+      },
+      {
+        "name": "Morgan Example",
+        "email": "morgan@codeforwardyouth.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Laptop refurbishing volunteer",
+        "description": "Wipe, test and set up donated laptops for students who need one at home.",
+        "location": "Miami, FL",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Technician"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-26",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Tech help desk for seniors",
+        "description": "Show older adults how to video call family, spot scam emails and use their phones.",
+        "location": "Miami, FL",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Tech helper"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-05",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-12",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-19",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Coding club mentor",
+        "description": "Help teens debug their first websites and games in a weekly coding club.",
+        "location": "Miami, FL",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Mentor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-11",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-04-18",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Dashboard builder",
+        "description": "Build a simple dashboard so a nonprofit can see how many people it serves each month.",
+        "location": "Miami, FL",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Data analyst"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-24",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Nonprofit website volunteer",
+        "description": "Update pages and fix accessibility issues on a small nonprofit's website.",
+        "location": "Miami, FL",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Web developer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-13",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-01-20",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Dashboard builder (virtual)",
+        "description": "Build a simple dashboard so a nonprofit can see how many people it serves each month.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Data analyst"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-19",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-04-26",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Digital Bridge Initiative",
+    "contactPerson": "Cameron Example",
+    "contactEmail": "contact@digitalbridgeinitiative.example.org",
+    "contactPhone": "+12105550116",
+    "website": "https://digitalbridgeinitiative.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Cameron Example",
+        "email": "cameron@digitalbridgeinitiative.example.org"
+      },
+      {
+        "name": "Morgan Example",
+        "email": "morgan@digitalbridgeinitiative.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Nonprofit website volunteer (virtual)",
+        "description": "Update pages and fix accessibility issues on a small nonprofit's website.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Web developer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Coding club mentor",
+        "description": "Help teens debug their first websites and games in a weekly coding club.",
+        "location": "San Antonio, TX",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Mentor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-21",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-03-28",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Laptop refurbishing volunteer",
+        "description": "Wipe, test and set up donated laptops for students who need one at home.",
+        "location": "San Antonio, TX",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Technician"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Tech help desk for seniors",
+        "description": "Show older adults how to video call family, spot scam emails and use their phones.",
+        "location": "San Antonio, TX",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Tech helper"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-01",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-08",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Nonprofit website volunteer",
+        "description": "Update pages and fix accessibility issues on a small nonprofit's website.",
+        "location": "San Antonio, TX",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Web developer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-24",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-05-01",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-05-08",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Dashboard builder (virtual)",
+        "description": "Build a simple dashboard so a nonprofit can see how many people it serves each month.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Data analyst"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Dashboard builder",
+        "description": "Build a simple dashboard so a nonprofit can see how many people it serves each month.",
+        "location": "San Antonio, TX",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Data analyst"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-10",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-01-17",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-01-24",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Byte Size Mentors",
+    "contactPerson": "Drew Example",
+    "contactEmail": "contact@bytesizementors.example.org",
+    "contactPhone": "+14125550117",
+    "website": "https://bytesizementors.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Drew Example",
+        "email": "drew@bytesizementors.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Dashboard builder",
+        "description": "Build a simple dashboard so a nonprofit can see how many people it serves each month.",
+        "location": "Pittsburgh, PA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Data analyst"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-05",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-04-12",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-04-19",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Dashboard builder (virtual)",
+        "description": "Build a simple dashboard so a nonprofit can see how many people it serves each month.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Data analyst"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-14",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-21",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-28",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Nonprofit website volunteer",
+        "description": "Update pages and fix accessibility issues on a small nonprofit's website.",
+        "location": "Pittsburgh, PA",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Web developer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Coding club mentor",
+        "description": "Help teens debug their first websites and games in a weekly coding club.",
+        "location": "Pittsburgh, PA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Mentor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-15",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-22",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Laptop refurbishing volunteer",
+        "description": "Wipe, test and set up donated laptops for students who need one at home.",
+        "location": "Pittsburgh, PA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Technician"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-05",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Tech help desk for seniors",
+        "description": "Show older adults how to video call family, spot scam emails and use their phones.",
+        "location": "Pittsburgh, PA",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Tech helper"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Technology for Good",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Golden Years Companions",
+    "contactPerson": "Jessie Example",
+    "contactEmail": "contact@goldenyearscompanions.example.org",
+    "contactPhone": "+18045550118",
+    "website": "https://goldenyearscompanions.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Jessie Example",
+        "email": "jessie@goldenyearscompanions.example.org"
+      },
+      {
+        "name": "Alex Example",
+        "email": "alex@goldenyearscompanions.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Phone check-in volunteer (virtual)",
+        "description": "Call isolated seniors on a schedule to check in and chat.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Caller"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Friendly visitor",
+        "description": "Visit an older adult each week for conversation, games or a short walk.",
+        "location": "Richmond, VA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Visitor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-05",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-12",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-19",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Phone check-in volunteer",
+        "description": "Call isolated seniors on a schedule to check in and chat.",
+        "location": "Richmond, VA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Caller"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-20",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-01-27",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Memory book volunteer",
+        "description": "Help a senior put together a scrapbook of their life stories and photos.",
+        "location": "Richmond, VA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Scrapbooker"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": true,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-01",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-05-08",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Senior center activity leader",
+        "description": "Run a weekly craft, music or chair-exercise session.",
+        "location": "Richmond, VA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Activity leader"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Silver Threads Senior Center",
+    "contactPerson": "Morgan Example",
+    "contactEmail": "contact@silverthreadsseniorcenter.example.org",
+    "contactPhone": "+16175550119",
+    "website": "https://silverthreadsseniorcenter.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Morgan Example",
+        "email": "morgan@silverthreadsseniorcenter.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Phone check-in volunteer (virtual)",
+        "description": "Call isolated seniors on a schedule to check in and chat.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Caller"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-26",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Senior center activity leader",
+        "description": "Run a weekly craft, music or chair-exercise session.",
+        "location": "Boston, MA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Activity leader"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-25",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Friendly visitor",
+        "description": "Visit an older adult each week for conversation, games or a short walk.",
+        "location": "Boston, MA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Visitor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Memory book volunteer",
+        "description": "Help a senior put together a scrapbook of their life stories and photos.",
+        "location": "Boston, MA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Scrapbooker"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-21",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-02-28",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Hand in Hand Elder Care",
+    "contactPerson": "Emerson Example",
+    "contactEmail": "contact@handinhandeldercare.example.org",
+    "contactPhone": "+12065550120",
+    "website": "https://handinhandeldercare.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Emerson Example",
+        "email": "emerson@handinhandeldercare.example.org"
+      },
+      {
+        "name": "Jessie Example",
+        "email": "jessie@handinhandeldercare.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Phone check-in volunteer (virtual)",
+        "description": "Call isolated seniors on a schedule to check in and chat.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Caller"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-07",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Senior center activity leader",
+        "description": "Run a weekly craft, music or chair-exercise session.",
+        "location": "Seattle, WA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Activity leader"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-27",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-02-03",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-02-10",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Friendly visitor",
+        "description": "Visit an older adult each week for conversation, games or a short walk.",
+        "location": "Seattle, WA",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Visitor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Memory book volunteer",
+        "description": "Help a senior put together a scrapbook of their life stories and photos.",
+        "location": "Seattle, WA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 4,
+        "roles": [
+          "Scrapbooker"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Elderly Care",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-05",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Community Wellness Clinic",
+    "contactPerson": "Harper Example",
+    "contactEmail": "contact@communitywellnessclinic.example.org",
+    "contactPhone": "+15035550121",
+    "website": "https://communitywellnessclinic.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Harper Example",
+        "email": "harper@communitywellnessclinic.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Walking group leader",
+        "description": "Lead a friendly weekly walking group for neighbors getting back into exercise.",
+        "location": "Portland, OR",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Group leader"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-24",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-03-31",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-04-07",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Health fair helper",
+        "description": "Set up booths and guide visitors to free screenings at a community health fair.",
+        "location": "Portland, OR",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Guide",
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Blood drive ambassador",
+        "description": "Welcome donors, hand out snacks and keep the line moving at a blood drive.",
+        "location": "Portland, OR",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-05",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Clinic front desk volunteer",
+        "description": "Greet patients, answer questions and help with check-in at a free clinic.",
+        "location": "Portland, OR",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Front desk"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-27",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-07-04",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Healthy Neighbors Network",
+    "contactPerson": "Avery Example",
+    "contactEmail": "contact@healthyneighborsnetwork.example.org",
+    "contactPhone": "+13125550122",
+    "website": "https://healthyneighborsnetwork.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Avery Example",
+        "email": "avery@healthyneighborsnetwork.example.org"
+      },
+      {
+        "name": "Skyler Example",
+        "email": "skyler@healthyneighborsnetwork.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Clinic front desk volunteer",
+        "description": "Greet patients, answer questions and help with check-in at a free clinic.",
+        "location": "Chicago, IL",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Front desk"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-19",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Health fair helper",
+        "description": "Set up booths and guide visitors to free screenings at a community health fair.",
+        "location": "Chicago, IL",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Guide",
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-24",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-03-03",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Walking group leader",
+        "description": "Lead a friendly weekly walking group for neighbors getting back into exercise.",
+        "location": "Chicago, IL",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Group leader"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-29",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Blood drive ambassador",
+        "description": "Welcome donors, hand out snacks and keep the line moving at a blood drive.",
+        "location": "Chicago, IL",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-16",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Open Arms Health Outreach",
+    "contactPerson": "Sage Example",
+    "contactEmail": "contact@openarmshealthoutreach.example.org",
+    "contactPhone": "+15035550123",
+    "website": "https://openarmshealthoutreach.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Sage Example",
+        "email": "sage@openarmshealthoutreach.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Walking group leader",
+        "description": "Lead a friendly weekly walking group for neighbors getting back into exercise.",
+        "location": "Portland, OR",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Group leader"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Health fair helper",
+        "description": "Set up booths and guide visitors to free screenings at a community health fair.",
+        "location": "Portland, OR",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Guide",
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-17",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-06-24",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Blood drive ambassador",
+        "description": "Welcome donors, hand out snacks and keep the line moving at a blood drive.",
+        "location": "Portland, OR",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Ambassador"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Healthcare & Wellness",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-13",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Safe Harbor Shelter",
+    "contactPerson": "Jamie Example",
+    "contactEmail": "contact@safeharborshelter.example.org",
+    "contactPhone": "+18045550124",
+    "website": "https://safeharborshelter.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Jamie Example",
+        "email": "jamie@safeharborshelter.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Home repair crew",
+        "description": "Paint, patch and do small repairs so low-income homeowners can stay in their homes.",
+        "location": "Richmond, VA",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "None",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Painter",
+          "General repair"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Move-in day helper",
+        "description": "Help a family move into their new apartment and set up donated furniture.",
+        "location": "Richmond, VA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Mover"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Shelter breakfast crew",
+        "description": "Prepare and serve breakfast for guests at an overnight shelter.",
+        "location": "Richmond, VA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Cook",
+          "Server"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-31",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-02-07",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-02-14",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Hygiene kit assembly",
+        "description": "Pack hygiene kits with toiletries and socks for street outreach teams.",
+        "location": "Richmond, VA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-19",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-26",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Keystone Housing Coalition",
+    "contactPerson": "Rowan Example",
+    "contactEmail": "contact@keystonehousingcoalition.example.org",
+    "contactPhone": "+12155550125",
+    "website": "https://keystonehousingcoalition.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Rowan Example",
+        "email": "rowan@keystonehousingcoalition.example.org"
+      },
+      {
+        "name": "Avery Example",
+        "email": "avery@keystonehousingcoalition.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Hygiene kit assembly",
+        "description": "Pack hygiene kits with toiletries and socks for street outreach teams.",
+        "location": "Philadelphia, PA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Shelter breakfast crew",
+        "description": "Prepare and serve breakfast for guests at an overnight shelter.",
+        "location": "Philadelphia, PA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Cook",
+          "Server"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": true,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Move-in day helper",
+        "description": "Help a family move into their new apartment and set up donated furniture.",
+        "location": "Philadelphia, PA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Mover"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-13",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-20",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-27",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Home repair crew",
+        "description": "Paint, patch and do small repairs so low-income homeowners can stay in their homes.",
+        "location": "Philadelphia, PA",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Painter",
+          "General repair"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Warm Nights Outreach",
+    "contactPerson": "Sage Example",
+    "contactEmail": "contact@warmnightsoutreach.example.org",
+    "contactPhone": "+18135550126",
+    "website": "https://warmnightsoutreach.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Sage Example",
+        "email": "sage@warmnightsoutreach.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Home repair crew",
+        "description": "Paint, patch and do small repairs so low-income homeowners can stay in their homes.",
+        "location": "Tampa, FL",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Painter",
+          "General repair"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-26",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-03-05",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Hygiene kit assembly",
+        "description": "Pack hygiene kits with toiletries and socks for street outreach teams.",
+        "location": "Tampa, FL",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 9,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Move-in day helper",
+        "description": "Help a family move into their new apartment and set up donated furniture.",
+        "location": "Tampa, FL",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Mover"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-25",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-02-01",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Shelter breakfast crew",
+        "description": "Prepare and serve breakfast for guests at an overnight shelter.",
+        "location": "Tampa, FL",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Cook",
+          "Server"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Poverty & Hunger",
+          "Human Rights"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Mosaic Community Arts",
+    "contactPerson": "Sage Example",
+    "contactEmail": "contact@mosaiccommunityarts.example.org",
+    "contactPhone": "+15105550127",
+    "website": "https://mosaiccommunityarts.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Sage Example",
+        "email": "sage@mosaiccommunityarts.example.org"
+      },
+      {
+        "name": "Alex Example",
+        "email": "alex@mosaiccommunityarts.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Festival info booth",
+        "description": "Answer visitor questions and hand out maps at a cultural festival.",
+        "location": "Oakland, CA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Info booth"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Mural painting volunteer",
+        "description": "Help paint a community-designed mural on a neighborhood wall.",
+        "location": "Oakland, CA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Painter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-02",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-09",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Youth art workshop assistant",
+        "description": "Set up supplies and encourage kids during a weekend art class.",
+        "location": "Oakland, CA",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Workshop assistant"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Theater usher",
+        "description": "Greet audiences, hand out programs and help people find their seats.",
+        "location": "Oakland, CA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Usher"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-24",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-31",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Open Stage Theater Collective",
+    "contactPerson": "Parker Example",
+    "contactEmail": "contact@openstagetheatercollective.example.org",
+    "contactPhone": "+13135550128",
+    "website": "https://openstagetheatercollective.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Parker Example",
+        "email": "parker@openstagetheatercollective.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Theater usher",
+        "description": "Greet audiences, hand out programs and help people find their seats.",
+        "location": "Detroit, MI",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Usher"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-07",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-05-14",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Festival info booth",
+        "description": "Answer visitor questions and hand out maps at a cultural festival.",
+        "location": "Detroit, MI",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Info booth"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-18",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Youth art workshop assistant",
+        "description": "Set up supplies and encourage kids during a weekend art class.",
+        "location": "Detroit, MI",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Workshop assistant"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-01",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-08",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-15",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Mural painting volunteer",
+        "description": "Help paint a community-designed mural on a neighborhood wall.",
+        "location": "Detroit, MI",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Painter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Canvas and Chorus",
+    "contactPerson": "Avery Example",
+    "contactEmail": "contact@canvasandchorus.example.org",
+    "contactPhone": "+13035550129",
+    "website": "https://canvasandchorus.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Avery Example",
+        "email": "avery@canvasandchorus.example.org"
+      },
+      {
+        "name": "Sage Example",
+        "email": "sage@canvasandchorus.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Mural painting volunteer",
+        "description": "Help paint a community-designed mural on a neighborhood wall.",
+        "location": "Denver, CO",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Painter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-23",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-03-02",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-03-09",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Theater usher",
+        "description": "Greet audiences, hand out programs and help people find their seats.",
+        "location": "Denver, CO",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Usher"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-06",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-04-13",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-04-20",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Festival info booth",
+        "description": "Answer visitor questions and hand out maps at a cultural festival.",
+        "location": "Denver, CO",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Info booth"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-24",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-07-01",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Youth art workshop assistant",
+        "description": "Set up supplies and encourage kids during a weekend art class.",
+        "location": "Denver, CO",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "None",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Workshop assistant"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": true,
+        "interests": [
+          "Arts & Culture",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Hometown Youth Sports League",
+    "contactPerson": "Harper Example",
+    "contactEmail": "contact@hometownyouthsportsleague.example.org",
+    "contactPhone": "+16155550130",
+    "website": "https://hometownyouthsportsleague.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Harper Example",
+        "email": "harper@hometownyouthsportsleague.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Youth soccer coach",
+        "description": "Coach a recreational soccer team of 8 to 10 year olds on Saturday mornings.",
+        "location": "Nashville, TN",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Head coach",
+          "Assistant coach"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-19",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Day camp counselor",
+        "description": "Lead games and crafts for kids at a free day camp.",
+        "location": "Nashville, TN",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 3,
+        "roles": [
+          "Counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Field day volunteer",
+        "description": "Run a station at a school field day and keep score.",
+        "location": "Nashville, TN",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 8,
+        "roles": [
+          "Station lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-19",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-05-26",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Teen mentor",
+        "description": "Meet a teen twice a month to talk about school, goals and life.",
+        "location": "Nashville, TN",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Mentor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Bigger Dreams Mentoring",
+    "contactPerson": "Skyler Example",
+    "contactEmail": "contact@biggerdreamsmentoring.example.org",
+    "contactPhone": "+12025550131",
+    "website": "https://biggerdreamsmentoring.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Skyler Example",
+        "email": "skyler@biggerdreamsmentoring.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Day camp counselor",
+        "description": "Lead games and crafts for kids at a free day camp.",
+        "location": "Washington, DC",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-08",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-02-15",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-02-22",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Youth soccer coach",
+        "description": "Coach a recreational soccer team of 8 to 10 year olds on Saturday mornings.",
+        "location": "Washington, DC",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Head coach",
+          "Assistant coach"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Teen mentor",
+        "description": "Meet a teen twice a month to talk about school, goals and life.",
+        "location": "Washington, DC",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 17,
+        "roles": [
+          "Mentor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-04",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-11",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-03-18",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Field day volunteer",
+        "description": "Run a station at a school field day and keep score.",
+        "location": "Washington, DC",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Station lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-09",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-02-16",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example Camp Sunrise",
+    "contactPerson": "Drew Example",
+    "contactEmail": "contact@campsunrise.example.org",
+    "contactPhone": "+16195550132",
+    "website": "https://campsunrise.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Drew Example",
+        "email": "drew@campsunrise.example.org"
+      },
+      {
+        "name": "Cameron Example",
+        "email": "cameron@campsunrise.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Teen mentor",
+        "description": "Meet a teen twice a month to talk about school, goals and life.",
+        "location": "San Diego, CA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 10,
+        "roles": [
+          "Mentor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-18",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-02-25",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Field day volunteer",
+        "description": "Run a station at a school field day and keep score.",
+        "location": "San Diego, CA",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Station lead"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-11",
+            "start": "18:00",
+            "end": "20:30"
+          },
+          {
+            "date": "2027-02-18",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Youth soccer coach",
+        "description": "Coach a recreational soccer team of 8 to 10 year olds on Saturday mornings.",
+        "location": "San Diego, CA",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 7,
+        "roles": [
+          "Head coach",
+          "Assistant coach"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-02-23",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-02",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-09",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Day camp counselor",
+        "description": "Lead games and crafts for kids at a free day camp.",
+        "location": "San Diego, CA",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Youth Development",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-10",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-01-17",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example New Roots Welcome Center",
+    "contactPerson": "Jessie Example",
+    "contactEmail": "contact@newrootswelcomecenter.example.org",
+    "contactPhone": "+12025550133",
+    "website": "https://newrootswelcomecenter.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Jessie Example",
+        "email": "jessie@newrootswelcomecenter.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Citizenship class assistant",
+        "description": "Help adults study for the civics part of the citizenship test.",
+        "location": "Washington, DC",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Class assistant"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-02",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-05-09",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Interpreter volunteer (virtual)",
+        "description": "Interpret at appointments for families who speak Spanish, Arabic, Dari or French.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 12,
+        "roles": [
+          "Interpreter"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Welcome kit volunteer",
+        "description": "Assemble home starter kits for newly arrived refugee families.",
+        "location": "Washington, DC",
+        "timeCommitment": "2 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Know-your-rights workshop helper",
+        "description": "Set up and greet attendees at a free legal information workshop.",
+        "location": "Washington, DC",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Greeter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-21",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-28",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Mock interview partner (virtual)",
+        "description": "Run practice job interviews and give friendly feedback.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Interviewer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-20",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Interpreter volunteer",
+        "description": "Interpret at appointments for families who speak Spanish, Arabic, Dari or French.",
+        "location": "Washington, DC",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Interpreter"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Common Ground Refugee Partners",
+    "contactPerson": "Casey Example",
+    "contactEmail": "contact@commongroundrefugeepartners.example.org",
+    "contactPhone": "+15035550134",
+    "website": "https://commongroundrefugeepartners.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Casey Example",
+        "email": "casey@commongroundrefugeepartners.example.org"
+      },
+      {
+        "name": "Skyler Example",
+        "email": "skyler@commongroundrefugeepartners.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Welcome kit volunteer",
+        "description": "Assemble home starter kits for newly arrived refugee families.",
+        "location": "Portland, OR",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 19,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Know-your-rights workshop helper",
+        "description": "Set up and greet attendees at a free legal information workshop.",
+        "location": "Portland, OR",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 12,
+        "roles": [
+          "Greeter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Interpreter volunteer (virtual)",
+        "description": "Interpret at appointments for families who speak Spanish, Arabic, Dari or French.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Interpreter"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-08",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-05-15",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-05-22",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Citizenship class assistant",
+        "description": "Help adults study for the civics part of the citizenship test.",
+        "location": "Portland, OR",
+        "timeCommitment": "3 hours per week",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Class assistant"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Interpreter volunteer",
+        "description": "Interpret at appointments for families who speak Spanish, Arabic, Dari or French.",
+        "location": "Portland, OR",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Interpreter"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-21",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-01-28",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-02-04",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Mock interview partner (virtual)",
+        "description": "Run practice job interviews and give friendly feedback.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Interviewer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-01",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-06-08",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Mock interview partner",
+        "description": "Run practice job interviews and give friendly feedback.",
+        "location": "Portland, OR",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Interviewer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Rise Together Women's Network",
+    "contactPerson": "Harper Example",
+    "contactEmail": "contact@risetogetherwomensnetwork.example.org",
+    "contactPhone": "+13125550135",
+    "website": "https://risetogetherwomensnetwork.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Harper Example",
+        "email": "harper@risetogetherwomensnetwork.example.org"
+      },
+      {
+        "name": "Logan Example",
+        "email": "logan@risetogetherwomensnetwork.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Mock interview partner (virtual)",
+        "description": "Run practice job interviews and give friendly feedback.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Interviewer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-04",
+            "start": "18:00",
+            "end": "20:30"
+          }
+        ]
+      },
+      {
+        "title": "Citizenship class assistant",
+        "description": "Help adults study for the civics part of the citizenship test.",
+        "location": "Chicago, IL",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 14,
+        "roles": [
+          "Class assistant"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-21",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-05-28",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-06-04",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Interpreter volunteer (virtual)",
+        "description": "Interpret at appointments for families who speak Spanish, Arabic, Dari or French.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 13,
+        "roles": [
+          "Interpreter"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-28",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-05-05",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      },
+      {
+        "title": "Interpreter volunteer",
+        "description": "Interpret at appointments for families who speak Spanish, Arabic, Dari or French.",
+        "location": "Chicago, IL",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Interpreter"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": true,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-08",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Know-your-rights workshop helper",
+        "description": "Set up and greet attendees at a free legal information workshop.",
+        "location": "Chicago, IL",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Greeter"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "shifts": [
+          {
+            "date": "2027-01-24",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Mock interview partner",
+        "description": "Run practice job interviews and give friendly feedback.",
+        "location": "Chicago, IL",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Interviewer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Human Rights",
+          "Education & Learning"
+        ],
+        "isOngoing": true
+      }
+    ]
+  },
+  {
+    "name": "Example Ready Neighbors Relief Corps",
+    "contactPerson": "Sage Example",
+    "contactEmail": "contact@readyneighborsreliefcorps.example.org",
+    "contactPhone": "+15035550136",
+    "website": "https://readyneighborsreliefcorps.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Sage Example",
+        "email": "sage@readyneighborsreliefcorps.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Emergency kit packer",
+        "description": "Pack emergency kits with water, flashlights and first aid supplies.",
+        "location": "Portland, OR",
+        "timeCommitment": "1 hour per week",
+        "orientationLength": "None",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Shelter setup crew",
+        "description": "Set up cots and supplies when an emergency shelter opens.",
+        "location": "Portland, OR",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "45 minutes",
+        "volunteersNeeded": 2,
+        "roles": [
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": true,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Crisis text line volunteer (virtual)",
+        "description": "After training, support people in crisis by text from home.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "4 hours per month",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 18,
+        "roles": [
+          "Crisis counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "isOngoing": true
+      },
+      {
+        "title": "Crisis text line volunteer",
+        "description": "After training, support people in crisis by text from home.",
+        "location": "Portland, OR",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 5,
+        "roles": [
+          "Crisis counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-01",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-08",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Preparedness educator",
+        "description": "Teach neighbors how to make a household emergency plan.",
+        "location": "Portland, OR",
+        "timeCommitment": "3 hours per shift",
+        "orientationLength": "1 hour",
+        "volunteersNeeded": 20,
+        "roles": [
+          "Educator"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-04",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Example First Response Community Aid",
+    "contactPerson": "Reese Example",
+    "contactEmail": "contact@firstresponsecommunityaid.example.org",
+    "contactPhone": "+14145550137",
+    "website": "https://firstresponsecommunityaid.example.org",
+    "status": "VERIFIED",
+    "supervisors": [
+      {
+        "name": "Reese Example",
+        "email": "reese@firstresponsecommunityaid.example.org"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Emergency kit packer",
+        "description": "Pack emergency kits with water, flashlights and first aid supplies.",
+        "location": "Milwaukee, WI",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "2 hours",
+        "volunteersNeeded": 15,
+        "roles": [
+          "Packer"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-06",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Preparedness educator",
+        "description": "Teach neighbors how to make a household emergency plan.",
+        "location": "Milwaukee, WI",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 11,
+        "roles": [
+          "Educator"
+        ],
+        "requiresBackgroundCheck": false,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-03-24",
+            "start": "13:00",
+            "end": "16:00"
+          },
+          {
+            "date": "2027-03-31",
+            "start": "13:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      {
+        "title": "Shelter setup crew",
+        "description": "Set up cots and supplies when an emergency shelter opens.",
+        "location": "Milwaukee, WI",
+        "timeCommitment": "4 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Setup crew"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-06-10",
+            "start": "10:00",
+            "end": "13:00"
+          },
+          {
+            "date": "2027-06-17",
+            "start": "10:00",
+            "end": "13:00"
+          }
+        ]
+      },
+      {
+        "title": "Crisis text line volunteer",
+        "description": "After training, support people in crisis by text from home.",
+        "location": "Milwaukee, WI",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "30 minutes",
+        "volunteersNeeded": 6,
+        "roles": [
+          "Crisis counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": true,
+        "requiresTraining": false,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-04-15",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-04-22",
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "date": "2027-04-29",
+            "start": "09:00",
+            "end": "12:00"
+          }
+        ]
+      },
+      {
+        "title": "Crisis text line volunteer (virtual)",
+        "description": "After training, support people in crisis by text from home.",
+        "location": "Remote (virtual)",
+        "timeCommitment": "2 hours per shift",
+        "orientationLength": "None",
+        "volunteersNeeded": 16,
+        "roles": [
+          "Crisis counselor"
+        ],
+        "requiresBackgroundCheck": true,
+        "requiresOrientation": false,
+        "requiresTraining": true,
+        "interests": [
+          "Disaster Relief",
+          "Community Building"
+        ],
+        "shifts": [
+          {
+            "date": "2027-05-16",
+            "start": "16:00",
+            "end": "18:00"
+          },
+          {
+            "date": "2027-05-23",
+            "start": "16:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    ]
+  }
+]

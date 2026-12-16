@@ -83,7 +83,7 @@ jobs:
       - run: npm run seed:demo && npm run seed:demo
       - run: |
           psql "$DIRECT_URL" -At -c "SELECT (SELECT count(*) FROM interest_category), (SELECT count(*) FROM badge), (SELECT count(*) FROM organization), (SELECT count(*) FROM opportunity)" | tee counts.txt
-          test "$(cat counts.txt)" = "12|8|3|3"
+          test "$(cat counts.txt)" = "12|8|41|200"
 
   ui:
     # Name kept as-is: branch rules require a check called "VolunteerUI lint + build".
