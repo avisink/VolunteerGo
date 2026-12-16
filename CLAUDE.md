@@ -55,7 +55,7 @@ cd VolunteerAPI
 npm install
 npm run dev        # nodemon server.js
 npm start          # node server.js
-npm run seed       # = node seed.js; seeds DB (wipes Opportunity/Organization/Badge rows first)
+npm run seed       # = node seed.js; seeds DB from data/synthetic_opportunities.json (wipes Opportunity/Organization/Badge rows first; SEED_SOURCE=scraped for the old scraped file)
 npx prisma migrate dev --name <name>   # create/apply a migration
 npx prisma generate                    # regenerate the Prisma client after schema changes
 ```
@@ -119,7 +119,7 @@ Feature flags: `config/featureFlags.js` holds one boolean per gateable feature a
 
 Gamification logic: points and levels are computed **only on the server**, in `lib/gamification.js` (D-API-005). Applying to an opportunity (`PUT /users/:id/opportunities/add`, 🔒) awards the opportunity's points and recomputes the level in one transaction. Never add an endpoint that lets the client set points or level. `level.js` is a manual backfill that uses the same helper. Badges are awarded only by the server, in `lib/badges.js`, as part of the action that earns them (apply, onboarding, friend accept; D-API-006). There's no award endpoint, and the client never decides badges.
 
-`opp_scraper/` is a separate Scrapy project used to scrape opportunity listings into `opportunity_updated.json`, which `seed.js` reads to populate `Organization`/`Opportunity` rows (deduplicating organizations by name) when seeding the database.
+Seed data is `data/synthetic_opportunities.json`, 200 synthetic opportunities from `scripts/generateOpportunities.js` (D-API-010). `opp_scraper/` is a separate Scrapy project used to scrape opportunity listings into `opportunity_updated.json`, which `seed.js` reads with `SEED_SOURCE=scraped` to populate `Organization`/`Opportunity` rows (deduplicating organizations by name) when seeding the database.
 
 ### VolunteerUI structure
 - `contexts/` holds app-wide React Context providers wrapped around the whole app in `components/App/App.jsx` (`OpportunityProvider`, `ProfileProvider`, `LeaderboardProvider`) plus `hooks/useAuth.jsx`'s `AuthProvider`, which wraps Firebase's `onAuthStateChanged` and exposes `{ user, token, isLoaded, isSignedIn }`.

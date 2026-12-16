@@ -11,15 +11,12 @@ async function seed() {
     await prisma.opportunity.deleteMany();
     await prisma.organization.deleteMany();
 
-    const opportunityData = JSON.parse(
-      fs.readFileSync(
-        path.join(
-          __dirname,
-          "./opp_scraper/opp_scraper/opportunity_updated.json"
-        ),
-        "utf8"
-      )
-    );
+    // Synthetic data by default (D-API-010); SEED_SOURCE=scraped uses the old scraped listings.
+    const dataFile = process.env.SEED_SOURCE === "scraped"
+      ? "./opp_scraper/opp_scraper/opportunity_updated.json"
+      : "./data/synthetic_opportunities.json";
+    console.log(`📂 Reading ${dataFile}`);
+    const opportunityData = JSON.parse(fs.readFileSync(path.join(__dirname, dataFile), "utf8"));
 
     
     const uniqueOrgsMap = new Map();
@@ -80,6 +77,7 @@ async function seed() {
           imageUrl: opportunity.imageUrl,
           status: opportunity.status,
           points: opportunity.points ?? 10,
+          volunteersNeeded: opportunity.volunteersNeeded ?? null,
           organizationId: org.id,
         },
       });

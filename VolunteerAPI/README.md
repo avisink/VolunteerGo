@@ -26,7 +26,7 @@ cd VolunteerAPI
 npm install
 npx prisma generate          # build the Prisma client from prisma/schema.prisma
 npx prisma migrate dev       # apply migrations to your local database
-node seed.js                 # optional: load scraped opportunities and badges
+node seed.js                 # optional: load 200 synthetic opportunities and badges (wipes those tables first)
 npm run dev                  # nodemon, restarts on file changes
 ```
 
@@ -58,7 +58,8 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm run dev` | Start with nodemon |
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
-| `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first.** |
+| `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first.** Loads `data/synthetic_opportunities.json` (200 synthetic opportunities); `SEED_SOURCE=scraped npm run seed` loads the old scraped listings instead ([D-API-010](#d-api-010-seed-with-200-synthetic-opportunities-instead-of-scraped-listings)) |
+| `node scripts/generateOpportunities.js [count]` | Regenerate `data/synthetic_opportunities.json` (deterministic; default 200) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
 | `npx prisma migrate dev --name <name>` | Create and apply a migration after editing `schema.prisma` |
 | `npx prisma generate` | Regenerate the Prisma client |
@@ -82,6 +83,8 @@ VolunteerAPI/
 ├── prisma/             # schema.prisma (source of truth) and migrations/
 ├── chatModel/          # Chat persistence helpers
 ├── opp_scraper/        # Scrapy project that produces opportunity_updated.json for seeding
+├── data/synthetic_opportunities.json  # 200 synthetic opportunities, the default seed data
+├── scripts/generateOpportunities.js   # generates that file (deterministic)
 ├── seed.js             # seeds organizations, opportunities and badges
 ├── level.js            # manual level backfill, uses lib/gamification.js
 └── tests/              # Jest + Supertest tests
@@ -165,7 +168,8 @@ How they work:
 
 - To test a 🔒 route, mock `firebaseAdmin.js` as `{ auth: () => ({ verifyIdToken: mockVerifyIdToken }) }`. Then make `mockVerifyIdToken` resolve to a fake decoded token (`{ uid: "..." }`) or reject. See `tests/auth.test.js`. The mock function's name must start with `mock` so Jest allows it inside `jest.mock()`.
 
-**Current coverage (92 tests):**
+**Current coverage (96 tests):**
+- `tests/syntheticOpportunities.test.js`: the seed data file has 200 unique opportunities, every field `seed.js` reads with the right type, one location per organization in `City, ST` form, and tags that can earn each tag badge.
 - `tests/opportunities.test.js`: `GET /opportunities` (list, keyword/city filters, 500 on DB error) and `GET /opportunities/:id` (found, 404).
 - `tests/auth.test.js`: `verifyFirebaseToken` via `PUT /users/:id/opportunities/add` (no header, non-Bearer header, unverifiable token → 401; a verified uid reaches the controller).
 - `tests/gamification.test.js`: the level curve, points per opportunity, and the apply endpoint (awards server-side points, ignores client-sent points/level, no double award, 403 for another user, 404 unknown opportunity, 400 missing id), plus `PUT /users/points` being gone and `POST /users/onboarding` ignoring client points/level.
@@ -380,3 +384,27 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - Every new feature route needs `requireFeature`; nothing enforces that automatically yet.
   - 503 is used rather than 404 so clients and logs can tell "switched off on purpose" from "doesn't exist".
 - **SRS reference:** _TBD_ (availability / maintainability)
+
+### D-API-010: Seed with 200 synthetic opportunities instead of scraped listings
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **Context:** The database's opportunities were cleared, and the project owner asked for about 200 new ones. The only seed data was `opp_scraper/opp_scraper/opportunity_updated.json`: 304 listings scraped from VolunteerMatch in mid-2025. Those are real organizations with real street addresses, their dates are now in the past, and re-scraping depends on a third-party site's markup and terms.
+- **Options considered:**
+  1. *A deterministic generator script that writes synthetic opportunities from fictional organizations to a committed JSON file.* Chosen.
+  2. *Re-scrape VolunteerMatch.* Rejected: real people's listings in a class demo, fragile, and the site's terms may not allow it.
+  3. *Hand-write 200 entries.* Rejected: slow to review and change; a script can regenerate with new dates or a different count in seconds.
+  4. *Generate at seed time instead of committing the file.* Rejected: reviewers couldn't see the data, and a test couldn't check it.
+- **Decision:**
+  - `scripts/generateOpportunities.js` builds opportunities from 15 causes and 44 fictional organizations. Each organization has one home US city ("City, ST"). About 1 in 8 opportunities is virtual.
+  - The output goes to `data/synthetic_opportunities.json`, in the same shape `seed.js` already read. It uses tags from the scraped data's vocabulary, so filters and tag badges keep working. Dates fall between January and June 2027, points are 10 to 50, and each opportunity has a `volunteersNeeded` count.
+  - The generator uses a fixed-seed PRNG, so rerunning it gives the same file.
+  - `seed.js` loads the synthetic file by default. `SEED_SOURCE=scraped` loads the old scraped file, which stays in the repo. `seed.js` now also stores `volunteersNeeded`.
+- **Rationale:** Demo data with no real people or addresses, future dates, and full control over coverage: every cause, tag badge, virtual and in-person, a spread of cities.
+- **Consequences:**
+  - Organization names are invented. Some may happen to match real organizations somewhere; they aren't meant to refer to any.
+  - Opportunities have no `imageUrl`, so the UI uses its Pexels fallback images.
+  - Locations are city-level only, so a future map would geocode cities, not addresses.
+  - Running `npm run seed` still **deletes all opportunities, organizations and badges** first. That includes users' saved and applied links to opportunities, because the join rows go with them.
+  - Dates go stale after June 2027. Change `START` in the generator and rerun it.
+- **SRS reference:** _TBD_ (demo data)
