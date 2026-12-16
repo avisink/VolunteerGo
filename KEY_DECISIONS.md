@@ -168,6 +168,30 @@ Add new entries above the template at the bottom, using the same format.
 
 ---
 
+## Branch names and task IDs
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **Context:** Branches had no shared naming. Claude used `claude/<topic>`, other work used `context-setting` or `sprint0/te01-schema`, and nothing tied a branch or PR to a list of work. The project owner asked for numbered tasks in one running document and for branch names that carry the person and the task.
+- **Options considered:**
+  - *Keep `claude/<topic>` and topic branches.* Rejected: the name doesn't say whose work it is or which task it belongs to.
+  - *Track tasks in GitHub Issues and name branches after issue numbers.* Rejected for now: the owner chose a Google Doc, which the whole team (and the course staff) can read and comment on without GitHub access.
+  - *The owner's convention, with IDs from a shared tracker doc.* Chosen.
+- **Decision:**
+  - The **VolunteerGo task tracker** Google Doc (in the "VolunteerGo SWE" Drive folder) has four tabs. Active tasks and Done list every task with its ID, status, branch and PR. Backlog holds known issues and ideas that aren't tasks yet. Conventions repeats these rules.
+  - IDs are `task1`, `task2`, and so on, and are never reused. Feature-flag work that shipped before this decision was given task1 to task12 in merge order.
+  - Task branches are named `<firstname>-task<N>-<short-description>`, and other work `<firstname>-<short-description>`. The PR names its task ID.
+- **Why:** A branch name alone now says whose work it is and where to read about it. One running list replaces scattered PR descriptions and chat history as the record of what's planned, in review and done.
+- **Consequences:**
+  - The tracker has to be kept current by hand: add a row when work starts, and move it to Done when its PR merges.
+  - The tracker isn't linked from this public repo; it lives in the owner's Drive. Someone without access asks the owner for it.
+  - Older branches keep their names. Open PRs on them aren't renamed, so their history and review threads stay put.
+  - Branches that were ready but not yet opened as PRs were re-pushed under the new names (task15, task16).
+- **SRS reference:** _TBD_ (process, not a product requirement)
+- **Constraint for Claude:** Name every new branch by this convention. Use the next free task ID from the tracker, or ask for one. Keep the tracker's Active tasks and Done tabs current as PRs open and merge.
+
+---
+
 <!--
 Template for new entries (repo-wide decisions; per-service decisions go in that service's README Decision log, see CLAUDE.md):
 
