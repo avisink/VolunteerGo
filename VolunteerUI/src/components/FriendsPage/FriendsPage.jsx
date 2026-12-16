@@ -1,7 +1,7 @@
 // src/components/FriendsSection/FriendsSection.jsx
 import "../ProfilePage/ProfilePage.css";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import ProfileLink from "../ProfileLink/ProfileLink";
 import {
   FaUserPlus,
   FaUserClock,
@@ -304,13 +304,13 @@ function FriendsSection({ user, profile, token }) {
                 {friends.length > 0 ? (
                 friends.map((friend) => (
                     <div key={friend.id} className="friend-item">
-                <Link to={`/public-profile/${friend.firebaseUid}`} className="user-link">
+                <ProfileLink uid={friend.firebaseUid} className="user-link">
                     <img
                     src={friend.avatarUrl}
                     alt={friend.name}
                     className="friend-avatar"
                     />
-                </Link>
+                </ProfileLink>
                     <div className="friend-info">
                         <div className="friend-name">{friend.name}</div>
                         <div className="friend-points">
@@ -340,13 +340,13 @@ function FriendsSection({ user, profile, token }) {
                 {receivedRequests.length > 0 ? (
                 receivedRequests.map((request) => (
                     <div key={request.id} className="friend-item">
-                    <Link to={`/public-profile/${request.firebaseUid}`} className="user-link">
+                    <ProfileLink uid={request.firebaseUid} className="user-link">
                         <img
                         src={request.avatarUrl}
                         alt={request.name}
                         className="friend-avatar"
                         />
-                    </Link>
+                    </ProfileLink>
                     <div className="friend-info">
                         <div className="friend-name">{request.name}</div>
                         <div className="friend-points">
@@ -393,9 +393,9 @@ function FriendsSection({ user, profile, token }) {
                     {sentRequests.length > 0 ? (
                         sentRequests.map((request) => (
                         <div key={request.id} className="friend-item">
-                        <Link to={`/public-profile/${request.firebaseUid}`} className="user-link">
+                        <ProfileLink uid={request.firebaseUid} className="user-link">
                         <img src={request.avatarUrl} alt={request.name} className="friend-avatar" />
-                        </Link>
+                        </ProfileLink>
                             <div className="friend-info">
                             <div className="friend-name">{request.name}</div>
                             <div className="friend-points">
@@ -458,13 +458,13 @@ function FriendsSection({ user, profile, token }) {
             ) : (
                 searchResults.map((user) => (
                 <div key={user.id} className="friend-item search-result">
-                    <Link to={`/public-profile/${user.firebaseUid}`} className="user-link">
+                    <ProfileLink uid={user.firebaseUid} className="user-link">
                     <img
                         src={user.avatarUrl || "https://i.ibb.co/rf6XN61Q/plant.png"}
                         alt={user.name}
                         className="friend-avatar"
                     />
-                    </Link>
+                    </ProfileLink>
                     <div className="friend-info">
                     <div className="friend-name">{user.name}</div>
                     <div className="friend-points">

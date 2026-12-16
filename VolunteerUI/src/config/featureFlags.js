@@ -18,6 +18,8 @@ export const featureFlags = {
   applications: true,
   // Leaderboard page and profile rank (UI-only: GET /users is shared, so it isn't gated). Off: hidden.
   leaderboard: true,
+  // Public profiles: /public-profile/:userId (UI-only: GET /users/by-uid is core). Off: page unavailable, names don't link.
+  publicProfiles: true,
 };
 
 // Always ask through this helper. An unknown name is a typo: it throws in development
