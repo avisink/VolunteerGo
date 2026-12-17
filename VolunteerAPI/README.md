@@ -61,6 +61,7 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm test` | Run the Jest test suite |
 | `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first.** |
 | `npm run job:keepalive` | Supabase keep-alive: one `SELECT 1` so the free project doesn't pause ([Scheduled jobs](#scheduled-jobs)) |
+| `npm run job:backup -- <out-dir>` | Encrypted `pg_dump` of the database. Needs `BACKUP_DATABASE_URL`, `BACKUP_PASSPHRASE`, and `pg_dump` or Docker ([Scheduled jobs](#scheduled-jobs)) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
 | `npx prisma migrate dev --name <name>` | Create and apply a migration after editing `schema.prisma` |
 | `npx prisma generate` | Regenerate the Prisma client |
@@ -87,6 +88,7 @@ VolunteerAPI/
 ├── seed.js             # seeds organizations, opportunities and badges
 ├── level.js            # manual level backfill, uses lib/gamification.js
 ├── jobs/keepAlive.js   # Supabase keep-alive, run on a schedule by GitHub Actions (D-API-014)
+├── jobs/backup.sh      # daily encrypted pg_dump, run on a schedule by GitHub Actions (D-API-015)
 └── tests/              # Jest + Supertest tests
 ```
 
@@ -200,18 +202,45 @@ npm audit --omit=dev --audit-level=high
 
 ## Scheduled jobs
 
-Scheduled jobs (SRS TE-04) live in `jobs/` and are run by GitHub Actions from [`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml), not by Render ([D-API-014](#d-api-014-supabase-keep-alive-job); the scheduler choice is in [KEY_DECISIONS.md](../KEY_DECISIONS.md), "Scheduled jobs run on GitHub Actions").
+Scheduled jobs (SRS TE-04) live in `jobs/` and are run by GitHub Actions from [`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml), not by Render ([D-API-014](#d-api-014-supabase-keep-alive-job), [D-API-015](#d-api-015-daily-encrypted-backup); the scheduler choice is in [KEY_DECISIONS.md](../KEY_DECISIONS.md), "Scheduled jobs run on GitHub Actions").
 
 | Job | Schedule | What it does |
 |---|---|---|
 | `jobs/keepAlive.js` | Mondays and Thursdays, 14:23 UTC | Runs `SELECT 1` so Supabase sees activity and doesn't pause the free project. Tries 3 times, 15 s apart, and fails the workflow run if all three fail |
+| `jobs/backup.sh` | Daily, 07:41 UTC | `pg_dump` of the `public` schema, checked with `pg_restore --list`, encrypted with AES-256 (gpg), uploaded as a workflow artifact kept **14 days** (SRS DM-08). The unencrypted dump never leaves the runner |
 
-Planned: daily encrypted backup (DM-08), retention (NFR-PRIV-05, after TE-01) and link reminders/expiry (FR-8.2, after US-08b).
+Planned: retention (NFR-PRIV-05, after TE-01) and link reminders/expiry (FR-8.2, after US-08b).
 
-- **Secret:** the workflow reads the repository secret `SUPABASE_DB_URL` (Settings → Secrets and variables → Actions) and passes it to the job as `DATABASE_URL`. Use the Supabase **transaction pooler** string, the same value as `DATABASE_URL` on Render. If the database password changes, update this secret along with Render and `.env`.
-- **Run it now:** Actions tab → "Scheduled jobs" → "Run workflow". Locally: `npm run job:keepalive` (reads `.env`).
-- **When it fails:** GitHub emails whoever last changed the workflow's schedule. A red run usually means the project is already paused (restore it in Supabase) or the secret's password is out of date. See CONTEXT.md.
-- **Tests:** `tests/keepAlive.test.js` passes a fake Prisma client, so it needs no database.
+**Secrets** (repository secrets: Settings → Secrets and variables → Actions). If the database password changes, update both URLs here along with Render and `.env`.
+
+| Secret | Used by | Value |
+|---|---|---|
+| `SUPABASE_DB_URL` | keep-alive (as `DATABASE_URL`) | Supabase **transaction pooler** string, the same as `DATABASE_URL` on Render |
+| `SUPABASE_DIRECT_URL` | backup (as `BACKUP_DATABASE_URL`) | Supabase **session pooler** string (port 5432), the same as `DIRECT_URL` on Render. `pg_dump` doesn't work through the transaction pooler |
+| `BACKUP_PASSPHRASE` | backup | A long random passphrase. **Keep a copy in a password manager**: without it no backup can be read, and GitHub won't show a secret again |
+
+- **Run a job now:** Actions tab → "Scheduled jobs" → "Run workflow", and pick `all`, `keepalive` or `backup`. Locally: `npm run job:keepalive` (reads `.env`), or `BACKUP_DATABASE_URL=... BACKUP_PASSPHRASE=... npm run job:backup -- backups` (needs `pg_dump` no older than the server, or set `PG_IMAGE=postgres:17` to use Docker).
+- **When a job fails:** GitHub emails whoever last changed the workflow's schedule. A red run usually means the project is paused (restore it in Supabase) or a secret's password is out of date. See CONTEXT.md.
+- **Tests:** `tests/keepAlive.test.js` passes a fake Prisma client. `tests/backup.test.js` runs the real backup script with stand-in `pg_dump`/`pg_restore` programs and checks the encryption, the clean-up and the failure paths. Neither needs a database.
+
+### Restoring a backup (and the restore drill)
+
+SRS DM-08 asks for a restore within 8 hours (RTO) and one timed restore test before the pilot. Restore into a **fresh** project, never over the live database.
+
+1. Actions tab → "Scheduled jobs" → a green run → **Artifacts** → download `volunteergo-backup-<run id>` and unzip it.
+2. Decrypt it (asks for `BACKUP_PASSPHRASE`):
+   ```bash
+   gpg --output volunteergo.dump --decrypt volunteergo-<date>.dump.gpg
+   ```
+3. Create an empty target: a new Supabase project (or a local PostgreSQL of the same major version). Take its **session pooler** string.
+4. Restore:
+   ```bash
+   pg_restore --no-owner --no-privileges --dbname "<target session pooler URL>" volunteergo.dump
+   ```
+   One error, `schema "public" already exists`, is expected and harmless: the dump includes the schema and the target already has it.
+5. Check the row counts (for example `select count(*) from "Opportunity";`), point a local API's `DATABASE_URL`/`DIRECT_URL` at the target and load a few pages. Record how long it took.
+
+Tested on 2026-12-17 against a local PostgreSQL 16 with a `postgres:17` client: every row came back.
 
 ## Known issues
 
@@ -428,3 +457,31 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - Retries make a failing run take about 30 s longer.
   - Tested against a fake client (`tests/keepAlive.test.js`) and once by hand against a local PostgreSQL 16. The first real run against Supabase is the owner's manual "Run workflow" after adding the secret.
 - **SRS reference:** TE-04, DD-06, R-16.
+
+### D-API-015: Daily encrypted backup
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **Context:** SRS DM-08 and NFR-REL-01 (Must) ask for a `pg_dump` at least daily, kept encrypted for 14 days (RPO 24 h), a restore within 8 h (RTO), and one restore test before the pilot. Supabase only backs up paid projects, so on the free tier the dump is a scheduled job (TE-04). The scheduler is GitHub Actions (KEY_DECISIONS.md, "Scheduled jobs run on GitHub Actions").
+- **Options considered:**
+  1. *A bash script around `pg_dump`, encrypted with gpg, kept as a GitHub Actions artifact for 14 days.* Chosen.
+  2. *Supabase's own backups.* Rejected: only on paid plans.
+  3. *Store dumps in object storage (S3, Cloudflare R2, Google Drive).* Rejected for now: another account and another secret, when artifacts already expire after a set number of days, which is exactly the 14-day rule.
+  4. *Commit dumps to a branch.* Rejected: they'd never expire, and the repo is public.
+  5. *Encrypt with `openssl enc`, or `age`.* Rejected: gpg is already on the runner and on most machines that will decrypt, and its file format records the cipher and settings, so a restore needs only the passphrase. `age` would need installing.
+  6. *Dump every schema.* Rejected: Supabase's own schemas (`auth`, `storage`, ...) aren't used, because sign-in is Firebase, and dumping them fails on permissions. All app data is in `public`.
+- **Decision:**
+  - `jobs/backup.sh` runs `pg_dump --format=custom --schema=public --no-owner --no-privileges` through the Supabase **session pooler**. It refuses a dump that `pg_restore --list` shows has no tables, then encrypts it with AES-256 (`gpg --symmetric`) and deletes the unencrypted file, even when a step fails.
+  - In GitHub Actions, `pg_dump` and `pg_restore` run from the `postgres:17` Docker image, so the client is never older than the server (Supabase runs 15 or 17).
+  - The connection string reaches the tools only as an environment variable, never as a command-line argument or in a log line. The passphrase goes to gpg on a separate file descriptor.
+  - The workflow uploads the encrypted file as an artifact with `retention-days: 14`, daily at 07:41 UTC. `npm run job:backup` runs the same script locally.
+- **Rationale:** It meets DM-08 at no cost and with no new account. The 14-day retention comes from GitHub, so no clean-up job is needed.
+- **Consequences / trade-offs:**
+  - **Public repo:** anyone signed in to GitHub can download the artifact. It's AES-256 encrypted, so it's only as safe as `BACKUP_PASSPHRASE`. Use a long random one.
+  - **Losing the passphrase loses every backup.** GitHub won't show a secret again, so the owner keeps a copy in a password manager. Changing it only affects new backups.
+  - Backups live on GitHub, so they share a failure point with the repo. That's acceptable for a class pilot; external storage is the upgrade if needed.
+  - Firebase accounts aren't in the dump (Firebase holds them), and neither are Supabase's own schemas. A restored database needs the same Firebase project to sign in.
+  - Each run pulls the `postgres:17` image, about 20 s.
+  - The restore drill DM-08 requires before the pilot is still to do, with the steps in "Restoring a backup". The script was tested on 2026-12-17 against a local PostgreSQL 16 (both the local client and the `postgres:17` image); every row came back.
+  - Tests: `tests/backup.test.js` (stand-in tools, no database).
+- **SRS reference:** DM-08, NFR-REL-01, TE-04; DM-03 (deleted data leaves backups within 14 days).

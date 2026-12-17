@@ -8,7 +8,8 @@
     "test": "jest",
     "seed": "node seed.js",
     "dev": "nodemon ./server.js",
-    "job:keepalive": "node jobs/keepAlive.js"
+    "job:keepalive": "node jobs/keepAlive.js",
+    "job:backup": "bash jobs/backup.sh"
   },
   "repository": {
     "type": "git",
