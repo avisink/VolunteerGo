@@ -1,7 +1,7 @@
 import "./Leaderboard.css";
 import { useLeaderboard } from "../../contexts/LeaderboardContext";
 import { useAuth } from "../../hooks/useAuth";
-import { Link } from "react-router-dom";
+import ProfileLink from "../ProfileLink/ProfileLink";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import FeatureGate from "../FeatureGate/FeatureGate";
@@ -49,8 +49,8 @@ function Leaderboard() {
       <div>No users yet. Be the first to sign up!</div>
     ) : 
       sortedUsers.map((u, index) => (
-        <Link 
-          to={`/public-profile/${u.firebaseUid}`}
+        <ProfileLink 
+          uid={u.firebaseUid}
           className={`list-item ${u.firebaseUid === user?.uid ? 'current-user-highlight' : ''}`}
           key={u.firebaseUid || u.id || index}
         >
@@ -70,7 +70,7 @@ function Leaderboard() {
                   <div className="leaderboard-username">{u.name}</div>
           </div>
           <div className="points">{u.points}</div>
-        </Link>
+        </ProfileLink>
     ))
   );
 
@@ -78,8 +78,8 @@ function Leaderboard() {
   sortedFriends
     .filter((u) => u && u.firebaseUid) // filter out invalid users
     .map((u, index) => (
-      <Link 
-       to={`/public-profile/${u.firebaseUid}`}
+      <ProfileLink 
+       uid={u.firebaseUid}
         className={`list-item ${u.firebaseUid === user?.uid ? 'current-user-highlight' : ''}`}
         key={u.firebaseUid || u.id || index}
       >
@@ -100,7 +100,7 @@ function Leaderboard() {
         </div>
         <div className="points">{u.points}</div>
       
-       </Link>
+       </ProfileLink>
     ))
 );
  

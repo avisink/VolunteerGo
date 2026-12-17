@@ -23,6 +23,8 @@ FEATURE_FLAGS = {
     "applications": True,
     # Leaderboard page and profile rank (UI-only: GET /users is shared, so it isn't gated). Off: hidden.
     "leaderboard": True,
+    # Public profiles: /public-profile/:userId (UI-only: GET /users/by-uid is core). Off: page unavailable, names don't link.
+    "publicProfiles": True,
 }
 
 

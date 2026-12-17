@@ -83,7 +83,7 @@ All routes are defined in one flat list in `components/App/App.jsx`. Each one po
 | `/login`, `/signup` | `LoginPage`, `SignupPage` | Firebase sign-in and sign-up |
 | `/onboarding` | `Onboarding` | Collect interests, skills and location |
 | `/profile` | `ProfilePage` | Your profile, badges, friends (`FriendsPage` is rendered inside it) |
-| `/public-profile/:userId` | `PublicProfile` | Another user's profile |
+| `/public-profile/:userId` | `PublicProfile` | Another user's profile. Behind the `publicProfiles` flag (UI-only); links to it go through `ProfileLink` |
 | `/leaderboard` | `Leaderboard` | Points ranking. Behind the `leaderboard` flag (UI-only) |
 | `/saved` | `SavedPage` | Saved opportunities. Behind the `savedOpportunities` flag |
 | `/opportunity/:id` | `OpportunityPage` | Opportunity detail and apply |
@@ -99,7 +99,7 @@ Any gateable feature can be switched off in code while the rest of the app keeps
 - `<FeatureGate flag="flagName">` wraps a nav link, button, tab or other entry point: while the flag is off it renders nothing, or its `fallback` prop.
 - Code that only *uses* another feature checks `isEnabled` and skips that piece, and should treat a `503` from the API or search service the same way.
 
-Flags so far: `map` (off; UI-only), `confirmationEmail`, `friends`, `badges`, `gamification`, `savedOpportunities`, `applications`, `leaderboard` (UI-only). Every flag, what it turns off and how to toggle it: [FEATURE_FLAGS.md](../FEATURE_FLAGS.md).
+Flags so far: `map` (off; UI-only), `confirmationEmail`, `friends`, `badges`, `gamification`, `savedOpportunities`, `applications`, `leaderboard` (UI-only), `publicProfiles` (UI-only). Every flag, what it turns off and how to toggle it: [FEATURE_FLAGS.md](../FEATURE_FLAGS.md).
 
 ## State and data flow
 
@@ -137,8 +137,9 @@ How they work:
 - A test that needs specific API data replaces the stub: `fetch.mockImplementation(async (url) => ...)`. Components that use `axios` need `vi.mock('axios')` in that test file.
 - Tests import `describe`, `test`, `expect` and `vi` from `vitest` (no globals), so ESLint needs no extra configuration.
 
-**Current coverage (47 tests):**
+**Current coverage (52 tests):**
 - `tests/smoke.test.jsx`: the app renders its navbar and home page signed out, and shows the signed-in links and Logout when signed in.
+- `tests/flag-publicProfiles.test.jsx`: on and off, `/public-profile/:userId` (profile vs unavailable page) and whether leaderboard names link to profiles (the rows still show either way).
 - `tests/flag-leaderboard.test.jsx`: on and off, `/leaderboard` (page vs unavailable page, nav link, whether `GET /users` is fetched) and the profile rank box.
 - `tests/flag-applications.test.jsx`: on and off, "I Want to Help" on `/search` and `/opportunity/:id`, with both pages still rendering.
 - `tests/flag-savedOpportunities.test.jsx`: on and off, for `/search` (bookmark buttons, Saved nav link, opportunities still listed) and `/saved` (page vs unavailable page). Seeds the `opportunities` `localStorage` cache that `OpportunityContext` reads.

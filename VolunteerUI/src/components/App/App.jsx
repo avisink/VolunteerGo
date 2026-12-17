@@ -40,7 +40,7 @@ function App() {
                 <Route path="/opportunity/:id" element={<OpportunityPage />} />
                 <Route path="/map" element={<FeatureGate flag="map" page><LocationPage/></FeatureGate>} />
                 <Route path="/onboarding" element={<Onboarding />} />
-                <Route path="/public-profile/:userId" element={<PublicProfile />} />
+                <Route path="/public-profile/:userId" element={<FeatureGate flag="publicProfiles" page><PublicProfile /></FeatureGate>} />
               </Routes>
             </div>
           </Router>
