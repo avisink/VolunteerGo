@@ -155,6 +155,14 @@ What they can't catch: anything about the real backend, real Firebase, CSS/layou
 
 **CI:** the `ui` job in `.github/workflows/ci.yml` runs `npm run lint`, `npm test`, then `npm run build` on every PR. Lint errors fail CI; warnings don't (see [D-UI-002](#d-ui-002-clean-up-lint-and-make-it-blocking-in-ci)).
 
+### Dependency audit
+
+CI fails this service's job on any high or critical advisory in a production dependency (SRS TE-05, NFR-SEC-09; KEY_DECISIONS.md, "Dependency audit in CI"). To run the same check locally:
+
+```bash
+npm audit --omit=dev --audit-level=high
+```
+
 ## Known issues
 
 - **Unused Clerk key is still required.** `main.jsx` throws `Missing Publishable Key` if `VITE_CLERK_PUBLISHABLE_KEY` isn't set, but the value is never used. Clerk was otherwise removed in favour of Firebase. Removing the check needs your confirmation first (see KEY_DECISIONS.md about Clerk).
@@ -264,3 +272,20 @@ _The next UI decision gets ID `D-UI-003`._
   - A gated feature's code is still in the bundle; it just isn't rendered.
   - `FeatureUnavailable` uses the shared CSS variables from `index.css`. CSS isn't loaded in tests (D-UI-003), so its look is checked by hand, not by tests.
 - **SRS reference:** _TBD_ (availability / maintainability)
+
+### D-UI-005: Upgrade the Firebase client SDK to 13 to clear audit advisories
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **Context:** The dependency audit gate (SRS TE-05, NFR-SEC-09; KEY_DECISIONS.md, "Dependency audit in CI") fails on high or critical advisories in production dependencies. The UI had 6 high and 4 critical advisories. `npm audit fix` (no breaking changes) cleared the critical ones. The highs that remained all came from `firebase` 12.0.0, through `@firebase/firestore` and `@grpc/grpc-js`. No 12.x release fixes them; 13.5.1 is the first fixed version.
+- **Options considered:**
+  1. *Upgrade `firebase` to `^13.5.1`.* Chosen.
+  2. *Pin a newer `@grpc/grpc-js` with an npm `overrides` entry and stay on 12.* Rejected: `@firebase/firestore` 4.x requires `~1.9.0`, so forcing 1.14 would run it against a version it was never tested with. The audit would also still flag `@firebase/firestore` itself.
+  3. *Leave it and make the UI gate ignore these advisories.* Rejected: it weakens the gate on the first day it exists.
+- **Decision:** `firebase` goes to `^13.5.1`, together with the lockfile changes from `npm audit fix`. The owner asked for this to be its own PR, separate from the CI gate.
+- **Rationale:** The UI only uses `firebase/app` and `firebase/auth` (`initializeApp`, `getAuth`, `onAuthStateChanged`, `signInWithEmailAndPassword`, `createUserWithEmailAndPassword`, `signOut`), and those didn't change in 13. Firestore, where the vulnerable code is, is never imported, but the audit counts it because it ships inside the `firebase` package.
+- **Consequences:**
+  - The tests mock `firebase/auth` (D-UI-003), so they don't exercise the new version against real Firebase. After deploying, check sign-up, log-in and log-out by hand.
+  - Future Firebase majors may again be the only route to an audit fix, so this kind of upgrade will come up again.
+  - After this change, `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities in the UI.
+- **SRS reference:** TE-05, NFR-SEC-09
