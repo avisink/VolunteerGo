@@ -1,3 +1,9 @@
 node_modules
 .env
 .DS_Store
+
+# Internal working notes, kept local only (owner's decision 2026-12-17, task37).
+# They stay in git history; untracking only stops new versions being committed.
+CLAUDE.md
+KEY_DECISIONS.md
+CONTEXT.md
