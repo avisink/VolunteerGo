@@ -320,7 +320,7 @@ Add new entries above the template at the bottom, using the same format.
     - Settings, Advanced Security (or Code security): **Dependency graph** and **Dependabot alerts** on.
     - Optional, recommended: Settings, General, Pull Requests, **Automatically delete head branches**. When a base PR merges and its branch is deleted, GitHub moves stacked PRs onto `main` by itself.
     - Projects tab, **New project** (Board), linked to the repo: add a "WIP limit 2" note, and use the built-in "Auto-add to project" workflow for issues in this repo. Projects are GraphQL-only, so Claude can't create the board.
-  - Once Issues are on, Claude creates the copied issues (40 in total: 20 closed and 20 open). From then on it opens an issue for each new task, and it keeps the Google Doc mirror updated.
+  - Once Issues are on, Claude creates the copied issues (41 in total: 20 closed and 21 open, task34 included). From then on it opens an issue for each new task, and it keeps the Google Doc mirror updated.
   - Squash merging rewrites nothing that's already merged. With squash, a stacked branch needs `main` merged in after its base merges (see CLAUDE.md, "Merging").
   - Two trackers can drift. The issue and board are the source of truth. The Doc follows them.
   - Dependabot alerts are visible only to people with access to the repo's Security tab, so they don't make advisories public.
