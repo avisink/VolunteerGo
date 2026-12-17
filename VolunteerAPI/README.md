@@ -508,7 +508,7 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
 - **Consequences / trade-offs:**
   - Anyone who applied to or saved a scraped listing loses that link; their points stay. The owner accepted this.
   - **Old `npm run seed` would undo it** by reloading the scraped listings. Don't run it on the live site.
-  - VolunteerSearch reads listings only when it starts, so it must be restarted (redeploy `volunteergo-search`) after loading. Browsers that visited before keep the old list in `localStorage` (the cache has no expiry; see CONTEXT.md) until it's cleared.
+  - VolunteerSearch reads listings only when it starts, so it must be restarted (redeploy `volunteergo-search`) after loading. Browsers that visited before show their cached copy of the old list for a moment, then the new one, because the UI refreshes that cache on every visit (VolunteerUI D-UI-006, task40). Before that fix is deployed, they keep the old list until site data is cleared.
   - The same data now lives in two places until TE-01 merges main. `data/demo_organizations.json` is byte-identical on both branches, so that merge won't conflict on it. Delete this script and its test when TE-01 lands.
   - Tested on 2026-12-17 against a local PostgreSQL 16 with today's migrations: a fake scraped listing that a user had applied to and saved was replaced by 40 organizations and 200 listings, the user kept their points and level, and a second run gave the same result. An earlier run that failed part-way changed nothing (one transaction). Unit tests: `tests/seedDemoLegacy.test.js`.
 - **SRS reference:** AS-6 and CR-2026-19 (scraped listings dropped, now earlier than TE-01); `SRS_CHANGES.md` row 8.
