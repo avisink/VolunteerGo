@@ -288,7 +288,7 @@ Add new entries above the template at the bottom, using the same format.
 ## GitHub workflow follows SRS Section 12.4: Issues and Projects, squash merges, Dependabot alerts
 
 - **Date:** 2026-12-17
-- **Status:** Accepted. Repo settings are pending: the owner has to apply them (see Consequences).
+- **Status:** Accepted. The owner applied the repo settings on 2026-12-17 (squash-only and Issues checked through the API; Dependabot alerts and the Project board set up by the owner).
 - **Context:** `SRS_CHANGES.md` lists three places where how we work on GitHub differs from SRS v3.0 Section 12.4 and NFR-SEC-09:
   - The SRS tracks work in GitHub Issues and Projects (Kanban, WIP limit 2); we tracked it only in a Google Doc.
   - The SRS requires squash merges; PRs #6 to #29 used merge commits.
@@ -314,13 +314,13 @@ Add new entries above the template at the bottom, using the same format.
     - Dependabot security-update PRs (auto-fix PRs) are optional and not turned on here.
 - **Why:** It closes three SRS differences by fixing the workflow rather than editing the baseline, and puts everything in one place on GitHub that reviewers and course staff can see.
 - **Consequences:**
-  - **Claude's session can't change repo settings**, because the proxy refuses settings writes and Dependabot reads. The owner applies them in GitHub:
+  - **Claude's session can't change repo settings**, because the proxy refuses settings writes and Dependabot reads. The owner applied them in GitHub (kept here so they can be repeated):
     - Settings, General, Features: tick **Issues**.
     - Settings, General, Pull Requests: allow only **squash merging**, with the default message set to "Pull request title and description".
     - Settings, Advanced Security (or Code security): **Dependency graph** and **Dependabot alerts** on.
     - Optional, recommended: Settings, General, Pull Requests, **Automatically delete head branches**. When a base PR merges and its branch is deleted, GitHub moves stacked PRs onto `main` by itself.
-    - Projects tab, **New project** (Board), linked to the repo: add a "WIP limit 2" note, and use the built-in "Auto-add to project" workflow for issues in this repo. Projects are GraphQL-only, so Claude can't create the board.
-  - Once Issues are on, Claude creates the copied issues (41 in total: 20 closed and 21 open, task34 included). From then on it opens an issue for each new task, and it keeps the Google Doc mirror updated.
+    - Projects tab, **New project** (Board), linked to the repo: add a "WIP limit 2" note, and use the built-in "Auto-add to project" workflow with the filter `is:issue` (the repository is picked in the workflow's dropdown; a `repo:` filter is rejected as invalid). Auto-add only catches new and updated issues, so the copied ones were added by hand. Projects are GraphQL-only, so Claude can't create the board.
+  - Claude created the copied issues, #32 to #72 (41 in total: 20 closed and 21 open, task34 included). From then on it opens an issue for each new task (task35 is #73), and it keeps the Google Doc mirror updated.
   - Squash merging rewrites nothing that's already merged. With squash, a stacked branch needs `main` merged in after its base merges (see CLAUDE.md, "Merging").
   - Two trackers can drift. The issue and board are the source of truth. The Doc follows them.
   - Dependabot alerts are visible only to people with access to the repo's Security tab, so they don't make advisories public.
