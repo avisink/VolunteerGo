@@ -25,6 +25,8 @@ FEATURE_FLAGS = {
     "leaderboard": True,
     # Public profiles: /public-profile/:userId (UI-only: GET /users/by-uid is core). Off: page unavailable, names don't link.
     "publicProfiles": True,
+    # AI search: VolunteerSearch /search and /opps. Off: search falls back to API keyword search; no suggestions.
+    "aiSearch": True,
 }
 
 

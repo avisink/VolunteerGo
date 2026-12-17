@@ -20,6 +20,8 @@ export const featureFlags = {
   leaderboard: true,
   // Public profiles: /public-profile/:userId (UI-only: GET /users/by-uid is core). Off: page unavailable, names don't link.
   publicProfiles: true,
+  // AI search: VolunteerSearch /search and /opps. Off: search falls back to API keyword search; no suggestions.
+  aiSearch: true,
 };
 
 // Always ask through this helper. An unknown name is a typo: it throws in development

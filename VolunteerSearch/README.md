@@ -35,6 +35,8 @@ On Render, `render.yaml` at the repo root sets `ENV=production` and installs `re
    - **Production:** score = keyword score ÷ the best keyword score.
    - **Development:** score = cosine similarity between the opportunity vector and a combined user/search vector, plus 0.4 × the normalized keyword score. The combined vector is 90% search prompt and 10% user profile; the profile itself is weighted from interests, skills, training and saved opportunities.
    - Returns up to 75 results, best first, excluding saved opportunities: `{ "recommendations": [ {...opportunity, "score"} ] }`.
+Both endpoints have the `aiSearch` flag (503 while off), and while it's off the startup step above is skipped ([D-SEARCH-004](#d-search-004-skip-the-startup-load-while-aisearch-is-off)).
+
 4. **`GET /opps`**: returns the in-memory opportunity list (useful for debugging).
 
 Data is only refreshed on **restart**. New opportunities in the API don't show up in search until the service restarts.
@@ -47,7 +49,7 @@ Data is only refreshed on **restart**. New opportunities in the API don't show u
 - A gated route declares `dependencies=[Depends(require_feature("flagName"))]`. While the flag is off it answers `503 { "error": "Feature temporarily unavailable", "feature": "<flagName>" }`.
 - A flag name that isn't in the list stops the service from starting (`require_feature`), or raises outside production (`is_enabled`). In production `is_enabled` logs it and counts it as on.
 
-Flags so far: `map` (off; UI-only), `confirmationEmail`, `friends`, `badges`, `gamification`, `savedOpportunities`, `applications`, `leaderboard` (UI-only), `publicProfiles` (UI-only). Every flag, what it turns off and how to toggle it: [FEATURE_FLAGS.md](../FEATURE_FLAGS.md).
+Flags so far: `map` (off; UI-only), `confirmationEmail`, `friends`, `badges`, `gamification`, `savedOpportunities`, `applications`, `leaderboard` (UI-only), `publicProfiles` (UI-only), `aiSearch`. Every flag, what it turns off and how to toggle it: [FEATURE_FLAGS.md](../FEATURE_FLAGS.md).
 
 ## Testing
 
@@ -63,7 +65,7 @@ How they work:
 - `tests/conftest.py` sets `ENV=production` **before** importing `main`, because `main.py` decides at import time whether to load the model.
 - The `client` fixture replaces `requests.get` with a stub that returns three sample opportunities, then starts the app with `TestClient` as a context manager so the startup step runs. `client_api_down` simulates VolunteerAPI being unreachable.
 
-**Current coverage:** the flag helper and the 503 dependency (`tests/test_feature_flags.py`), startup loading and text building, behaviour when the API is down, keyword weighting, and `/search` ranking, normalization, location matching, stop words, excluding saved items, and request validation. **Development (embedding) mode is not tested** (see D-SEARCH-001).
+**Current coverage:** the `aiSearch` flag (`tests/test_flag_ai_search.py`: off, `/search` and `/opps` answer 503 and the startup load is skipped while the service still starts; on, search answers), the flag helper and the 503 dependency (`tests/test_feature_flags.py`), startup loading and text building, behaviour when the API is down, keyword weighting, and `/search` ranking, normalization, location matching, stop words, excluding saved items, and request validation. **Development (embedding) mode is not tested** (see D-SEARCH-001).
 
 ## Known issues
 
@@ -136,4 +138,18 @@ These were in place before 2026-10-22, and their rationale wasn't written down.
   - Switching a feature off means editing two files (three with the UI). The sync test runs in the `api` CI job, so a missed copy fails CI there, not in this service's job.
   - The sync test reads this file with a regular expression, so each flag must stay on its own line as `"name": True,` or `"name": False,`.
   - Tests run with `ENV=production`, where `is_enabled` tolerates unknown names. So `require_feature` rejects an unknown name in **every** environment: a typo on a route fails the tests and stops a deploy at startup (Render keeps the previous version running).
+- **SRS reference:** _TBD_ (availability / maintainability)
+
+### D-SEARCH-004: Skip the startup load while aiSearch is off
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **Context:** Feature gates must also stop a switched-off feature's background work (KEY_DECISIONS.md, "Feature gates"). This service's only background work is the startup load in `lifespan`: it fetches every opportunity from VolunteerAPI and, in development, encodes them with the embedding model. It exists only to serve `/search` and `/opps`, which the `aiSearch` flag gates.
+- **Options considered:**
+  1. *Skip the startup load while the flag is off.* Chosen.
+  2. *Keep loading and only gate the endpoints.* Rejected: it wakes VolunteerAPI and spends memory and (in development) minutes of encoding on data nothing can read.
+  3. *Also skip loading the embedding model, which happens at import time.* Rejected for now: it would mean moving the import-time model load into `lifespan`, a larger change to code the gate doesn't otherwise touch. The model is only loaded in development anyway.
+- **Decision:** `lifespan` checks `is_enabled("aiSearch")` first. While it's off it sets `app.state.opps = []`, logs that it skipped the load, and serves nothing else.
+- **Rationale:** Smallest change that stops the work, and the service still starts cleanly so its 503s are served.
+- **Consequences:** Flags are read at startup here, so turning `aiSearch` back on needs a restart (a redeploy does it) before search has data. The endpoints themselves re-read the flag on every request.
 - **SRS reference:** _TBD_ (availability / maintainability)
