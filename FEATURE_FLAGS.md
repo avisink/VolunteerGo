@@ -41,7 +41,7 @@ SRS v3.0 (Section 8.3, DD-04) lists five flags: `map`, `confirmationEmail`, `fri
 
 The other five flags here (`savedOpportunities`, `applications`, `leaderboard`, `publicProfiles`, `aiSearch`) were added for the prototype before the build followed the SRS. They stay, because NFR-MAINT-01 allows flagging anything except sign-in and hour verification. The RTM needs a note for them (KEY_DECISIONS.md, "Build plan follows SRS v3.0").
 
-The SRS has no `opportunityBrowsing` or `catalogAdmin` flag, and none will be added.
+Two more flags beyond the SRS are planned: `opportunityBrowsing` (task17) and `catalogAdmin` (task18). The owner chose to add them on top of the SRS flags (KEY_DECISIONS.md, "Build plan follows SRS v3.0"), so they also need an RTM note. Each one gets a row in the table above when its PR lands.
 
 ## Never gated (core)
 

@@ -197,7 +197,7 @@ Add new entries above the template at the bottom, using the same format.
 - **Date:** 2026-12-17
 - **Status:** Accepted
 - **Context:** The project owner asked for the build to follow the SRS v3.0 documents in the "VolunteerGo SWE" Drive folder. Comparing the repo with the SRS on 2026-12-17 found the following:
-  - The feature-flag work matches DD-04 and NFR-MAINT-01. It has five more flags than Section 8.3 lists, and two more were planned (`opportunityBrowsing`, `catalogAdmin`, tasks 17 and 18) that the SRS doesn't call for.
+  - The feature-flag work matches DD-04 and NFR-MAINT-01. It has five more flags than Section 8.3 lists, and two more are planned (`opportunityBrowsing`, `catalogAdmin`, tasks 17 and 18) that the SRS doesn't call for.
   - Of Sprint 0's enablers (Section 12.6, December 14, 2026 to January 15, 2027), only TE-01 had started. TE-02 to TE-05 hadn't.
   - Points are awarded on apply. FR-9.1 (Must) says points come only from confirmed hours.
   - The leaderboard has community and friends tabs. FR-9.3 (Should) says friends-only, with an opt-out.
@@ -213,8 +213,8 @@ Add new entries above the template at the bottom, using the same format.
     - The schema-independent parts of TE-03: request validation and rate limits.
     - Route-level ownership checks wait for TE-01's new routes.
   - **Flags:**
-    - task17 (`opportunityBrowsing`) and task18 (`catalogAdmin`) are dropped, because the SRS doesn't ask for them.
-    - The five flags beyond the SRS list stay and get an RTM note.
+    - task17 (`opportunityBrowsing`) and task18 (`catalogAdmin`) stay planned. The owner decided (2026-12-17) to build them in addition to the flags the SRS asks for, not instead of them.
+    - The five flags beyond the SRS list stay, and the two above join them. All seven get an RTM note.
     - `reminders` and `hourFilter` are added when their stories (US-10, US-12) are built.
   - **Points (FR-9.1) wait for the organization side.** Points stay on apply until organizations can verify hours (Sprint 3, US-08a to US-09); then they move to confirmed hours. Until then the prototype doesn't meet FR-9.1. That's accepted because there's nothing to confirm hours against yet.
   - **Leaderboard (FR-9.3) keeps both tabs and adds an opt-out.** Community-wide and friends-only tabs both stay. A volunteer can opt out, which removes them from both. This differs from FR-9.3's "only among a volunteer's friends", so it needs a change request (Appendix G) before US-12 is built.
@@ -226,9 +226,12 @@ Add new entries above the template at the bottom, using the same format.
 - **SRS reference:** Sections 8.3, 12.2 and 12.6; DD-04; NFR-MAINT-01; FR-9.1; FR-9.3.
 - **Constraint for Claude:**
   - Build Sprint 0 Track 2 work on `main` as small PRs.
-  - Don't add `opportunityBrowsing` or `catalogAdmin` flags.
+  - `opportunityBrowsing` and `catalogAdmin` are extras on top of the SRS flags. Build them as their own small PRs, and never let them replace or delay an SRS flag.
   - Don't move points to confirmed hours before the organization side exists.
   - Keep both leaderboard tabs.
+
+---
+
 ## Branch names follow SRS Section 12.4
 
 - **Date:** 2026-12-17
