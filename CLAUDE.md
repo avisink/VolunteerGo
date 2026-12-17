@@ -34,6 +34,10 @@ Every decision made while working in this repo must be documented in detail **in
 
 Keep pull requests bite-sized so they're easy to review. One PR does one thing: one feature gate, one bug fix, one refactor, one doc change. If a task has several parts, open several PRs, each on its own branch, rather than one large one. When a later part builds on an earlier one, stack the branches (base the PR on the earlier branch) so each diff shows only its own change. Each PR still carries its own tests and documentation (see the rule above). Rationale: KEY_DECISIONS.md ("Pull requests: small, one change each").
 
+## SRS changes (mandatory)
+
+SRS v3.0 is the requirements baseline, and the owner wants every departure from it tracked so the SRS can be edited by change request. Whenever a change makes the build differ from the SRS (a requirement, a listed flag, tooling or process in Section 12), add a row to [SRS_CHANGES.md](./SRS_CHANGES.md) **in the same PR**. This includes changes the owner asks for. Quote the SRS ID or section, and say whether it needs an SRS change or is a temporary gap. When it's unclear whether the SRS covers something, check the SRS (`VolunteerGo_SRS_v3.0.docx` in the Drive folder) rather than guessing, and mention the difference to the owner when you report back. Rationale: KEY_DECISIONS.md ("SRS change log").
+
 ## Task IDs and branch names (mandatory)
 
 Every task has an ID (`task1`, `task2`, ...) that is never reused or renumbered. Work is tracked in **GitHub Issues** plus a **GitHub Project** board, as SRS Section 12.4 asks:
