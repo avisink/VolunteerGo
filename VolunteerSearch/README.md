@@ -67,6 +67,14 @@ How they work:
 
 **Current coverage:** the `aiSearch` flag (`tests/test_flag_ai_search.py`: off, `/search` and `/opps` answer 503 and the startup load is skipped while the service still starts; on, search answers), the flag helper and the 503 dependency (`tests/test_feature_flags.py`), startup loading and text building, behaviour when the API is down, keyword weighting, and `/search` ranking, normalization, location matching, stop words, excluding saved items, and request validation. **Development (embedding) mode is not tested** (see D-SEARCH-001).
 
+### Dependency audit
+
+CI fails this service's job on any high or critical advisory in a production dependency (SRS TE-05, NFR-SEC-09; KEY_DECISIONS.md, "Dependency audit in CI"). To run the same check locally:
+
+```bash
+pip install pip-audit && pip-audit -r requirements-prod.txt
+```
+
 ## Known issues
 
 - **`/search` crashes when there are no opportunities.** `max(keyword_scores)` on an empty list raises `ValueError` and returns a 500. This happens whenever startup failed, for example because the API was down.
