@@ -87,6 +87,8 @@ pytest tests/test_search.py -k stop     # tests matching a name
 ### CI
 `.github/workflows/ci.yml` (GitHub Actions) runs on every PR and on pushes to `main`, with three parallel jobs and no secrets: `api` (`npm audit --omit=dev --audit-level=high`, then `npm test`), `ui` (the same audit, then `npm run lint`, where errors block and warnings don't, then `npm test`, then `npm run build`), and `search` (`pytest`, then `pip-audit -r requirements-prod.txt`). A high or critical advisory in a production dependency fails the job: fix the dependency, don't skip the step (KEY_DECISIONS.md, "Dependency audit in CI"). When adding tests or changing how a service is built, make sure its CI job still covers it.
 
+Scheduled jobs (SRS TE-04) run from `.github/workflows/scheduled-jobs.yml` on a cron schedule and by hand ("Run workflow"), never on PRs. Its jobs live in `VolunteerAPI/jobs/` (so far only the Supabase keep-alive, D-API-014) and it reads one repository secret, `SUPABASE_DB_URL`. Never move a scheduled job into `ci.yml`. Rationale: KEY_DECISIONS.md ("Scheduled jobs run on GitHub Actions").
+
 Automated PR review is **GitHub Copilot code review** (turned on by a repo ruleset), guided by `.github/copilot-instructions.md`. The full rubric is the `/pr-review` skill (`.claude/skills/pr-review/SKILL.md`), for local use. If you change one, change both. Don't add Claude-powered review jobs to CI. Rationale is in KEY_DECISIONS.md.
 
 ### Deployment

@@ -285,6 +285,34 @@ Add new entries above the template at the bottom, using the same format.
 
 ---
 
+## Scheduled jobs run on GitHub Actions
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **Context:** TE-04 (Sprint 0) needs four scheduled jobs: a Supabase keep-alive, a daily encrypted `pg_dump` (DM-08), retention clean-up (NFR-PRIV-05) and link reminders/expiry (Q5, FR-8.2). The SRS leaves the tool open ("Scheduler chosen in Sprint 0", Table 35). The keep-alive became urgent on 2026-12-17, when the free Supabase project paused and the Render API deploy failed (CONTEXT.md).
+- **Options considered:**
+  - *GitHub Actions scheduled workflow.* Chosen: free, already used for CI, runs outside Supabase (so it counts as activity), and can run `pg_dump` for the backup job.
+  - *Render Cron Job.* Rejected: not on the free plan, so it would cost money every month, not just in the pilot month (DD-06 budget).
+  - *Supabase `pg_cron`.* Rejected as the scheduler: it runs inside the database, so it may not keep the project from pausing, and it can't run `pg_dump`. Still a candidate for the retention and expiry SQL later.
+  - *An outside pinger (cron-job.org, UptimeRobot) calling an API endpoint.* Rejected: another third-party service, a public endpoint that touches the database, and it can't run a backup.
+- **Decision:**
+  - Scheduled jobs live in `.github/workflows/scheduled-jobs.yml`, one job per scheduled task, each with a "Run workflow" button (`workflow_dispatch`).
+  - The job code lives in the service it belongs to (`VolunteerAPI/jobs/`), with its own tests in that service's CI job.
+  - The first job is the keep-alive (VolunteerAPI D-API-014), on Mondays and Thursdays.
+  - The workflow reads one repository secret, `SUPABASE_DB_URL`. This is the one exception to "CI uses no secrets": `ci.yml` still has none, and `scheduled-jobs.yml` never runs on pull requests, so code in a PR can't reach the secret.
+- **Why:** It costs nothing, needs no new account, and covers every TE-04 job, including the backup that the in-database and pinger options can't do.
+- **Consequences:**
+  - **The owner adds the secret** (Settings, Secrets and variables, Actions, `SUPABASE_DB_URL` = the transaction pooler string, the same as Render's `DATABASE_URL`). Claude's session can't. Until then, the run fails with "DATABASE_URL is not set". Update the secret whenever the database password changes.
+  - Runs twice a week rather than "weekly" (DD-06, R-16). That still meets the SRS, which sets no upper limit, and leaves room for a late or skipped run before the 7-day pause, so `SRS_CHANGES.md` needs no row. Choosing GitHub Actions fills in a choice the SRS left open, so that needs no row either.
+  - GitHub turns off scheduled workflows in a public repo after 60 days with no commits. That's unlikely while the project is active, but over a long break it would stop the keep-alive. Re-enable it on the Actions tab.
+  - Scheduled runs can start late at busy times, and GitHub emails failures to whoever last changed the schedule.
+  - The repo is public, so anyone can download workflow artifacts. The backup job must encrypt the dump before uploading it (DM-08 asks for encryption anyway).
+  - Follow-ups: daily backup (next TE-04 PR), retention after TE-01, link reminders and expiry with US-08b. The uptime monitor (R-16) is a separate choice.
+- **SRS reference:** TE-04; Table 35 (Scheduled Jobs component); DD-06; R-16; DM-08; NFR-REL-01.
+- **Constraint for Claude:** Put scheduled jobs in `scheduled-jobs.yml`, never in `ci.yml`, and never trigger that workflow on `pull_request`. Never print a connection string in a job's logs.
+
+---
+
 <!--
 Template for new entries (repo-wide decisions; per-service decisions go in that service's README Decision log, see CLAUDE.md):
 
