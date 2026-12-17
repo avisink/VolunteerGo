@@ -9,7 +9,8 @@
     "seed": "node seed.js",
     "dev": "nodemon ./server.js",
     "job:keepalive": "node jobs/keepAlive.js",
-    "job:backup": "bash jobs/backup.sh"
+    "job:backup": "bash jobs/backup.sh",
+    "seed:demo-legacy": "node scripts/seedDemoLegacy.js"
   },
   "repository": {
     "type": "git",
