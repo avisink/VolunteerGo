@@ -28,6 +28,7 @@ Add new entries above the template at the bottom, using the same format.
   - **`api`** (Node 24): `npm ci --ignore-scripts`, then `npm test`.
   - **`ui`** (Node 24): `npm ci --ignore-scripts`, then `npm run lint` (blocking since 2026-10-22, D-UI-002; it was non-blocking at first), then `npm test` (added 2026-11-17 with the UI test suite, D-UI-003), then `npm run build`.
   - **`search`** (Python 3.13): `pip install -r requirements-test.txt`, then `pytest`.
+  - Since 2026-12-17, each job also runs a dependency audit (see "Dependency audit in CI").
   - Read-only token permissions, npm/pip caching, and superseded runs on the same branch are cancelled.
 - **Why:**
   - Each job matches how that service is actually checked locally.
@@ -189,6 +190,36 @@ Add new entries above the template at the bottom, using the same format.
   - Branches that were ready but not yet opened as PRs were re-pushed under the new names (task15, task16).
 - **SRS reference:** _TBD_ (process, not a product requirement)
 - **Constraint for Claude:** Name every new branch by this convention. Use the next free task ID from the tracker, or ask for one. Keep the tracker's Active tasks and Done tabs current as PRs open and merge.
+
+---
+
+## Dependency audit in CI
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **Context:** SRS v3.0 TE-05 asks for CI quality gates, and NFR-SEC-09 asks for dependency vulnerability scanning (`npm audit` / `pip-audit`). Nothing scanned dependencies. A first `npm audit` of production dependencies found 14 high and 5 critical advisories in VolunteerAPI and 6 high and 4 critical in VolunteerUI. `pip-audit` found none in VolunteerSearch.
+- **Options considered:**
+  1. *An audit step in each existing CI job, failing on high or critical advisories in production dependencies.* Chosen.
+  2. *Fail on any advisory (moderate and low too).* Rejected: moderates in transitive dependencies are common and often have no fix, so CI would be red for reasons a PR author can't act on.
+  3. *Audit dev dependencies too.* Rejected for the gate: Jest, Vite and ESLint don't ship to users. Run `npm audit` without `--omit=dev` locally to see them (none are high today).
+  4. *Dependabot or a separate scheduled workflow only.* Not chosen as the gate: TE-05 wants a check on every PR. Dependabot alerts can be turned on as well (repo Settings, no code), which is the owner's call.
+  5. *A new CI job.* Rejected: required checks are matched by job name, and a new job would need a branch-rule change. An extra step inside the existing jobs reports through the existing checks.
+- **Decision:**
+  - `api` and `ui` run `npm audit --omit=dev --audit-level=high` right after `npm ci`, so a vulnerable dependency fails the job before the tests run.
+  - `search` installs `pip-audit` and runs `pip-audit -r requirements-prod.txt`, the file Render installs from.
+  - To get both npm gates green in this change:
+    - `npm audit fix` (no breaking changes) in both services. This cleared every critical advisory.
+    - VolunteerAPI: removed the `firebase` client SDK and `@clerk/express`. Neither is imported anywhere in the API (it uses `firebase-admin`). The client SDK carried the remaining high advisories (`@firebase/firestore` through `@grpc/grpc-js`).
+    - VolunteerUI: `firebase` 12.0.0 to **13.5.1** (a major version). It's the only release line with a fixed `@firebase/firestore`. The UI only uses `firebase/app` and `firebase/auth` (`initializeApp`, `getAuth`, `onAuthStateChanged`, `signInWithEmailAndPassword`, `createUserWithEmailAndPassword`, `signOut`). These calls are unchanged in 13, and UI tests, lint and build pass.
+  - VolunteerUI's `@clerk/clerk-react` stays. It has no advisory, and removing it is tied to the `main.jsx` Clerk key check, which needs the owner's OK (see "Auth: Firebase is canonical, not Clerk").
+- **Why:** The checks run on every PR at no cost, need no secrets, and block what NFR-SEC-09 is about: known high-severity holes in code that ships.
+- **Consequences:**
+  - A PR can turn red because a new advisory was published, even if the PR didn't touch dependencies. The fix is a separate small PR (`npm audit fix`, or a bump), not skipping the step.
+  - `requirements-prod.txt` isn't pinned, so `pip-audit` checks the latest versions pip resolves today, not exactly what the last deploy installed.
+  - Sign-in with Firebase 13 isn't covered by automated tests, because they mock `firebase/auth`. Check sign-up, log-in and log-out by hand on the deployed UI after merging.
+  - Moderate advisories are still listed by `npm audit` (for example `uuid` under `firebase-admin`), but they don't fail the build.
+- **SRS reference:** TE-05, NFR-SEC-09
+- **Constraint for Claude:** Don't remove the audit steps, lower them to `--audit-level=critical`, or add `|| true` to get a PR green. Fix the dependency or ask the user. Don't use `npm audit fix --force` without listing the major bumps for the user first.
 
 ---
 

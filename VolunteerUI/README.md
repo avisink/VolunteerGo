@@ -155,6 +155,14 @@ What they can't catch: anything about the real backend, real Firebase, CSS/layou
 
 **CI:** the `ui` job in `.github/workflows/ci.yml` runs `npm run lint`, `npm test`, then `npm run build` on every PR. Lint errors fail CI; warnings don't (see [D-UI-002](#d-ui-002-clean-up-lint-and-make-it-blocking-in-ci)).
 
+### Dependency audit
+
+CI fails this service's job on any high or critical advisory in a production dependency (SRS TE-05, NFR-SEC-09; KEY_DECISIONS.md, "Dependency audit in CI"). To run the same check locally:
+
+```bash
+npm audit --omit=dev --audit-level=high
+```
+
 ## Known issues
 
 - **Unused Clerk key is still required.** `main.jsx` throws `Missing Publishable Key` if `VITE_CLERK_PUBLISHABLE_KEY` isn't set, but the value is never used. Clerk was otherwise removed in favour of Firebase. Removing the check needs your confirmation first (see KEY_DECISIONS.md about Clerk).

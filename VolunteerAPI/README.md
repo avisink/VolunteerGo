@@ -135,7 +135,7 @@ Request flow: `server.js` → `app.js` (CORS, logging, JSON parsing) → `routes
 
 ## Authentication
 
-Firebase Authentication is the only auth system in use (see [KEY_DECISIONS.md](../KEY_DECISIONS.md#auth-firebase-is-canonical-not-clerk)). The client signs in with Firebase, gets an ID token, and sends it as a bearer token. `verifyFirebaseToken` checks the token with `firebase-admin` and attaches the decoded token to `req.user`. The `@clerk/*` dependencies are unused leftovers.
+Firebase Authentication is the only auth system in use (see [KEY_DECISIONS.md](../KEY_DECISIONS.md#auth-firebase-is-canonical-not-clerk)). The client signs in with Firebase, gets an ID token, and sends it as a bearer token. `verifyFirebaseToken` checks the token with `firebase-admin` and attaches the decoded token to `req.user`. The unused `@clerk/express` and `firebase` client SDK packages were removed on 2026-12-17 to clear audit advisories (KEY_DECISIONS.md, "Dependency audit in CI").
 
 ## Feature flags
 
@@ -186,6 +186,14 @@ To mock `prisma.$transaction`, make it call its callback with the mock client (s
 Everything else is untested so far.
 
 **CI:** the `api` job in `.github/workflows/ci.yml` runs `npm test` on every PR (see [KEY_DECISIONS.md](../KEY_DECISIONS.md#ci-github-actions-one-job-per-service)).
+
+### Dependency audit
+
+CI fails this service's job on any high or critical advisory in a production dependency (SRS TE-05, NFR-SEC-09; KEY_DECISIONS.md, "Dependency audit in CI"). To run the same check locally:
+
+```bash
+npm audit --omit=dev --audit-level=high
+```
 
 ## Known issues
 

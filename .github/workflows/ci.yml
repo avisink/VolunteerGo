@@ -33,6 +33,10 @@ jobs:
       # Tests mock Prisma and Firebase, so no generated client, DB or secrets
       # are needed; skipping install scripts keeps installs fast and safer.
       - run: npm ci --ignore-scripts
+      # Dependency audit (SRS TE-05 / NFR-SEC-09): fail on high or critical
+      # advisories in production dependencies. See KEY_DECISIONS.md
+      # ("Dependency audit in CI").
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm test
 
   ui:
@@ -50,6 +54,8 @@ jobs:
           cache: npm
           cache-dependency-path: VolunteerUI/package-lock.json
       - run: npm ci --ignore-scripts
+      # Dependency audit (TE-05 / NFR-SEC-09); see KEY_DECISIONS.md.
+      - run: npm audit --omit=dev --audit-level=high
       # Blocking since lint was cleaned up (VolunteerUI D-UI-002). Warnings
       # (react-hooks/exhaustive-deps) don't fail the job; errors do.
       - run: npm run lint
@@ -74,3 +80,6 @@ jobs:
       # the keyword-only (ENV=production) path.
       - run: pip install -r requirements-test.txt
       - run: pytest -q
+      # Dependency audit (TE-05 / NFR-SEC-09) of what Render installs
+      # (requirements-prod.txt); see KEY_DECISIONS.md.
+      - run: pip install pip-audit && pip-audit -r requirements-prod.txt --progress-spinner off
