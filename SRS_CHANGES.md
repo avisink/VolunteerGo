@@ -1,0 +1,44 @@
+# SRS_CHANGES.md
+
+A running list of every place the build differs from **SRS v3.0** (the requirements baseline, signed off for COSC 4322). It's the input for change requests: each row in "Needs an SRS change" should become a CR in SRS Appendix G (Table 79, the Change Request Log), using the A6 Section 8 procedure.
+
+Ownership: Claude adds rows. The project owner files the CRs, then fills in the CR ID and status.
+
+## How to use this file
+
+- **Add a row in the same PR** that makes the build differ from the SRS. This also applies when the owner asks for something the SRS doesn't say (CLAUDE.md, "SRS changes").
+- **Two kinds of difference:**
+  - **Needs an SRS change:** the build will keep doing this, so the SRS has to change.
+  - **Temporary gap:** the build will catch up with the SRS later, so the SRS stays as it is. Record when the gap closes.
+- **Columns:**
+  - **SRS reference:** the requirement, section or table, with the SRS wording.
+  - **What the build does:** what we did instead.
+  - **Decided:** the date, and where the decision is recorded.
+  - **Suggested class:** the A6 classes are 1 (clarification), 2 (minor change) and 3 (scope change); add "proof" if Dr. Miles's sign-off is needed. This is only a suggestion. The owner decides.
+  - **CR ID:** filled in when filed. The last CR in v3.0 is CR-2026-18, so the next free ID is CR-2026-19.
+  - **Status:** To file, Filed, Approved (applied in SRS vX), Rejected (the build reverts), or Closed (for gaps).
+- Don't delete rows. When a CR is decided, update its status.
+
+## Needs an SRS change
+
+| # | SRS reference | What the build does | Decided | Suggested class | CR ID | Status |
+|---|---|---|---|---|---|---|
+| 1 | **FR-9.3** (Should): "show leaderboards only among a volunteer's friends, and shall let a volunteer opt out". Also Section 4 (Gamification description, "leaderboards are friends-only with opt-out") and SCR-11 ("the friend leaderboard"). | Two leaderboard tabs: a **community-wide** tab and a **friends-only** tab. A volunteer can opt out, which removes them from both. The opt-out is still to be built (task31, US-12). | 2026-12-17, owner. KEY_DECISIONS.md, "Build plan follows SRS v3.0". | 2 or 3: adds a community-wide view that FR-9.3 excludes. Also check privacy NFRs and TC-GAM-005. | | To file. Needed before US-12 is built. |
+| 2 | **Section 8.3, Table 36** and the "API: Feature Flags" component (**DD-04**): flags are `map`, `confirmationEmail`, `friends`, `badges`, `gamification`, plus planned `reminders` and `hourFilter`. | Five more flags already exist: `savedOpportunities`, `applications`, `leaderboard` (UI only), `publicProfiles` (UI only) and `aiSearch`. Two more are planned on top of the SRS list: `opportunityBrowsing` (task17) and `catalogAdmin` (task18). None of them gates sign-in or hour verification, so NFR-MAINT-01 still holds. | Existing five: before 2026-12-17 (FEATURE_FLAGS.md). The planned two: 2026-12-17, owner ("we'll just do them in addition to the flags the SRS asks for"). | 1 or 2: extends a list. The RTM (VolunteerGo_SRS_v3.0_RTM.xlsx) needs a row per flag too. | | To file |
+| 3 | **Section 12.4, Tooling row**: "GitHub Issues and Projects (Kanban, WIP limit 2)" for tracking work. | Work is tracked in the **VolunteerGo task tracker** Google Doc ("VolunteerGo SWE" Drive folder), with IDs task1, task2, and so on. GitHub Issues and Projects aren't used. | 2026-12-16, owner. KEY_DECISIONS.md, "Branch names and task IDs". | 1 or 2: process tooling, no product effect. Say whether the WIP limit of 2 still applies. | | To file |
+
+## Open: fix the build or change the SRS
+
+These differ from the SRS today, and nobody has decided which side should change. The owner picks one. If the SRS changes, move the row to the table above.
+
+| # | SRS reference | What the build does | Ways to resolve |
+|---|---|---|---|
+| 4 | **Section 12.4**: "…before a **squash merge**". | PRs #6 to #29 were merged with merge commits ("Merge pull request #NN"), not squash merges. One result: stacked PRs (#7, #8, #28) merged into their base branch instead of `main`. | (a) Allow only squash merging in the repo settings (Settings, General, Pull Requests). (b) Change Section 12.4 to allow merge commits. |
+| 5 | **NFR-SEC-09** meter and the **Section 12.4 Tooling row**: "Dependabot alerts". | The CI audit gate is in place (KEY_DECISIONS.md, "Dependency audit in CI"), but Dependabot alerts aren't confirmed to be on. They're a repo setting, not code. | (a) Turn on Dependabot alerts (Settings, Code security). (b) Drop Dependabot from the meter. |
+
+## Temporary gaps (the SRS stays as it is)
+
+| # | SRS reference | Gap today | Closes when | Status |
+|---|---|---|---|---|
+| 6 | **FR-9.1** (Must): "award points only for confirmed hours". | Points are awarded when a volunteer **applies** to an opportunity (`lib/gamification.js`, D-API-005). There's no hour confirmation yet. | The organization side and hour verification exist (Sprint 3, US-08a to US-09). Then task32 moves points to confirmed hours. Owner's decision 2026-12-17: wait for the organization side so it can be tested. | Open |
+| 7 | **FR-9.3** opt-out (the part the SRS keeps). | No leaderboard opt-out yet. | task31 (US-12), after TE-01. | Open |
