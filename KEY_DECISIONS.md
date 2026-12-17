@@ -192,6 +192,46 @@ Add new entries above the template at the bottom, using the same format.
 
 ---
 
+## Build plan follows SRS v3.0: Sprint 0 on two tracks
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **Context:** The project owner asked for the build to follow the SRS v3.0 documents in the "VolunteerGo SWE" Drive folder. Comparing the repo with the SRS on 2026-12-17 found the following:
+  - The feature-flag work matches DD-04 and NFR-MAINT-01. It has five more flags than Section 8.3 lists, and two more were planned (`opportunityBrowsing`, `catalogAdmin`, tasks 17 and 18) that the SRS doesn't call for.
+  - Of Sprint 0's enablers (Section 12.6, December 14, 2026 to January 15, 2027), only TE-01 had started. TE-02 to TE-05 hadn't.
+  - Points are awarded on apply. FR-9.1 (Must) says points come only from confirmed hours.
+  - The leaderboard has community and friends tabs. FR-9.3 (Should) says friends-only, with an opt-out.
+- **Options considered:**
+  - *A: Sprint 0 strictly in order:* finish TE-01, then TE-02 to TE-05, then Sprint 1.
+  - *B: Feature-first:* finish TE-01, keep only light gates, and go straight to the organization stories. It would need a change request against the Section 12.2 order and the Definition of Done.
+  - *C: Two tracks:* TE-01 parts 2 to 4 continue in their own session, while the Sprint 0 work that doesn't depend on the schema is built on `main`. Chosen by the owner.
+- **Decision:**
+  - **Track 1 (TE-01, its own session):** parts 2 to 4 move the API, UI and search service to the A8 model and carry the feature flags across.
+  - **Track 2 (`main`):**
+    - TE-05 CI gates: dependency audit, coverage and complexity minimums, axe accessibility. The flag sync test already runs.
+    - task19, the feature-flag wrap-up: on and off tests per flag (TC-FLAG-002), and the core suite with each flag off.
+    - The schema-independent parts of TE-03: request validation and rate limits.
+    - Route-level ownership checks wait for TE-01's new routes.
+  - **Flags:**
+    - task17 (`opportunityBrowsing`) and task18 (`catalogAdmin`) are dropped, because the SRS doesn't ask for them.
+    - The five flags beyond the SRS list stay and get an RTM note.
+    - `reminders` and `hourFilter` are added when their stories (US-10, US-12) are built.
+  - **Points (FR-9.1) wait for the organization side.** Points stay on apply until organizations can verify hours (Sprint 3, US-08a to US-09); then they move to confirmed hours. Until then the prototype doesn't meet FR-9.1. That's accepted because there's nothing to confirm hours against yet.
+  - **Leaderboard (FR-9.3) keeps both tabs and adds an opt-out.** Community-wide and friends-only tabs both stay. A volunteer can opt out, which removes them from both. This differs from FR-9.3's "only among a volunteer's friends", so it needs a change request (Appendix G) before US-12 is built.
+- **Why:** Plan C follows the SRS order (enablers before stories), so it needs no change request. It uses the time while TE-01 is in progress, and it delivers the CI expansion the owner wanted as TE-05.
+- **Consequences:**
+  - Two sessions work at the same time. Changes to `app.js`, `ci.yml` and the flag files on `main` must be merged into the TE-01 branch, so keep Track 2 PRs small and merge `main` into `sprint0/te01-schema` after each one.
+  - Two SRS gaps stay open on purpose until their stories land: points come from applying (FR-9.1), and the leaderboard has no opt-out.
+  - The owner files the FR-9.3 change request in the SRS. This repo records only the decision.
+- **SRS reference:** Sections 8.3, 12.2 and 12.6; DD-04; NFR-MAINT-01; FR-9.1; FR-9.3.
+- **Constraint for Claude:**
+  - Build Sprint 0 Track 2 work on `main` as small PRs.
+  - Don't add `opportunityBrowsing` or `catalogAdmin` flags.
+  - Don't move points to confirmed hours before the organization side exists.
+  - Keep both leaderboard tabs.
+
+---
+
 <!--
 Template for new entries (repo-wide decisions; per-service decisions go in that service's README Decision log, see CLAUDE.md):
 
