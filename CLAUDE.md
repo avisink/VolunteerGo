@@ -34,6 +34,14 @@ Every decision made while working in this repo must be documented in detail **in
 
 Keep pull requests bite-sized so they're easy to review. One PR does one thing: one feature gate, one bug fix, one refactor, one doc change. If a task has several parts, open several PRs, each on its own branch, rather than one large one. When a later part builds on an earlier one, stack the branches (base the PR on the earlier branch) so each diff shows only its own change. Each PR still carries its own tests and documentation (see the rule above). Rationale: KEY_DECISIONS.md ("Pull requests: small, one change each").
 
+## Task IDs and branch names (mandatory)
+
+Every task has an ID (`task1`, `task2`, ...) in the **VolunteerGo task tracker** Google Doc, in the "VolunteerGo SWE" Drive folder. Ask the user for the next free ID if you can't read the tracker; never reuse or renumber one. Name branches:
+- Task work: `<firstname>-task<N>-<short-description>`, e.g. `ayo-task20-branch-naming`.
+- Work that isn't a task: `<firstname>-<short-description>`, e.g. `ayo-final-readme`.
+
+The first name is the person the work is for (`ayo` for Ayo's work, including work Claude does for her), and the description is a few lowercase words joined by hyphens. Name the task ID in the PR title or description. Older branches (`claude/...`, `context-setting`, `sprint0/...`) keep their names. Rationale: KEY_DECISIONS.md ("Branch names and task IDs").
+
 ## Commands
 
 ### VolunteerUI (frontend)
