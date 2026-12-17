@@ -27,7 +27,7 @@ npm install
 npx prisma generate          # build the Prisma client from prisma/schema.prisma
 npx prisma migrate dev       # apply migrations to your local database
 npm run seed                 # interest categories and badges (needed by the app)
-npm run seed:demo            # optional, dev/staging only: 41 fictional example.org organizations and 200 listings
+npm run seed:demo            # optional: 41 fictional example.org organizations and 200 listings (also on the live site, D-API-013)
 npm run dev                  # nodemon, restarts on file changes
 ```
 
@@ -60,7 +60,7 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
 | `npm run seed` (= `node seed.js`) | Insert the reference data: 12 interest categories and 8 badges. Idempotent, never deletes, safe in production ([D-API-011](#d-api-011-seed-reference-data-separately-from-synthetic-demo-data)) |
-| `npm run seed:demo` | Reference data plus 41 fictional `example.org` organizations (40 verified, 1 pending) and 200 listings: 3 hand-written in `seed.js` and 197 from `data/demo_organizations.json` ([D-API-012](#d-api-012-about-200-generated-demo-listings-for-seeddemo)). Development and staging only |
+| `npm run seed:demo` | Reference data plus 41 fictional `example.org` organizations (40 verified, 1 pending) and 200 listings: 3 hand-written in `seed.js` and 197 from `data/demo_organizations.json` ([D-API-012](#d-api-012-about-200-generated-demo-listings-for-seeddemo)). Development, staging and, for the class demo, the live site ([D-API-013](#d-api-013-load-the-demo-listings-on-the-live-site-for-the-class-demo)) |
 | `node scripts/generateDemoListings.js [count]` | Regenerate `data/demo_organizations.json` (deterministic; default 197 listings) |
 | `npm run test:db` | Run `prisma/tests/constraints.sql` against `$DIRECT_URL` with `psql`: the CHECK constraints, append-only trigger and RLS. Needs a migrated, empty database; rolls back everything. `$DIRECT_URL` must be a plain `postgresql://` URL (psql rejects Prisma-only query parameters such as `?schema=`) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
@@ -448,7 +448,7 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
 ### D-API-011: Seed reference data separately from synthetic demo data
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Accepted. *Partly superseded by [D-API-013](#d-api-013-load-the-demo-listings-on-the-live-site-for-the-class-demo):* demo data now goes on the live site too; everything else here stands.
 - **Context:** The old `seed.js` deleted every organization, opportunity and badge, then loaded the scraped listings and the prototype's seven badges, and copied every Firebase user into the database. Under the new model (D-API-010) the scraped listings are dropped, the badges are different, and accounts are created on first sign-in. The A8 CRUD matrix also assigns the creation of `InterestCategory` and `Badge` rows to a seed, because no user creates them. Staging needs realistic but fake data (TE-02).
 - **Options considered:**
   1. *Two modes: `npm run seed` for reference data only, `npm run seed:demo` for reference data plus fictional organizations and listings.* Chosen.
@@ -500,4 +500,29 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - The **VolunteerAPI migrations** CI job's row-count check changes from `12|8|3|3` to `12|8|41|200`.
   - Shift dates go stale after June 2027. To refresh them, change `START` in the generator and rerun it. Organizations already seeded are skipped, so on an existing database delete them first, or start from a fresh one.
   - The generated organization names are invented, and some may coincide with real organizations. The "Example" prefix and `example.org` addresses keep them from being mistaken for real ones.
-  - Still development and staging only. `npm run seed` (production) is unchanged.
+  - Written as development and staging only; D-API-013 then put the demo data on the live site too. `npm run seed` itself is unchanged.
+
+### D-API-013: Load the demo listings on the live site for the class demo
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **SRS reference:** TE-02 (demo data); course demo of the deployed app
+- **Context:**
+  - D-API-011 kept `seed:demo` out of production ("demo data must never reach production").
+  - VolunteerGo has one database: the Supabase project behind the Render deployment. There is no staging, and the deployed site is what the class and course staff see.
+  - After the TE-01 migration drops the prototype data, the live site would have no listings at all.
+  - The project owner decided on 2026-12-17 that the live site should show the 200 demo listings (D-API-012).
+- **Options considered:**
+  1. *Run `seed:demo` against the live database.* Chosen.
+  2. *Keep the live site empty until real organizations sign up.* Rejected: there are no real organizations yet, so search, filters and every listing page would be empty in demos.
+  3. *Create a separate staging database for demo data.* Rejected: it needs a second Supabase project and Render services, and the class demo uses the live site anyway.
+- **Decision:**
+  - After the TE-01 stack is merged and `prisma migrate deploy` has run on Render, run `npm run seed:demo` once against Supabase. Run it from `VolunteerAPI/` with the Supabase `DATABASE_URL` and `DIRECT_URL` in `.env`.
+  - It isn't part of the Render build or start command, so it never runs by itself.
+- **Rationale:**
+  - The listings are visibly fictional: "Example" organization names, `example.org` addresses and 555-01xx phone numbers. Nobody can apply to a real organization by mistake, and no email from the app can reach one.
+  - The seed is idempotent and deletes nothing, so running it on the live database is safe and repeatable.
+- **Consequences:**
+  - The live site shows fictional listings next to any real ones. Before VolunteerGo is used for real, delete them by their `example.org` websites; deleting an organization's listings removes their shifts and interest links.
+  - D-API-011's "demo data must never reach production" no longer holds; the rest of D-API-011 stands.
+  - If a real organization registers, it appears among 40 fictional ones.

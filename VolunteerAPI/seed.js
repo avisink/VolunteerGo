@@ -3,7 +3,7 @@
 //   npm run seed          reference data only: interest categories and badges.
 //                         Safe on any database, production included; run after migrating.
 //   npm run seed:demo     reference data plus synthetic demo organizations and listings,
-//                         for local development and staging only (TE-02).
+//                         for development, staging, and the class-demo live site (D-API-013).
 //
 // Both are idempotent: rows are matched on a unique key and left alone if present.
 // The seed never creates users: accounts come from Firebase on first sign-in.
@@ -163,7 +163,7 @@ async function main(argv = process.argv.slice(2)) {
     console.log("Seeding reference data...");
     console.log(await seedReference(db));
     if (argv.includes("--demo")) {
-      console.log("Seeding synthetic demo organizations (development and staging only)...");
+      console.log("Seeding synthetic demo organizations (fictional; see D-API-013 before running on the live site)...");
       console.log(await seedDemo(db));
     }
     console.log("Seeding complete.");
