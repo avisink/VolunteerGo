@@ -14,6 +14,7 @@ The REST API for VolunteerGo and the system of record. It's built with Node.js a
 - [Endpoints](#endpoints)
 - [Authentication](#authentication)
 - [Testing](#testing)
+- [Scheduled jobs](#scheduled-jobs)
 - [Known issues](#known-issues)
 - [Decision log](#decision-log)
 
@@ -59,6 +60,7 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
 | `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first.** |
+| `npm run job:keepalive` | Supabase keep-alive: one `SELECT 1` so the free project doesn't pause ([Scheduled jobs](#scheduled-jobs)) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
 | `npx prisma migrate dev --name <name>` | Create and apply a migration after editing `schema.prisma` |
 | `npx prisma generate` | Regenerate the Prisma client |
@@ -84,6 +86,7 @@ VolunteerAPI/
 ├── opp_scraper/        # Scrapy project that produces opportunity_updated.json for seeding
 ├── seed.js             # seeds organizations, opportunities and badges
 ├── level.js            # manual level backfill, uses lib/gamification.js
+├── jobs/keepAlive.js   # Supabase keep-alive, run on a schedule by GitHub Actions (D-API-014)
 └── tests/              # Jest + Supertest tests
 ```
 
@@ -194,6 +197,21 @@ CI fails this service's job on any high or critical advisory in a production dep
 ```bash
 npm audit --omit=dev --audit-level=high
 ```
+
+## Scheduled jobs
+
+Scheduled jobs (SRS TE-04) live in `jobs/` and are run by GitHub Actions from [`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml), not by Render ([D-API-014](#d-api-014-supabase-keep-alive-job); the scheduler choice is in [KEY_DECISIONS.md](../KEY_DECISIONS.md), "Scheduled jobs run on GitHub Actions").
+
+| Job | Schedule | What it does |
+|---|---|---|
+| `jobs/keepAlive.js` | Mondays and Thursdays, 14:23 UTC | Runs `SELECT 1` so Supabase sees activity and doesn't pause the free project. Tries 3 times, 15 s apart, and fails the workflow run if all three fail |
+
+Planned: daily encrypted backup (DM-08), retention (NFR-PRIV-05, after TE-01) and link reminders/expiry (FR-8.2, after US-08b).
+
+- **Secret:** the workflow reads the repository secret `SUPABASE_DB_URL` (Settings → Secrets and variables → Actions) and passes it to the job as `DATABASE_URL`. Use the Supabase **transaction pooler** string, the same value as `DATABASE_URL` on Render. If the database password changes, update this secret along with Render and `.env`.
+- **Run it now:** Actions tab → "Scheduled jobs" → "Run workflow". Locally: `npm run job:keepalive` (reads `.env`).
+- **When it fails:** GitHub emails whoever last changed the workflow's schedule. A red run usually means the project is already paused (restore it in Supabase) or the secret's password is out of date. See CONTEXT.md.
+- **Tests:** `tests/keepAlive.test.js` passes a fake Prisma client, so it needs no database.
 
 ## Known issues
 
@@ -388,3 +406,25 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - Every new feature route needs `requireFeature`; nothing enforces that automatically yet.
   - 503 is used rather than 404 so clients and logs can tell "switched off on purpose" from "doesn't exist".
 - **SRS reference:** _TBD_ (availability / maintainability)
+
+### D-API-014: Supabase keep-alive job
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **Context:** On 2026-12-17 the Render API deploy failed because the free Supabase project had paused after about 7 days without activity (CONTEXT.md). SRS DD-06 and R-16 call for "a weekly scheduled query" to keep it awake, as part of TE-04. Which scheduler runs it is a repo-wide choice, recorded in KEY_DECISIONS.md ("Scheduled jobs run on GitHub Actions"). This entry covers the job itself.
+- **Options considered:**
+  1. *A Node script in `jobs/` that runs `SELECT 1` through the shared Prisma client.* Chosen.
+  2. *An API endpoint (`GET /health/db`) that an outside pinger calls.* Rejected: it would also wake the sleeping Render service, add a public endpoint that touches the database, and need a third-party pinger.
+  3. *A `psql` one-liner in the workflow.* Rejected: no test, and it duplicates connection handling Prisma already does.
+  4. *Read a real table (e.g. count opportunities).* Rejected: `SELECT 1` already counts as activity and works on any schema, so TE-01 can't break it.
+- **Decision:**
+  - `jobs/keepAlive.js` exports `keepAlive(db, options)`, which runs `SELECT 1`, retries up to 3 times 15 s apart, and throws the last error if all fail. Run as a script, it loads `.env`, checks `DATABASE_URL` is set, and exits with code 1 on failure.
+  - `npm run job:keepalive` runs it.
+  - It logs Prisma's error code and the useful line of the message (host and port, never the password), and never prints the connection string.
+  - It isn't behind a feature flag: it's infrastructure that keeps the core system up, not a user feature.
+- **Rationale:** The smallest thing that keeps the project awake, testable without a database, and reusing the shared client.
+- **Consequences / trade-offs:**
+  - It only keeps the project awake while the workflow runs. If the secret's password goes stale, runs fail (and GitHub emails the workflow's last editor) until it's updated.
+  - Retries make a failing run take about 30 s longer.
+  - Tested against a fake client (`tests/keepAlive.test.js`) and once by hand against a local PostgreSQL 16. The first real run against Supabase is the owner's manual "Run workflow" after adding the secret.
+- **SRS reference:** TE-04, DD-06, R-16.

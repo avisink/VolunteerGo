@@ -1,0 +1,45 @@
+# Scheduled jobs (SRS TE-04). GitHub Actions is the scheduler: KEY_DECISIONS.md,
+# "Scheduled jobs run on GitHub Actions". Only the Supabase keep-alive exists so
+# far; the daily backup, retention and link-expiry jobs join this file later.
+#
+# Unlike ci.yml, this workflow uses a secret (SUPABASE_DB_URL). It never runs
+# on pull requests, so code from a PR can't read the secret.
+name: Scheduled jobs
+
+on:
+  schedule:
+    # Mondays and Thursdays at 14:23 UTC. Supabase pauses a free project after
+    # about 7 days without activity; running twice a week leaves room for a
+    # late or skipped run. Scheduled runs can start minutes late.
+    - cron: "23 14 * * 1,4"
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-jobs
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    name: Supabase keep-alive
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: VolunteerAPI
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: VolunteerAPI/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      # SUPABASE_DB_URL is the Supabase transaction pooler string (port 6543,
+      # ?pgbouncer=true), the same value as DATABASE_URL on Render.
+      - run: npm run job:keepalive
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
