@@ -207,10 +207,10 @@ Add new entries above the template at the bottom, using the same format.
 - **Decision:**
   - `api` and `ui` run `npm audit --omit=dev --audit-level=high` right after `npm ci`, so a vulnerable dependency fails the job before the tests run.
   - `search` installs `pip-audit` and runs `pip-audit -r requirements-prod.txt`, the file Render installs from.
-  - To get both npm gates green in this change:
-    - `npm audit fix` (no breaking changes) in both services. This cleared every critical advisory.
+  - To get both npm gates green:
+    - `npm audit fix` (no breaking changes) in both services. This cleared every critical advisory. The UI part shipped with D-UI-005.
     - VolunteerAPI: removed the `firebase` client SDK and `@clerk/express`. Neither is imported anywhere in the API (it uses `firebase-admin`). The client SDK carried the remaining high advisories (`@firebase/firestore` through `@grpc/grpc-js`).
-    - VolunteerUI: `firebase` 12.0.0 to **13.5.1** (a major version). It's the only release line with a fixed `@firebase/firestore`. The UI only uses `firebase/app` and `firebase/auth` (`initializeApp`, `getAuth`, `onAuthStateChanged`, `signInWithEmailAndPassword`, `createUserWithEmailAndPassword`, `signOut`). These calls are unchanged in 13, and UI tests, lint and build pass.
+    - VolunteerUI: `firebase` 12.0.0 to **13.5.1** (a major version), in its own PR at the owner's request. See VolunteerUI D-UI-005.
   - VolunteerUI's `@clerk/clerk-react` stays. It has no advisory, and removing it is tied to the `main.jsx` Clerk key check, which needs the owner's OK (see "Auth: Firebase is canonical, not Clerk").
 - **Why:** The checks run on every PR at no cost, need no secrets, and block what NFR-SEC-09 is about: known high-severity holes in code that ships.
 - **Consequences:**
