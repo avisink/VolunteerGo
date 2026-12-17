@@ -30,6 +30,8 @@ _Last updated 2026-12-13. Start here in a new session; overwrite this section as
 
 ## Pending setup (waiting on the user)
 
+**After the TE-01 stack merges and Render has run `prisma migrate deploy`:** from `VolunteerAPI/`, with the Supabase `DATABASE_URL` and `DIRECT_URL` in `.env`, run `npm run seed` and then `npm run seed:demo`. That loads the reference data, then the 200 fictional demo listings, which go on the live site for the class demo (VolunteerAPI D-API-013). Both are safe to rerun.
+
 Firebase and Supabase (steps 1–3) were **done 2026-10-23**; the steps are kept for reference and for teammates. Render (step 4) is still pending. All secret files are gitignored.
 
 **1. Firebase (new project, free Spark plan)**

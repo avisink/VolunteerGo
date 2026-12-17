@@ -27,7 +27,7 @@ npm install
 npx prisma generate          # build the Prisma client from prisma/schema.prisma
 npx prisma migrate dev       # apply migrations to your local database
 npm run seed                 # interest categories and badges (needed by the app)
-npm run seed:demo            # optional, dev/staging only: fictional example.org organizations and listings
+npm run seed:demo            # optional: 41 fictional example.org organizations and 200 listings (also on the live site, D-API-013)
 npm run dev                  # nodemon, restarts on file changes
 ```
 
@@ -60,7 +60,8 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
 | `npm run seed` (= `node seed.js`) | Insert the reference data: 12 interest categories and 8 badges. Idempotent, never deletes, safe in production ([D-API-011](#d-api-011-seed-reference-data-separately-from-synthetic-demo-data)) |
-| `npm run seed:demo` | Reference data plus 3 fictional `example.org` organizations (2 verified, 1 pending) and 3 listings. Development and staging only |
+| `npm run seed:demo` | Reference data plus 41 fictional `example.org` organizations (40 verified, 1 pending) and 200 listings: 3 hand-written in `seed.js` and 197 from `data/demo_organizations.json` ([D-API-012](#d-api-012-about-200-generated-demo-listings-for-seeddemo)). Development, staging and, for the class demo, the live site ([D-API-013](#d-api-013-load-the-demo-listings-on-the-live-site-for-the-class-demo)) |
+| `node scripts/generateDemoListings.js [count]` | Regenerate `data/demo_organizations.json` (deterministic; default 197 listings) |
 | `npm run test:db` | Run `prisma/tests/constraints.sql` against `$DIRECT_URL` with `psql`: the CHECK constraints, append-only trigger and RLS. Needs a migrated, empty database; rolls back everything. `$DIRECT_URL` must be a plain `postgresql://` URL (psql rejects Prisma-only query parameters such as `?schema=`) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
 | `npx prisma migrate dev --name <name>` | Create and apply a migration after editing `schema.prisma` |
@@ -86,6 +87,8 @@ VolunteerAPI/
 ├── prisma/             # schema.prisma (source of truth), migrations/, tests/constraints.sql (database rule tests)
 ├── chatModel/          # Chat persistence helpers
 ├── opp_scraper/        # Scrapy project for the prototype's scraped listings; no longer seeded (D-API-011)
+├── data/demo_organizations.json  # generated demo organizations and listings (D-API-012)
+├── scripts/generateDemoListings.js # generates that file
 ├── seed.js             # seeds reference data; --demo adds fictional organizations and listings
 ├── level.js            # manual level backfill, uses lib/gamification.js
 └── tests/              # Jest + Supertest tests
@@ -197,7 +200,7 @@ How they work:
 
 - To test a 🔒 route, mock `firebaseAdmin.js` as `{ auth: () => ({ verifyIdToken: mockVerifyIdToken }) }`. Then make `mockVerifyIdToken` resolve to a fake decoded token (`{ uid: "..." }`) or reject. See `tests/auth.test.js`. The mock function's name must start with `mock` so Jest allows it inside `jest.mock()`.
 
-**Current coverage (90 tests):**
+**Current coverage (95 tests):**
 - `tests/opportunities.test.js`: `GET /opportunities` (list, keyword/city filters, 500 on DB error) and `GET /opportunities/:id` (found, 404).
 - `tests/auth.test.js`: `verifyFirebaseToken` via `PUT /users/:id/opportunities/add` (no header, non-Bearer header, unverifiable token → 401; a verified uid reaches the controller).
 - `tests/gamification.test.js`: the level curve, points per opportunity, and the apply endpoint (awards server-side points, ignores client-sent points/level, no double award, 403 for another user, 404 unknown opportunity, 400 missing id), plus `PUT /users/points` being gone and `POST /users/onboarding` ignoring client points/level.
@@ -209,6 +212,7 @@ How they work:
 - `tests/flag-badges.test.js`: with the flag off `/badges` reads and writes answer 503, and onboarding and applying still succeed (points still awarded) with `badgesEarned: []` and no badge lookups; with it on onboarding awards the Newcomer badge.
 - `tests/flag-friends.test.js`: with the flag off all eight `/friends` routes answer 503 before auth or the database, and other routes still answer; with it on they reach auth again.
 - `tests/flag-confirmationEmail.test.js`: with the flag off the email endpoint answers 503 before auth and sends nothing, and other routes still answer; with it on the email is sent.
+- `tests/demoListings.test.js`: the generated demo data against the schema: 200 listings in all, unique websites, column sizes, 555-01xx phones, city-only locations, known interest categories, shift end after start and no duplicate shift keys.
 - `tests/seed.test.js`: the seed against an in-memory fake: 12 categories and 8 badges, milestone thresholds, idempotent reruns, demo data linked to existing categories, `example.org`-only lowercase addresses, reviewer fields on decided organizations, and a loud failure on an unknown category.
 - `tests/featureFlagsSync.test.js`: the other services' copies of the flag list (`VolunteerSearch/feature_flags.py` and `VolunteerUI/src/config/featureFlags.js`) have exactly the same flags and values as `config/featureFlags.js`. It reads the files as text, so each flag must stay on its own line.
 
@@ -444,7 +448,7 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
 ### D-API-011: Seed reference data separately from synthetic demo data
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Accepted. *Partly superseded by [D-API-013](#d-api-013-load-the-demo-listings-on-the-live-site-for-the-class-demo):* demo data now goes on the live site too; everything else here stands.
 - **Context:** The old `seed.js` deleted every organization, opportunity and badge, then loaded the scraped listings and the prototype's seven badges, and copied every Firebase user into the database. Under the new model (D-API-010) the scraped listings are dropped, the badges are different, and accounts are created on first sign-in. The A8 CRUD matrix also assigns the creation of `InterestCategory` and `Badge` rows to a seed, because no user creates them. Staging needs realistic but fake data (TE-02).
 - **Options considered:**
   1. *Two modes: `npm run seed` for reference data only, `npm run seed:demo` for reference data plus fictional organizations and listings.* Chosen.
@@ -462,3 +466,63 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - Badge images are empty until designs exist; the UI must handle a missing `imageUrl`.
 - **SRS reference:** TE-01, TE-02; A8 Section 10 (CRUD matrix, "Seed migration"); FR-1.3, FR-3.2, FR-9.2, FR-9.4, FR-9.5.
 
+### D-API-012: About 200 generated demo listings for seed:demo
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **SRS reference:** TE-02 (demo data for development and staging)
+- **Context:**
+  - The project owner asked for about 200 synthetic volunteer opportunities so the app has realistic data to browse.
+  - D-API-011 gives `seed:demo` only 3 hand-written listings. That's too few to exercise search, filters, paging or the interest categories.
+  - An earlier version of this data targeted the prototype schema (avisink/VolunteerGo#21). It was dropped in favour of this one because TE-01 removes those tables.
+- **Options considered:**
+  1. *A deterministic generator script that writes the extra organizations to a committed JSON file, which `seed.js` appends to its hand-written demo organizations.* Chosen.
+  2. *Hand-write 200 listings in `seed.js`.* Rejected: thousands of lines to review, and slow to change.
+  3. *Generate at seed time.* Rejected: reviewers couldn't see the data, tests couldn't check it, and every machine could seed different rows.
+  4. *A separate seed mode for the bigger data set.* Rejected: one demo mode is simpler, and nothing needs the 3-listing version.
+- **Decision:**
+  - `scripts/generateDemoListings.js` writes `data/demo_organizations.json`.
+  - That file holds 38 verified organizations with 197 listings, which with the hand-written 3 makes 200. The listings cover all 12 interest categories.
+  - `seed.js` appends the file to `DEMO_ORGANIZATIONS`, so the existing insert code, idempotency (organizations matched on `website`) and tests all apply unchanged.
+  - The data follows D-API-011's demo conventions:
+    - organization names start with "Example";
+    - all addresses are on `example.org`;
+    - phone numbers are in the 555-01xx range, which is reserved for fiction;
+    - locations are a city ("Austin, TX") or "Remote (virtual)", never a street address (NFR-PRIV-02).
+  - About a third of the listings are ongoing. The rest have one to three weekly scheduled shifts between January and June 2027, with end times after start times (DR-09).
+  - Each verified organization has one or two supervisors. Background checks, orientation and training requirements vary by activity.
+- **Rationale:**
+  - It reuses the reviewed `seedDemo` path instead of adding a second insert path.
+  - Reviewers can read the data.
+  - The same seed always produces the same rows.
+- **Consequences:**
+  - `seed:demo` now inserts 41 organizations, 200 opportunities, 260 scheduled shifts, 400 opportunity-interest links and 57 supervisors. These counts were verified against Postgres 16 with all migrations applied: a second run inserted nothing.
+  - The **VolunteerAPI migrations** CI job's row-count check changes from `12|8|3|3` to `12|8|41|200`.
+  - Shift dates go stale after June 2027. To refresh them, change `START` in the generator and rerun it. Organizations already seeded are skipped, so on an existing database delete them first, or start from a fresh one.
+  - The generated organization names are invented, and some may coincide with real organizations. The "Example" prefix and `example.org` addresses keep them from being mistaken for real ones.
+  - Written as development and staging only; D-API-013 then put the demo data on the live site too. `npm run seed` itself is unchanged.
+
+### D-API-013: Load the demo listings on the live site for the class demo
+
+- **Date:** 2026-12-17
+- **Status:** Accepted
+- **SRS reference:** TE-02 (demo data); course demo of the deployed app
+- **Context:**
+  - D-API-011 kept `seed:demo` out of production ("demo data must never reach production").
+  - VolunteerGo has one database: the Supabase project behind the Render deployment. There is no staging, and the deployed site is what the class and course staff see.
+  - After the TE-01 migration drops the prototype data, the live site would have no listings at all.
+  - The project owner decided on 2026-12-17 that the live site should show the 200 demo listings (D-API-012).
+- **Options considered:**
+  1. *Run `seed:demo` against the live database.* Chosen.
+  2. *Keep the live site empty until real organizations sign up.* Rejected: there are no real organizations yet, so search, filters and every listing page would be empty in demos.
+  3. *Create a separate staging database for demo data.* Rejected: it needs a second Supabase project and Render services, and the class demo uses the live site anyway.
+- **Decision:**
+  - After the TE-01 stack is merged and `prisma migrate deploy` has run on Render, run `npm run seed:demo` once against Supabase. Run it from `VolunteerAPI/` with the Supabase `DATABASE_URL` and `DIRECT_URL` in `.env`.
+  - It isn't part of the Render build or start command, so it never runs by itself.
+- **Rationale:**
+  - The listings are visibly fictional: "Example" organization names, `example.org` addresses and 555-01xx phone numbers. Nobody can apply to a real organization by mistake, and no email from the app can reach one.
+  - The seed is idempotent and deletes nothing, so running it on the live database is safe and repeatable.
+- **Consequences:**
+  - The live site shows fictional listings next to any real ones. Before VolunteerGo is used for real, delete them by their `example.org` websites; deleting an organization's listings removes their shifts and interest links.
+  - D-API-011's "demo data must never reach production" no longer holds; the rest of D-API-011 stands.
+  - If a real organization registers, it appears among 40 fictional ones.
