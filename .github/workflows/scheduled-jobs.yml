@@ -1,9 +1,13 @@
 # Scheduled jobs (SRS TE-04). GitHub Actions is the scheduler: KEY_DECISIONS.md,
-# "Scheduled jobs run on GitHub Actions". Only the Supabase keep-alive exists so
-# far; the daily backup, retention and link-expiry jobs join this file later.
+# "Scheduled jobs run on GitHub Actions". Jobs so far: the Supabase keep-alive
+# and the daily encrypted backup. Retention and link expiry join this file later.
 #
-# Unlike ci.yml, this workflow uses a secret (SUPABASE_DB_URL). It never runs
-# on pull requests, so code from a PR can't read the secret.
+# Each job runs on its own cron line (checked with github.event.schedule) and
+# from the "Run workflow" button, where you pick which job to run.
+#
+# Unlike ci.yml, this workflow uses secrets (SUPABASE_DB_URL,
+# SUPABASE_DIRECT_URL, BACKUP_PASSPHRASE). It never runs on pull requests, so
+# code from a PR can't read them.
 name: Scheduled jobs
 
 on:
@@ -12,7 +16,15 @@ on:
     # about 7 days without activity; running twice a week leaves room for a
     # late or skipped run. Scheduled runs can start minutes late.
     - cron: "23 14 * * 1,4"
+    # Daily backup at 07:41 UTC (about 2-3 AM in the US, when nobody's using it).
+    - cron: "41 7 * * *"
   workflow_dispatch: # "Run workflow" button on the Actions tab
+    inputs:
+      job:
+        description: Which job to run
+        type: choice
+        options: [all, keepalive, backup]
+        default: all
 
 permissions:
   contents: read
@@ -24,6 +36,7 @@ concurrency:
 jobs:
   keepalive:
     name: Supabase keep-alive
+    if: github.event.schedule == '23 14 * * 1,4' || (github.event_name == 'workflow_dispatch' && inputs.job != 'backup')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -43,3 +56,30 @@ jobs:
       - run: npm run job:keepalive
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+
+  backup:
+    # SRS DM-08 / NFR-REL-01; VolunteerAPI D-API-015. Restore steps: VolunteerAPI/README.md.
+    name: Daily backup
+    if: github.event.schedule == '41 7 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job != 'keepalive')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      # pg_dump comes from the postgres:17 image: it must be at least as new as
+      # the Supabase server (15 or 17), and the runner's own client may be older.
+      - run: bash VolunteerAPI/jobs/backup.sh "$RUNNER_TEMP/backup"
+        env:
+          # Session pooler (port 5432), the same value as DIRECT_URL on Render.
+          # pg_dump doesn't work through the transaction pooler.
+          BACKUP_DATABASE_URL: ${{ secrets.SUPABASE_DIRECT_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          PG_IMAGE: postgres:17
+      # Only the encrypted file is uploaded; the script deletes the plain dump.
+      # The repo is public, so anyone signed in to GitHub can download this
+      # artifact. It's useless without BACKUP_PASSPHRASE. Kept 14 days (DM-08).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: volunteergo-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/backup/*.gpg
+          if-no-files-found: error
+          retention-days: 14

@@ -375,7 +375,8 @@ Add new entries above the template at the bottom, using the same format.
   - GitHub turns off scheduled workflows in a public repo after 60 days with no commits. That's unlikely while the project is active, but over a long break it would stop the keep-alive. Re-enable it on the Actions tab.
   - Scheduled runs can start late at busy times, and GitHub emails failures to whoever last changed the schedule.
   - The repo is public, so anyone can download workflow artifacts. The backup job must encrypt the dump before uploading it (DM-08 asks for encryption anyway).
-  - Follow-ups: daily backup (next TE-04 PR), retention after TE-01, link reminders and expiry with US-08b. The uptime monitor (R-16) is a separate choice.
+  - Follow-ups: retention after TE-01, link reminders and expiry with US-08b. The uptime monitor (R-16) is a separate choice.
+  - **Update 2026-12-17 (task38):** the daily encrypted backup (VolunteerAPI D-API-015) runs from the same workflow, on its own cron line. It adds two secrets, `SUPABASE_DIRECT_URL` and `BACKUP_PASSPHRASE`, and encrypts every dump before upload, as the public-repo bullet above requires.
 - **SRS reference:** TE-04; Table 35 (Scheduled Jobs component); DD-06; R-16; DM-08; NFR-REL-01.
 - **Constraint for Claude:** Put scheduled jobs in `scheduled-jobs.yml`, never in `ci.yml`, and never trigger that workflow on `pull_request`. Never print a connection string in a job's logs.
 
