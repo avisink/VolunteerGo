@@ -107,9 +107,9 @@ App-wide state lives in React Context. There's no Redux or other state library.
 
 - **`AuthProvider`** (`hooks/useAuth.jsx`, wraps everything in `main.jsx`) listens to Firebase's `onAuthStateChanged` and exposes `{ user, token, isLoaded, isSignedIn }`.
 - **`OpportunityProvider`**: `fetchOpportunities(searchResults, forceRefetch)`.
-  - The unfiltered list is **cached in `localStorage`** under `opportunities` and reused across sessions without asking the server again.
-  - Requests with `keyword` or `city`, or with `forceRefetch`, always fetch from `GET /opportunities`. Filtered results are never cached.
-  - So stale data after a backend change is expected: clear `localStorage` or force a refetch.
+  - The unfiltered list is **cached in `localStorage`** under `opportunities`, **stale-while-revalidate** ([D-UI-006](#d-ui-006-refresh-the-opportunity-cache-on-every-visit-stale-while-revalidate)): the cached list shows at once, with no spinner, and a fresh copy is always fetched from `GET /opportunities` and swapped in, then cached.
+  - Requests with `keyword` or `city`, or with `forceRefetch`, skip the cache and fetch. Filtered results are never cached.
+  - Only the newest request updates the list, so a slow refresh can't overwrite a newer search. If the API fails, the cached list stays. A corrupt cache is ignored.
 - **`ProfileProvider`**: loads the signed-in user with `GET /users/by-uid/:uid`. On a 404 it creates the user (`POST /users`), then fetches again. Sends the Firebase token as a bearer token.
 - **`LeaderboardProvider`**: `GET /users`, exposes `refreshLeaderboard`.
 - **Badges** are awarded by the API (VolunteerAPI D-API-006). Apply, onboarding and friend accept return `badgesEarned`, which `BadgeModal` shows. The old client-side `badgeService` was removed.
@@ -137,7 +137,8 @@ How they work:
 - A test that needs specific API data replaces the stub: `fetch.mockImplementation(async (url) => ...)`. Components that use `axios` need `vi.mock('axios')` in that test file.
 - Tests import `describe`, `test`, `expect` and `vi` from `vitest` (no globals), so ESLint needs no extra configuration.
 
-**Current coverage (57 tests):**
+**Current coverage (63 tests):**
+- `tests/opportunityCache.test.jsx`: `OpportunityContext`'s cache (D-UI-006). The cached list shows at once with no spinner and is then replaced by the API's list and re-cached; with no cache, a spinner then the list; a filtered search neither reads nor writes the cache; a slow unfiltered refresh doesn't overwrite a newer search; an API failure keeps the cached list; a corrupt cache is ignored.
 - `tests/smoke.test.jsx`: the app renders its navbar and home page signed out, and shows the signed-in links and Logout when signed in.
 - `tests/flag-aiSearch.test.jsx`: off, searching on `/search` calls `GET /opportunities?keyword=` and never VolunteerSearch, and the button reads "Search"; on, it calls VolunteerSearch. On and off, `/saved` shows or hides "Suggested For You" and asks for recommendations or doesn't.
 - `tests/flag-publicProfiles.test.jsx`: on and off, `/public-profile/:userId` (profile vs unavailable page) and whether leaderboard names link to profiles (the rows still show either way).
@@ -166,7 +167,6 @@ npm audit --omit=dev --audit-level=high
 ## Known issues
 
 - **Unused Clerk key is still required.** `main.jsx` throws `Missing Publishable Key` if `VITE_CLERK_PUBLISHABLE_KEY` isn't set, but the value is never used. Clerk was otherwise removed in favour of Firebase. Removing the check needs your confirmation first (see KEY_DECISIONS.md about Clerk).
-- **Stale opportunities** from the `localStorage` cache (see above). This is by design, but can be surprising.
 - **`src/data/opportunities.js`** isn't imported anywhere.
 - **7 `react-hooks/exhaustive-deps` lint warnings** (FriendsPage, DraggableCard, Leaderboard, MapSearch, Onboarding, OpportunityGrid, ProfileContext). They're left on purpose, see [D-UI-002](#d-ui-002-clean-up-lint-and-make-it-blocking-in-ci).
 
@@ -180,7 +180,7 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
 
 - **React + Vite, plain JavaScript (no TypeScript), custom CSS per component.** Rationale not documented.
 - **React Context for app-wide state** instead of a state library. Rationale not documented.
-- **Cache the unfiltered opportunity list in `localStorage`.** Probably to avoid re-downloading the full list on every visit. Rationale not documented.
+- **Cache the unfiltered opportunity list in `localStorage`.** Probably to avoid re-downloading the full list on every visit. Rationale not documented. *Changed by [D-UI-006](#d-ui-006-refresh-the-opportunity-cache-on-every-visit-stale-while-revalidate): the cache stays, but is refreshed on every visit.*
 - **Firebase Authentication** on the client. See [KEY_DECISIONS.md](../KEY_DECISIONS.md#auth-firebase-is-canonical-not-clerk).
 - **Search goes straight from the UI to VolunteerSearch** instead of through VolunteerAPI. Rationale not documented.
 
@@ -289,3 +289,27 @@ _The next UI decision gets ID `D-UI-003`._
   - Future Firebase majors may again be the only route to an audit fix, so this kind of upgrade will come up again.
   - After this change, `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities in the UI.
 - **SRS reference:** TE-05, NFR-SEC-09
+
+### D-UI-006: Refresh the opportunity cache on every visit (stale-while-revalidate)
+
+- **Date:** 2026-12-17
+- **Status:** Accepted. Changes the undocumented "cache the unfiltered list in `localStorage`" choice listed above.
+- **Context:** `OpportunityContext` cached the unfiltered opportunity list in `localStorage` with no expiry and never asked the server again. Anyone who had visited kept seeing the old list forever, including listings that no longer exist, which then fail when they apply. It matters now because task39 (VolunteerAPI D-API-016) replaces every listing on the live site with the demo listings.
+- **Options considered:**
+  1. *Stale-while-revalidate:* show the cache at once, always fetch a fresh copy and swap it in. Chosen.
+  2. *An expiry time* (say 10 minutes). Rejected: data can still be up to that old, and an expired cache shows a spinner while the free-tier API wakes up.
+  3. *A version number in the cache key, bumped when data changes.* Rejected: someone has to remember to bump it, and it doesn't help with ordinary edits to a listing.
+  4. *Drop the cache.* Rejected: pages would show a spinner on every visit, and Render's free API can take close to a minute to wake.
+- **Decision:**
+  - The cached list (if any) is shown immediately, and the fetch always runs. The spinner only shows when there's nothing cached.
+  - The fresh list replaces it and is written back to the cache. Filtered and forced requests behave as before.
+  - Each request gets a number, and only the newest may update the list or clear the spinner, so a slow background refresh can't overwrite a search started after it.
+  - A cache that isn't a JSON array is ignored, and storage errors are caught.
+  - If the request fails, the cached list stays on screen.
+- **Rationale:** It keeps the instant first paint the cache was for, and the data is never more than one page load old.
+- **Consequences:**
+  - Every page that lists opportunities now makes one `GET /opportunities` request per visit, as it did before the cache existed. That's fine at class-project traffic.
+  - The list can change under the user a moment after the page loads, when the fresh copy arrives.
+  - The browsers that already have the old cache fix themselves on their next visit, once this is deployed.
+  - Tests: `tests/opportunityCache.test.jsx` (6 tests). Against the old code, 3 of them fail: the stale cache, the race, and the corrupt cache.
+- **SRS reference:** none directly. It keeps listings current, which hour verification and applying rely on.

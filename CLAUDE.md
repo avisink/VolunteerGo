@@ -144,7 +144,7 @@ Gamification logic: points and levels are computed **only on the server**, in `l
 
 ### VolunteerUI structure
 - `contexts/` holds app-wide React Context providers wrapped around the whole app in `components/App/App.jsx` (`OpportunityProvider`, `ProfileProvider`, `LeaderboardProvider`) plus `hooks/useAuth.jsx`'s `AuthProvider`, which wraps Firebase's `onAuthStateChanged` and exposes `{ user, token, isLoaded, isSignedIn }`.
-- `contexts/OpportunityContext.jsx` caches the unfiltered opportunity list in `localStorage` and only hits the network for filtered/forced queries (see CONTEXT.md).
+- `contexts/OpportunityContext.jsx` caches the unfiltered opportunity list in `localStorage`, stale-while-revalidate: it shows the cache at once and always fetches a fresh copy, and only the newest request may update the list (D-UI-006).
 - Routing is a flat `react-router-dom` `<Routes>` tree in `components/App/App.jsx`; each route maps to a same-named folder under `components/`.
 - Feature flags: `config/featureFlags.js` + `isEnabled(name)` (D-UI-004). Wrap a feature's route element in `<FeatureGate flag="name" page>` (shows `FeatureUnavailable` while off) and its links and entry points in `<FeatureGate flag="name">` (renders nothing while off).
 - `firebase.js` initializes the Firebase client SDK used by `useAuth.jsx` and by sign-in/sign-up pages.
