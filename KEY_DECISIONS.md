@@ -295,10 +295,10 @@ Add new entries above the template at the bottom, using the same format.
   - *Track them in the task tracker Google Doc.* Rejected: the PR that causes a difference can't update the Drive doc, so the two would drift apart. The tracker isn't public either, so reviewers wouldn't see it.
   - *GitHub Issues labeled `srs-change`.* Not chosen: the SRS asks for Issues, but the owner tracks work in the Google Doc. An issue also isn't updated in the same commit as the code.
   - *One file in the repo, `SRS_CHANGES.md`, updated in the same PR as the change.* Chosen.
-- **Decision:** `SRS_CHANGES.md` at the repo root has three tables: changes that need an SRS edit (each becomes a CR), open differences where the owner picks between fixing the build and changing the SRS, and temporary gaps the build will close. Each row quotes the SRS reference and suggests a CR class. The owner fills in the CR ID (the next free one is CR-2026-19) and the status. CLAUDE.md makes adding a row part of finishing any PR that causes a difference.
+- **Decision:** `SRS_CHANGES.md` at the repo root has three tables: changes that need an SRS edit (each becomes a CR), open differences where the owner picks between fixing the build and changing the SRS, and temporary gaps the build will close. Each row quotes the SRS reference and suggests a CR class. The owner fills in the CR ID (CR-2026-19 and CR-2026-20 are taken by TE-01, so the next free one is CR-2026-21) and the status. CLAUDE.md makes adding a row part of finishing any PR that causes a difference.
 - **Why:** It sits next to the code, gets reviewed with the PR that causes the difference, and lines up with the Appendix G columns, so filing a CR is mostly copying a row.
 - **Consequences:**
-  - The file seeds with seven rows: FR-9.3 tabs, the extra flags, Google Doc tracking, squash merges, Dependabot, FR-9.1 points and the FR-9.3 opt-out.
+  - The file starts with nine rows: FR-9.3 tabs, the extra flags, Google Doc tracking, squash merges, Dependabot, FR-9.1 points, the FR-9.3 opt-out, and TE-01's CR-2026-19 (AS-6) and CR-2026-20 (FR-1.1).
   - It only knows what's recorded. A difference added without a row is missed, which is why the rule is in CLAUDE.md and the PR review rubric should check it.
   - The SRS itself is still edited by the owner, outside this repo.
 - **SRS reference:** Appendix G (Change Request Log), Section 12.7 (change control).
