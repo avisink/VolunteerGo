@@ -172,7 +172,7 @@ Add new entries above the template at the bottom, using the same format.
 ## Branch names and task IDs
 
 - **Date:** 2026-12-16
-- **Status:** Partly superseded by "Branch names follow SRS Section 12.4" (2026-12-17): the branch-name format changed; the task tracker and task IDs stand.
+- **Status:** Partly superseded twice. The branch-name format was replaced by "Branch names follow SRS Section 12.4" (2026-12-17). The Google Doc as the only tracker was replaced by "GitHub workflow follows SRS Section 12.4" (2026-12-17). Task IDs stand.
 - **Context:** Branches had no shared naming. Claude used `claude/<topic>`, other work used `context-setting` or `sprint0/te01-schema`, and nothing tied a branch or PR to a list of work. The project owner asked for numbered tasks in one running document and for branch names that carry the person and the task.
 - **Options considered:**
   - *Keep `claude/<topic>` and topic branches.* Rejected: the name doesn't say whose work it is or which task it belongs to.
@@ -282,6 +282,53 @@ Add new entries above the template at the bottom, using the same format.
   - Branch names no longer say whose work it is. With one developer that costs nothing; if the team grows, the PR author shows it.
 - **SRS reference:** Section 12.4 (Development Environment and Repository Structure).
 - **Constraint for Claude:** Name new branches by this rule. Put the task ID, and the SRS ID if there is one, in every PR title.
+
+---
+
+## GitHub workflow follows SRS Section 12.4: Issues and Projects, squash merges, Dependabot alerts
+
+- **Date:** 2026-12-17
+- **Status:** Accepted. Repo settings are pending: the owner has to apply them (see Consequences).
+- **Context:** `SRS_CHANGES.md` lists three places where how we work on GitHub differs from SRS v3.0 Section 12.4 and NFR-SEC-09:
+  - The SRS tracks work in GitHub Issues and Projects (Kanban, WIP limit 2); we tracked it only in a Google Doc.
+  - The SRS requires squash merges; PRs #6 to #29 used merge commits.
+  - The NFR-SEC-09 meter includes Dependabot alerts; they aren't confirmed on.
+
+  The owner chose to change how we work rather than edit the SRS, and to keep the Google Doc as well.
+- **Options considered:**
+  - *Edit the SRS to match the old workflow.* Rejected by the owner.
+  - *Issues only, with no Project board.* Rejected: the SRS asks for a Kanban board with a WIP limit, which only the board shows.
+  - *Drop the Google Doc.* Rejected for now: the owner likes having it. It becomes a mirror.
+  - *Keep allowing merge commits as well as squash.* Rejected: the SRS says squash, and merge commits made stacked PRs land in their base branch (#7, #8, #28).
+- **Decision:**
+  - **Tracking:**
+    - Every task is a GitHub issue titled `task<N>: …` and labeled `task`. Backlog items are labeled `backlog`.
+    - Issues sit on a GitHub Project board with a WIP limit of 2.
+    - PR bodies say `Closes #<issue>`.
+    - Tasks task1 to task33 and the backlog are copied from the Doc: done tasks as closed issues, the rest as open ones.
+  - **Merging:**
+    - Squash merges only, with the PR title as the commit title and the PR body as the message.
+  - **Dependabot alerts:**
+    - Turned on. They're built into GitHub: there's nothing third-party to integrate and no cost for a public repo.
+    - They complement the CI audit gate ("Dependency audit in CI"): CI blocks a PR that adds a vulnerable dependency, and Dependabot raises an alert when a new advisory hits a dependency already on `main`, between PRs.
+    - Dependabot security-update PRs (auto-fix PRs) are optional and not turned on here.
+- **Why:** It closes three SRS differences by fixing the workflow rather than editing the baseline, and puts everything in one place on GitHub that reviewers and course staff can see.
+- **Consequences:**
+  - **Claude's session can't change repo settings**, because the proxy refuses settings writes and Dependabot reads. The owner applies them in GitHub:
+    - Settings, General, Features: tick **Issues**.
+    - Settings, General, Pull Requests: allow only **squash merging**, with the default message set to "Pull request title and description".
+    - Settings, Advanced Security (or Code security): **Dependency graph** and **Dependabot alerts** on.
+    - Optional, recommended: Settings, General, Pull Requests, **Automatically delete head branches**. When a base PR merges and its branch is deleted, GitHub moves stacked PRs onto `main` by itself.
+    - Projects tab, **New project** (Board), linked to the repo: add a "WIP limit 2" note, and use the built-in "Auto-add to project" workflow for issues in this repo. Projects are GraphQL-only, so Claude can't create the board.
+  - Once Issues are on, Claude creates the copied issues (40 in total: 20 closed and 20 open). From then on it opens an issue for each new task, and it keeps the Google Doc mirror updated.
+  - Squash merging rewrites nothing that's already merged. With squash, a stacked branch needs `main` merged in after its base merges (see CLAUDE.md, "Merging").
+  - Two trackers can drift. The issue and board are the source of truth. The Doc follows them.
+  - Dependabot alerts are visible only to people with access to the repo's Security tab, so they don't make advisories public.
+- **SRS reference:** Section 12.4 (Tooling row; version control and merging), NFR-SEC-09, TC-SEC-009. `SRS_CHANGES.md` rows 3, 4 and 5.
+- **Constraint for Claude:**
+  - Open an issue for every new task, and reference it from its PR.
+  - Never merge or advise a non-squash merge.
+  - Don't turn Dependabot alerts or other repo settings into an excuse to skip the CI audit gate. Both stay.
 
 ---
 

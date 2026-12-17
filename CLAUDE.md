@@ -36,7 +36,13 @@ Keep pull requests bite-sized so they're easy to review. One PR does one thing: 
 
 ## Task IDs and branch names (mandatory)
 
-Every task has an ID (`task1`, `task2`, ...) in the **VolunteerGo task tracker** Google Doc, in the "VolunteerGo SWE" Drive folder. Ask the user for the next free ID if you can't read the tracker; never reuse or renumber one. Name the task ID, and the SRS backlog ID when there is one (`TE-05`, `US-08a`), in the PR title.
+Every task has an ID (`task1`, `task2`, ...) that is never reused or renumbered. Work is tracked in **GitHub Issues** plus a **GitHub Project** board, as SRS Section 12.4 asks:
+- Each task is one issue titled `task<N>: <short title>`, labeled `task`.
+- Backlog items not yet picked up are issues labeled `backlog`, with no task ID.
+- The board column is the task's status, with a WIP limit of 2.
+- A PR names the task ID and SRS ID in its title, and its body says `Closes #<issue>`.
+
+The **VolunteerGo task tracker** Google Doc ("VolunteerGo SWE" Drive folder) is a readable mirror. Keep it in step when an issue opens or closes. Take the next free ID from the highest `task<N>` among the issues; ask the user if unsure.
 
 Branches follow SRS v3.0 Section 12.4: short-lived, one change each, named `<type>/<SRS-ID>-<short-description>`, e.g. `feat/US-08a-log-shifts`, `feat/TE-05-dependency-audit`. Without an SRS ID use `<type>/<short-description>` (`docs/branch-naming-srs`), or `fix/<issue-number>-<short-description>` for a bug with a GitHub issue (`fix/123-rounding`). Types: `feat`, `fix`, `test`, `docs`, `chore`. Older branches (`claude/...`, `ayo-task...`, `context-setting`, `sprint0/...`) keep their names. Rationale: KEY_DECISIONS.md ("Branch names follow SRS Section 12.4").
 
@@ -83,6 +89,9 @@ pip install -r requirements-test.txt   # light test deps (no PyTorch)
 pytest -q                               # tests; force ENV=production (keyword path), stub the API call
 pytest tests/test_search.py -k stop     # tests matching a name
 ```
+
+### Merging
+The repo allows **squash merges only** (SRS Section 12.4): one commit per PR on `main`, titled with the PR title. For a stacked PR, after its base PR is squash-merged, merge `main` into the stacked branch and change its base to `main` before merging it. Otherwise it lands in the old base branch.
 
 ### CI
 `.github/workflows/ci.yml` (GitHub Actions) runs on every PR and on pushes to `main`, with three parallel jobs and no secrets: `api` (`npm audit --omit=dev --audit-level=high`, then `npm test`), `ui` (the same audit, then `npm run lint`, where errors block and warnings don't, then `npm test`, then `npm run build`), and `search` (`pytest`, then `pip-audit -r requirements-prod.txt`). A high or critical advisory in a production dependency fails the job: fix the dependency, don't skip the step (KEY_DECISIONS.md, "Dependency audit in CI"). When adding tests or changing how a service is built, make sure its CI job still covers it.
