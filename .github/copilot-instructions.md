@@ -15,6 +15,7 @@ Then **Findings** (real problems, most severe first, each with a concrete failin
 ## Repo rules (flag violations)
 
 - **Documentation rule:** every decision needs an entry **in the same PR**, in the service README's decision log (`D-API-NNN`, `D-UI-NNN`, `D-SEARCH-NNN`) or in `KEY_DECISIONS.md` if it spans services. Each entry needs date, context, options considered, decision, rationale, consequences, and SRS reference. If endpoints, env vars, scripts, setup or tests change, the README must change too.
+- **SRS changes:** if the PR makes the build differ from SRS v3.0 (a requirement, a listed feature flag, or Section 12 tooling or process), it must add a row to `SRS_CHANGES.md` in the same PR. Flag a missing row.
 - **Auth is Firebase only** (`verifyFirebaseToken`). No Clerk, no new auth systems.
 - **Points and levels are computed on the server only** (`VolunteerAPI/lib/gamification.js`, D-API-005). Flag any endpoint or client code that sends or sets `points`/`level`.
 - **No Google Maps/Geocode keys** and no paid map APIs (D-UI-001).

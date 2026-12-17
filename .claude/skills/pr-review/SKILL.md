@@ -31,6 +31,8 @@ Read these before judging. They are what "good" means here:
   considered, decision, rationale, consequences, SRS reference) in the service README's decision log
   (`D-API-NNN` / `D-UI-NNN` / `D-SEARCH-NNN`) or in `KEY_DECISIONS.md` if it spans services, **in the same PR**.
   READMEs must be updated when setup, env vars, endpoints, routes, scripts or tests change.
+- `SRS_CHANGES.md`: if the PR makes the build differ from SRS v3.0 (a requirement, a listed flag, or Section 12
+  tooling or process), it must add a row there in the same PR. A missing row is a documentation gap.
 - `KEY_DECISIONS.md`: the "Constraint for Claude" lines (Firebase is the only auth system, CI stays free of secrets
   except the PR-review job, no Google Maps keys, etc.).
 - `CONTEXT.md`: known quirks, so you don't report a known issue as new (you may note it got worse).
