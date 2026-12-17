@@ -89,6 +89,10 @@ The map page is a stretch feature: its code is kept, but its Google keys are rem
 
 ## Known quirks
 
+- **If a Render API deploy fails while connecting to the database, check Supabase first** (2026-12-17). The API build runs `prisma migrate deploy`, so it fails when the database can't be reached. Two errors we hit back to back:
+  - `FATAL: (ENOTFOUND) tenant/user postgres.<ref> not found`: the free Supabase project is **paused** (it pauses after about 7 days without activity). Restore it from the dashboard and wait until it shows healthy.
+  - `P1000: Authentication failed`: the restore is still finishing, or the password in `DIRECT_URL`/`DATABASE_URL` is wrong. Fixed by resetting the database password (letters and digits only, so nothing needs URL-encoding), copying both pooler strings from **Connect** again (session pooler `:5432` → `DIRECT_URL`; transaction pooler `:6543` + `?pgbouncer=true` → `DATABASE_URL`; the username must be `postgres.<ref>`), and updating Render and the local `VolunteerAPI/.env`.
+  - The lasting fix is the weekly Supabase keep-alive query that SRS DD-06 calls for, part of the TE-04 scheduled jobs (not built yet).
 - **Don't rename CI jobs.** The repo's branch rules require status checks by job name (`VolunteerAPI tests`, `VolunteerUI lint + build`, `VolunteerSearch tests`). Renaming one (as PR #10 first did, to `VolunteerUI lint + test + build`) leaves the required check "Expected — waiting for status" forever and blocks the merge, even though the run passed. To rename, update the required checks in the repo settings in the same change.
 - **`VolunteerUI` lint has 7 known warnings** (`react-hooks/exhaustive-deps`) and 0 errors since D-UI-002. Errors fail CI. Don't "fix" a warning by adding a dependency without checking for refetch loops in the browser.
 - **`VITE_CLERK_PUBLISHABLE_KEY` is required even though Clerk is unused**: `VolunteerUI/src/main.jsx` throws `Missing Publishable Key` at startup without it, so the UI won't render. Set any placeholder value locally. Removing the check counts as touching Clerk/auth wiring, so ask first (KEY_DECISIONS.md).
