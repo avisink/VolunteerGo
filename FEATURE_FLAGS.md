@@ -35,6 +35,14 @@ Each service has its own copy of the same list. VolunteerAPI's is the source of 
 | `publicProfiles` | on | **UI-only.** `/public-profile/:userId` shows "Temporarily unavailable". Names and avatars on the leaderboard and in the friends tab still show, but render through `ProfileLink` as plain text instead of links. There's no API gate: the page reads `GET /users/by-uid/:uid`, which is core (every signed-in page loads the user's own profile through it). | The add/accept friend button lives on the public profile, so with this off friend requests can only be accepted from the friends tab on `/profile` (`friends` itself keeps working). Badges, points and level shown on public profiles go with the page. |
 | `aiSearch` | on | VolunteerSearch's `POST /search` and `GET /opps` answer 503, and its startup load (fetching every opportunity and, in development, encoding them) is skipped; the service still starts. In the UI, searching on `/search` falls back to VolunteerAPI's keyword search (`GET /opportunities?keyword=`), the button reads "Search" instead of "Smart Search", and `/saved` hides "Suggested For You" and stops asking for recommendations. | Browsing and keyword search keep working (they need `opportunityBrowsing`). Keyword search only matches opportunity names, so results are narrower than AI search. Turning it back on needs the search service restarted (a redeploy does it) so the startup load runs. |
 
+### Flags and SRS v3.0
+
+SRS v3.0 (Section 8.3, DD-04) lists five flags: `map`, `confirmationEmail`, `friends`, `badges` and `gamification`. It also plans two more for later stories: `reminders` (FR-8.2) and `hourFilter` (FR-7.18).
+
+The other five flags here (`savedOpportunities`, `applications`, `leaderboard`, `publicProfiles`, `aiSearch`) were added for the prototype before the build followed the SRS. They stay, because NFR-MAINT-01 allows flagging anything except sign-in and hour verification. The RTM needs a note for them (KEY_DECISIONS.md, "Build plan follows SRS v3.0").
+
+Two more flags beyond the SRS are planned: `opportunityBrowsing` (task17) and `catalogAdmin` (task18). The owner chose to add them on top of the SRS flags (KEY_DECISIONS.md, "Build plan follows SRS v3.0"), so they also need an RTM note. Each one gets a row in the table above when its PR lands.
+
 ## Never gated (core)
 
 These keep the app usable at all, so they have no flag:
