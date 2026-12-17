@@ -172,7 +172,7 @@ Add new entries above the template at the bottom, using the same format.
 ## Branch names and task IDs
 
 - **Date:** 2026-12-16
-- **Status:** Accepted
+- **Status:** Partly superseded by "Branch names follow SRS Section 12.4" (2026-12-17): the branch-name format changed; the task tracker and task IDs stand.
 - **Context:** Branches had no shared naming. Claude used `claude/<topic>`, other work used `context-setting` or `sprint0/te01-schema`, and nothing tied a branch or PR to a list of work. The project owner asked for numbered tasks in one running document and for branch names that carry the person and the task.
 - **Options considered:**
   - *Keep `claude/<topic>` and topic branches.* Rejected: the name doesn't say whose work it is or which task it belongs to.
@@ -220,6 +220,28 @@ Add new entries above the template at the bottom, using the same format.
   - Moderate advisories are still listed by `npm audit` (for example `uuid` under `firebase-admin`), but they don't fail the build.
 - **SRS reference:** TE-05, NFR-SEC-09
 - **Constraint for Claude:** Don't remove the audit steps, lower them to `--audit-level=critical`, or add `|| true` to get a PR green. Fix the dependency or ask the user. Don't use `npm audit fix --force` without listing the major bumps for the user first.
+
+---
+
+## Branch names follow SRS Section 12.4
+
+- **Date:** 2026-12-17
+- **Status:** Accepted. Supersedes the branch-name format in "Branch names and task IDs" (the tracker and task IDs stay).
+- **Context:** On 2026-12-16 the project owner set a branch format of `<firstname>-task<N>-<short-description>`. SRS v3.0 Section 12.4, the baseline for COSC 4322, already names branches by story (`feat/US-08a-log-shifts`, `fix/123-rounding`). Two conventions disagreed, and the course grades the build against the SRS. On 2026-12-17 the owner chose to follow the SRS.
+- **Options considered:**
+  - *Keep `<firstname>-task<N>-...` and change the SRS with a change request.* Rejected: the SRS is the approved baseline, and its format already links branches to backlog items.
+  - *Follow SRS Section 12.4.* Chosen.
+  - *Combine both (`feat/US-08a-task31-...`).* Rejected: long names for little gain; the PR title carries the task ID instead.
+- **Decision:**
+  - Branches are named `<type>/<SRS-ID>-<short-description>`, e.g. `feat/TE-05-dependency-audit`. Types are `feat`, `fix`, `test`, `docs` and `chore`.
+  - Work with no SRS backlog ID uses `<type>/<short-description>`, or `fix/<issue-number>-<short-description>` for a bug that has a GitHub issue.
+  - Task IDs from the tracker stay. Each PR title names its task ID, and its SRS ID when it has one.
+- **Why:** A branch name now points straight at the SRS backlog item and its acceptance tests (Section 12.2, Appendix D). The tracker still gives every piece of work, including work outside the SRS, a stable ID.
+- **Consequences:**
+  - Branches made before this keep their names (`claude/...`, `ayo-task14-...` to `ayo-task20-...`, `sprint0/te01-schema`).
+  - Branch names no longer say whose work it is. With one developer that costs nothing; if the team grows, the PR author shows it.
+- **SRS reference:** Section 12.4 (Development Environment and Repository Structure).
+- **Constraint for Claude:** Name new branches by this rule. Put the task ID, and the SRS ID if there is one, in every PR title.
 
 ---
 

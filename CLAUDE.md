@@ -36,11 +36,9 @@ Keep pull requests bite-sized so they're easy to review. One PR does one thing: 
 
 ## Task IDs and branch names (mandatory)
 
-Every task has an ID (`task1`, `task2`, ...) in the **VolunteerGo task tracker** Google Doc, in the "VolunteerGo SWE" Drive folder. Ask the user for the next free ID if you can't read the tracker; never reuse or renumber one. Name branches:
-- Task work: `<firstname>-task<N>-<short-description>`, e.g. `ayo-task20-branch-naming`.
-- Work that isn't a task: `<firstname>-<short-description>`, e.g. `ayo-final-readme`.
+Every task has an ID (`task1`, `task2`, ...) in the **VolunteerGo task tracker** Google Doc, in the "VolunteerGo SWE" Drive folder. Ask the user for the next free ID if you can't read the tracker; never reuse or renumber one. Name the task ID, and the SRS backlog ID when there is one (`TE-05`, `US-08a`), in the PR title.
 
-The first name is the person the work is for (`ayo` for Ayo's work, including work Claude does for her), and the description is a few lowercase words joined by hyphens. Name the task ID in the PR title or description. Older branches (`claude/...`, `context-setting`, `sprint0/...`) keep their names. Rationale: KEY_DECISIONS.md ("Branch names and task IDs").
+Branches follow SRS v3.0 Section 12.4: short-lived, one change each, named `<type>/<SRS-ID>-<short-description>`, e.g. `feat/US-08a-log-shifts`, `feat/TE-05-dependency-audit`. Without an SRS ID use `<type>/<short-description>` (`docs/branch-naming-srs`), or `fix/<issue-number>-<short-description>` for a bug with a GitHub issue (`fix/123-rounding`). Types: `feat`, `fix`, `test`, `docs`, `chore`. Older branches (`claude/...`, `ayo-task...`, `context-setting`, `sprint0/...`) keep their names. Rationale: KEY_DECISIONS.md ("Branch names follow SRS Section 12.4").
 
 ## Commands
 
