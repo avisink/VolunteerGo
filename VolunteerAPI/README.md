@@ -59,7 +59,8 @@ For deployment, `render.yaml` at the repo root lists the same variables (see [KE
 | `npm run dev` | Start with nodemon |
 | `npm start` | Start with node |
 | `npm test` | Run the Jest test suite |
-| `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first.** |
+| `npm run seed` (= `node seed.js`) | Seed the database. **Deletes all Opportunity, Organization and Badge rows first**, and loads the old scraped listings. Don't run it on the live site any more: it would undo `seed:demo-legacy` |
+| `npm run seed:demo-legacy -- --yes` | **Replaces** every listing and organization with the 200 fictional demo listings (40 `example.org` organizations). Users, points, levels and badges are kept; applied/saved links to the removed listings go. Without `--yes` it's a dry run. Interim until TE-01 ([D-API-016](#d-api-016-load-the-demo-listings-into-todays-schema-before-te-01)) |
 | `npm run job:keepalive` | Supabase keep-alive: one `SELECT 1` so the free project doesn't pause ([Scheduled jobs](#scheduled-jobs)) |
 | `npm run job:backup -- <out-dir>` | Encrypted `pg_dump` of the database. Needs `BACKUP_DATABASE_URL`, `BACKUP_PASSPHRASE`, and `pg_dump` or Docker ([Scheduled jobs](#scheduled-jobs)) |
 | `node level.js` | Backfill: recompute every user's level from their points with the shared formula. Only needed for data written before D-API-005 |
@@ -87,6 +88,8 @@ VolunteerAPI/
 ├── opp_scraper/        # Scrapy project that produces opportunity_updated.json for seeding
 ├── seed.js             # seeds organizations, opportunities and badges
 ├── level.js            # manual level backfill, uses lib/gamification.js
+├── scripts/seedDemoLegacy.js # interim: demo listings into today's schema (D-API-016)
+├── data/demo_organizations.json # the generated demo organizations and listings (shared with TE-01)
 ├── jobs/keepAlive.js   # Supabase keep-alive, run on a schedule by GitHub Actions (D-API-014)
 ├── jobs/backup.sh      # daily encrypted pg_dump, run on a schedule by GitHub Actions (D-API-015)
 └── tests/              # Jest + Supertest tests
@@ -485,3 +488,27 @@ These were in place before 2026-10-22, and their rationale wasn't written down. 
   - The restore drill DM-08 requires before the pilot is still to do, with the steps in "Restoring a backup". The script was tested on 2026-12-17 against a local PostgreSQL 16 (both the local client and the `postgres:17` image); every row came back.
   - Tests: `tests/backup.test.js` (stand-in tools, no database).
 - **SRS reference:** DM-08, NFR-REL-01, TE-04; DM-03 (deleted data leaves backups within 14 days).
+
+### D-API-016: Load the demo listings into today's schema, before TE-01
+
+- **Date:** 2026-12-17
+- **Status:** Accepted. Temporary: retire it when TE-01 lands.
+- **Context:** The owner wants the 200 synthetic demo listings on the live site now. They were built for the TE-01 schema (D-API-012 and D-API-013 on the `sprint0/te01-schema` branch), but TE-01 is only part 1 of 4 done: the API and UI code for the new schema isn't written, so it can't merge yet (due by January 15, 2027). The live site still shows the 304 scraped listings, which TE-01 drops anyway (AS-6, CR-2026-19).
+- **Options considered:**
+  1. *Wait for TE-01.* Rejected by the owner: weeks away.
+  2. *Map the same demo data onto today's `Organization`/`Opportunity` tables with a one-off script.* Chosen.
+  3. *Add the demo listings alongside the scraped ones.* Rejected by the owner: real and fictional listings would mix, and TE-01 removes the scraped ones anyway.
+  4. *Change `seed.js` to load demo data.* Rejected: `seed.js` is rewritten by TE-01, so changing it here only makes a merge conflict. A separate script is easy to delete.
+- **Decision:**
+  - `scripts/seedDemoLegacy.js` (`npm run seed:demo-legacy -- --yes`) deletes every Opportunity and Organization row and creates the 40 demo organizations that have listings and their 200 listings, in **one transaction**. Without `--yes` it only prints a dry run.
+  - The data is TE-01's: `data/demo_organizations.json` is copied unchanged from the TE-01 branch, and the three hand-written organizations from TE-01's `seed.js` are copied into the script. The pending one has no listings and isn't loaded.
+  - Mapping: title → `name`; interests → `tags`; roles → `skills`; time commitment and the background-check, orientation and training flags → `requirements` lines; the earliest shift → `date` (noon UTC, so it's the same day in every US time zone; ongoing listings have none and show "Flexible schedule"); organization location = its listings' most common city; `points` 0, which means the server's default award (D-API-005).
+  - Users, points, levels, badges and friends are untouched. Applied/saved links to the removed listings are deleted with them (join-table cascade).
+- **Rationale:** The live site gets the demo data now. When TE-01 lands, its `seed:demo` loads the identical listings into the new schema, so nothing visible changes then.
+- **Consequences / trade-offs:**
+  - Anyone who applied to or saved a scraped listing loses that link; their points stay. The owner accepted this.
+  - **Old `npm run seed` would undo it** by reloading the scraped listings. Don't run it on the live site.
+  - VolunteerSearch reads listings only when it starts, so it must be restarted (redeploy `volunteergo-search`) after loading. Browsers that visited before keep the old list in `localStorage` (the cache has no expiry; see CONTEXT.md) until it's cleared.
+  - The same data now lives in two places until TE-01 merges main. `data/demo_organizations.json` is byte-identical on both branches, so that merge won't conflict on it. Delete this script and its test when TE-01 lands.
+  - Tested on 2026-12-17 against a local PostgreSQL 16 with today's migrations: a fake scraped listing that a user had applied to and saved was replaced by 40 organizations and 200 listings, the user kept their points and level, and a second run gave the same result. An earlier run that failed part-way changed nothing (one transaction). Unit tests: `tests/seedDemoLegacy.test.js`.
+- **SRS reference:** AS-6 and CR-2026-19 (scraped listings dropped, now earlier than TE-01); `SRS_CHANGES.md` row 8.
